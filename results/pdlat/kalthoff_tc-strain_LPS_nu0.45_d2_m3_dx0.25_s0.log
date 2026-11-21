@@ -1,0 +1,34 @@
+{'variant': 'tc-strain:LPS@0.45', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 0, 'prof': 1, 'surf': 1, 'c': np.float64(7.404728888105045e+21), 'zeta': np.float64(1.1374406167481528), 's0': 0.009712471721633904, 'lam': 589655172413.7928, 'mu': 65517241379.31035, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+d 2 case 0 model 0 prof 1 surf 1 m 3 dx 0.25 mm nz 1 jitter -: nodes 317600, bonds 3787254 (pre-cut 0), offsets 24, per-node Q 6384, threads 16, setup 0.0 s
+power iteration: omega_max 5.193556e+07, dt 1.578880e-08 (0.9 s)
+  step 200/5701  t=3.2 us  broken=0  wall=3s
+  step 400/5701  t=6.3 us  broken=0  wall=6s
+  step 600/5701  t=9.5 us  broken=0  wall=9s
+  step 800/5701  t=12.6 us  broken=0  wall=12s
+  step 1000/5701  t=15.8 us  broken=0  wall=15s
+  step 1200/5701  t=18.9 us  broken=0  wall=18s
+  step 1400/5701  t=22.1 us  broken=30  wall=21s
+  step 1600/5701  t=25.3 us  broken=640  wall=24s
+  step 1800/5701  t=28.4 us  broken=1364  wall=27s
+  step 2000/5701  t=31.6 us  broken=2154  wall=30s
+  step 2200/5701  t=34.7 us  broken=2984  wall=33s
+  step 2400/5701  t=37.9 us  broken=3792  wall=36s
+  step 2600/5701  t=41.1 us  broken=4592  wall=39s
+  step 2800/5701  t=44.2 us  broken=5484  wall=42s
+  step 3000/5701  t=47.4 us  broken=6358  wall=45s
+  step 3200/5701  t=50.5 us  broken=7350  wall=48s
+  step 3400/5701  t=53.7 us  broken=8350  wall=52s
+  step 3600/5701  t=56.8 us  broken=9232  wall=55s
+  step 3800/5701  t=60.0 us  broken=10020  wall=58s
+  step 4000/5701  t=63.2 us  broken=10668  wall=61s
+  step 4200/5701  t=66.3 us  broken=11094  wall=64s
+  step 4400/5701  t=69.5 us  broken=11476  wall=67s
+  step 4600/5701  t=72.6 us  broken=11754  wall=70s
+  step 4800/5701  t=75.8 us  broken=11780  wall=73s
+  step 5000/5701  t=78.9 us  broken=11784  wall=76s
+  step 5200/5701  t=82.1 us  broken=11790  wall=79s
+  step 5400/5701  t=85.3 us  broken=11792  wall=82s
+  step 5600/5701  t=88.4 us  broken=11792  wall=85s
+  step 5701/5701  t=90.0 us  broken=11792  wall=86s
+wrote results/pdlat/kalthoff_tc-strain_LPS_nu0.45_d2_m3_dx0.25_s0.bin, total 87 s
+wrote results/pdlat/kalthoff_tc-strain_LPS_nu0.45_d2_m3_dx0.25_s0.npz

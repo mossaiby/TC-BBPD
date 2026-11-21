@@ -1,0 +1,30 @@
+{'variant': 'osb-strain:P@0.49', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 1, 'model': 1, 'prof': 1, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.003859140885830715, 'lam': 3124161073825.495, 'mu': 63758389261.74497, 'K': 3187919463087.24, 'G': 63758389261.74497, 'rho': 8000.0}
+d 2 case 0 model 1 prof 1 surf 0 m 3 dx 0.5 mm nz 1 jitter results/pdlat/kalthoff_osb-strain_P_nu0.49_d2_m3_dx0.5_s1_jit.bin: nodes 79600, bonds 1412686 (pre-cut 600), offsets 36, per-node Q 79600, threads 16, setup 0.0 s
+power iteration: omega_max 4.530750e+07, dt 1.809855e-08 (0.5 s)
+  step 200/4973  t=3.6 us  broken=1877  wall=2s
+  step 400/4973  t=7.2 us  broken=18265  wall=3s
+  step 600/4973  t=10.9 us  broken=89949  wall=5s
+  step 800/4973  t=14.5 us  broken=131942  wall=6s
+  step 1000/4973  t=18.1 us  broken=146426  wall=7s
+  step 1200/4973  t=21.7 us  broken=153676  wall=9s
+  step 1400/4973  t=25.3 us  broken=159639  wall=10s
+  step 1600/4973  t=29.0 us  broken=165429  wall=11s
+  step 1800/4973  t=32.6 us  broken=170922  wall=12s
+  step 2000/4973  t=36.2 us  broken=175640  wall=14s
+  step 2200/4973  t=39.8 us  broken=180735  wall=15s
+  step 2400/4973  t=43.4 us  broken=183775  wall=16s
+  step 2600/4973  t=47.1 us  broken=187134  wall=18s
+  step 2800/4973  t=50.7 us  broken=190332  wall=19s
+  step 3000/4973  t=54.3 us  broken=192387  wall=20s
+  step 3200/4973  t=57.9 us  broken=193692  wall=21s
+  step 3400/4973  t=61.5 us  broken=194438  wall=23s
+  step 3600/4973  t=65.2 us  broken=195003  wall=24s
+  step 3800/4973  t=68.8 us  broken=195442  wall=25s
+  step 4000/4973  t=72.4 us  broken=195826  wall=26s
+  step 4200/4973  t=76.0 us  broken=196353  wall=28s
+  step 4400/4973  t=79.6 us  broken=196770  wall=29s
+  step 4600/4973  t=83.3 us  broken=197073  wall=30s
+  step 4800/4973  t=86.9 us  broken=197714  wall=31s
+  step 4973/4973  t=90.0 us  broken=198313  wall=32s
+wrote results/pdlat/kalthoff_osb-strain_P_nu0.49_d2_m3_dx0.5_s1.bin, total 33 s
+wrote results/pdlat/kalthoff_osb-strain_P_nu0.49_d2_m3_dx0.5_s1.npz

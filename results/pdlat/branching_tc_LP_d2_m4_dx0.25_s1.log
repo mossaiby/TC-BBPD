@@ -1,0 +1,12 @@
+{'variant': 'tc:LP', 'd': 2, 'case': 'branching', 'm': 4.0, 'dx': 0.00025, 'seed': 1, 'model': 0, 'prof': 1, 'surf': 0, 'c': np.float64(5.349276105317915e+20), 'zeta': np.float64(-0.1541978048981684), 's0': 0.0018228670157914943, 'lam': 16645649432.534678, 'mu': 29508196721.311478, 'K': 0.0, 'G': 0.0, 'rho': 2440.0}
+d 2 case 1 model 0 prof 1 surf 0 m 4 dx 0.25 mm nz 1 jitter results/pdlat/branching_tc_LP_d2_m4_dx0.25_s1_jit.bin: nodes 64000, bonds 2138040 (pre-cut 13541), offsets 68, per-node Q 64000, threads 16, setup 0.0 s
+power iteration: omega_max 2.205818e+07, dt 3.717441e-08 (0.9 s)
+  step 200/1238  t=7.4 us  broken=88  wall=3s
+  step 400/1238  t=14.9 us  broken=1543  wall=6s
+  step 600/1238  t=22.3 us  broken=4213  wall=9s
+  step 800/1238  t=29.7 us  broken=8088  wall=12s
+  step 1000/1238  t=37.2 us  broken=11779  wall=15s
+  step 1200/1238  t=44.6 us  broken=14053  wall=18s
+  step 1238/1238  t=46.0 us  broken=14244  wall=18s
+wrote results/pdlat/branching_tc_LP_d2_m4_dx0.25_s1.bin, total 19 s
+wrote results/pdlat/branching_tc_LP_d2_m4_dx0.25_s1.npz

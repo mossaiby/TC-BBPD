@@ -1,0 +1,6 @@
+{'case': 'branching', 'variant': 'tc', 'zeta': -0.15668202764976957, 'nu2D': 0.22, 'c': 2.090489139022928e+20, 's0': np.float64(0.0016469189882502887), 'delta': 0.001, 'dx': 0.00025, 'm': 4, 'dt': np.float64(4.6465357534671036e-08), 'nodes': 64000, 'bonds': 2138040}
+  [branching/tc] step 200/990  t=9.3 us  broken=14364  wall=185s
+  [branching/tc] step 400/990  t=18.6 us  broken=18019  wall=291s
+  [branching/tc] step 600/990  t=27.9 us  broken=28003  wall=384s
+  [branching/tc] step 800/990  t=37.2 us  broken=37019  wall=472s
+wrote results/branching_tc.npz

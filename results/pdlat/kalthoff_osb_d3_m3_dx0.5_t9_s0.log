@@ -1,0 +1,12 @@
+{'variant': 'osb', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 0, 'model': 1, 'prof': 0, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.007619043537962795, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 158333333333.33334, 'G': 73076923076.92308, 'rho': 8000.0}
+d 3 case 0 model 1 prof 0 surf 0 m 3 dx 0.5 mm nz 18 jitter -: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 532224, threads 16, setup 0.4 s
+power iteration: omega_max 1.195904e+07, dt 6.856737e-08 (29.6 s)
+  step 200/1313  t=13.7 us  broken=4  wall=96s
+  step 400/1313  t=27.4 us  broken=17124  wall=192s
+  step 600/1313  t=41.1 us  broken=144702  wall=288s
+  step 800/1313  t=54.9 us  broken=284202  wall=383s
+  step 1000/1313  t=68.6 us  broken=491920  wall=478s
+  step 1200/1313  t=82.3 us  broken=603162  wall=574s
+  step 1313/1313  t=90.0 us  broken=630914  wall=627s
+wrote results/pdlat/kalthoff_osb_d3_m3_dx0.5_t9_s0.bin, total 658 s
+wrote results/pdlat/kalthoff_osb_d3_m3_dx0.5_t9_s0.npz

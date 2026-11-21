@@ -1,0 +1,85 @@
+\documentclass[3p,10pt,sort&compress]{elsarticle}
+
+\usepackage[lcgreekalpha]{stix2}
+\usepackage[scaled=0.95,varqu]{zi4}   % Inconsolata for \texttt, e-mail and URLs
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{lineno}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algnewcommand\algorithmicforeach{\textbf{for each}}
+\algdef{S}[FOR]{ForEach}[1]{\algorithmicforeach\ #1\ \algorithmicdo}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage[hidelinks,colorlinks=true,citecolor=blue,linkcolor=red,urlcolor=green,pdfstartview=]{hyperref}
+
+\journal{Computer Methods in Applied Mechanics and Engineering}
+
+% Avoid warnings when inserting PDF figures
+\pdfminorversion=7
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+
+% Theorem-like environments
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+
+% Visible placeholder for missing material; remove before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% Author comment macros: one per author, named by capital initials, one color each.
+% Set \commentsfalse to hide all comments (e.g. before submission).
+\newif\ifcomments \commentstrue
+\newcommand{\authorcomment}[3]{\ifcomments\marginpar{\textcolor{#1}{$\blacktriangle$}}\textcolor{#1}{#2: #3}\fi}
+\newcommand{\FM}[1]{\authorcomment{purple}{FM}{#1}}       % Farshid Mossaiby
+
+% Notation
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bxi}{\mathbf{\xi}}
+\newcommand{\boldeta}{\mathbf{\eta}}   % \beta is the Greek letter
+\newcommand{\bphi}{\mathbf{\phi}}
+\newcommand{\beps}{\mathbf{\varepsilon}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bff}{\mathbf{f}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\begin{document}
+
+% Title, authors and affiliations: copied verbatim from main.tex
+\begingroup\let\hrule\relax   % no rules around the (empty) abstract box
+\begin{frontmatter}
+
+\title{Local closed-form surface effect correction for bond-based peridynamics: exact nodal energy and arbitrary Poisson's ratio}
+
+\author[ui]{Farshid Mossaiby\corref{cor}}\ead{mossaiby@eng.ui.ac.ir}
+
+\cortext[cor]{Corresponding author}
+\address[ui]{Department of Civil Engineering, University of Isfahan, 81744-73441 Isfahan, Iran}
+
+\end{frontmatter}
+\endgroup
+
+\section*{Highlights}
+
+\begin{itemize}
+  \item A per-node tensor correction gives exact nodal energy for every homogeneous strain
+  \item Closed-form and local; any Poisson's ratio and any elasticity tensor
+  \item Energy stays positive semi-definite for any family shape and any bond damage
+  \item About 100 times more accurate than nodal weights on a free-surface strip
+  \item Applied only near surfaces, around a bond-based or state-based bulk model
+\end{itemize}
+
+\end{document}

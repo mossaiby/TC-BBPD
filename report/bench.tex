@@ -1,0 +1,221 @@
+All dynamic runs use the compiled solver \texttt{pdlat.c} (explicit velocity Verlet, the same force routine as
+Fig.~\ref{fig:algo}) on a regular grid. Each case is run with seed 0, the exact lattice, and seeds 1--2, nodes jittered by
+up to $0.15\Delta x$, which shows how much a result depends on the lattice. Variants are named as in
+Section~\ref{sec:variants}.
+
+\subsection{Kalthoff--Winkler impact (2D, plane strain)}\label{sec:kw}
+\textbf{Set-up.} A $100\times200$~mm maraging-steel plate ($E=190$~GPa, $\nu=0.3$, $\rho=8000$~kg/m$^3$,
+$G_0=22.17$~kJ/m$^2$) has two edge notches at $y=\pm25$~mm. The part between the notches is hit at 16.5~m/s. The
+experiment gives brittle cracks at about $70^\circ$ to the notch. We measure the crack angle (median direction of
+damaged nodes 25--50~mm from the notch tip, mean of the upper and mirrored lower crack), the width of the damage band,
+the number of broken bonds, and spurious damage at the far edge, opposite the impact.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & \multicolumn{2}{c}{$m=3$, $\Delta x=0.5$~mm} & \multicolumn{2}{c}{$m=3$, $\Delta x=0.125$~mm} & \multicolumn{2}{c}{$m=4$, $\Delta x=0.375$~mm}\\
+variant & angle [spread] & band, bonds & angle [spread] & band, bonds & angle [spread] & band, bonds\\\midrule
+TC & $65.9^\circ$ [2.2] & 1.12, 7.0k & $67.8^\circ$ [1.1] & 0.29, 27.4k & $66.9^\circ$ [0.6] & 1.21, 23.7k\\
+TC:L & $66.4^\circ$ [2.4] & 1.15, 7.1k & $67.6^\circ$ [0.8] & 0.29, 27.9k & $66.8^\circ$ [0.7] & 1.22, 23.9k\\
+TC:LS & $66.6^\circ$ [0.9] & 1.13, 7.0k & $68.1^\circ$ [0.2] & 0.29, 27.5k & $67.2^\circ$ [1.0] & 1.21, 23.8k\\
+TC:LP & $66.1^\circ$ [3.1] & 0.90, 5.8k & $67.9^\circ$ [0.5] & 0.23, 23.0k & $67.0^\circ$ [1.0] & 0.96, 19.8k\\
+TC:LPS & $66.8^\circ$ [2.2] & 0.90, 5.7k & $68.2^\circ$ [0.5] & 0.23, 22.8k & $67.3^\circ$ [1.5] & 0.95, 19.6k\\
+OSB & $63.8^\circ$ [4.9]$^\dagger$ & 1.40, 11.7k & $67.7^\circ$ [0.5] & 0.34, 32.2k & $66.5^\circ$ [0.8]$^\dagger$ & 1.42, 32.3k\\
+OSB:P & $66.4^\circ$ [4.0] & 1.00, 6.2k & $68.1^\circ$ [0.1] & 0.25, 24.3k & $67.6^\circ$ [1.4] & 1.11, 21.6k\\\bottomrule
+\end{tabular}
+\caption{Kalthoff--Winkler, mean over three seeds. Angle: 25--50~mm band; spread: largest minus smallest value over seeds
+and both cracks. Band: mean width of the damage band (mm). Bonds: broken bonds. $^\dagger$Spurious cracking near the
+far edge ($x>85$~mm, opposite the impact) in some seeds (34 and 13~mm$^2$ on average). The intermediate grid ($\Delta x=0.25$~mm) lies between the
+two $m=3$ columns: $66.7$--$68.0^\circ$.}\label{tab:kw}
+\end{table}
+
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{All variants give the experimental mode.} The crack angle converges to $67.6$--$68.2^\circ$ with
+refinement, and the variants agree to within the seed spread.
+\item \textbf{The profile is the option that matters.} P narrows the band by about 20\% at every resolution and breaks
+15--20\% fewer bonds. L and S change the angle by less than $0.5^\circ$ and the band not at all; the crack runs through
+the bulk, where they make little difference.
+\item \textbf{TC against OSB.} With the same profile they agree on the angle. Constant-profile OSB has the widest band and
+the most broken bonds, and is the only model with spurious damage at the far edge (two of three seeds at
+$\Delta x=0.5$~mm, one at $m=4$). TC keeps the far edge intact in every run.
+\end{itemize}
+
+\subsection{Dynamic crack branching (2D, plane stress)}\label{sec:branch}
+\textbf{Set-up.} A $100\times40$~mm soda-lime glass plate ($E=72$~GPa, $\nu=0.22$, $\rho=2440$~kg/m$^3$, $G_0=135$~J/m$^2$)
+has a 50~mm pre-crack along the midline. Both long edges are loaded by a 12~MPa traction, applied as a body force on a
+no-fail edge layer. We use $m=4$, $\Delta x=0.25$~mm and 46~$\mu$s, and measure the crack-tip position and the branch
+point (the first column ahead of the pre-crack with damage beyond $\pm2\delta$).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+variant & tip at 28~$\mu$s (mm) & tip at 36~$\mu$s (mm) & branch point (mm), mean [range] & broken bonds\\\midrule
+TC & 79.9 & 91.2 & 69.2 [69.1--69.4]$^*$ & 15.4k\\
+TC:L & 78.9 & 91.3 & 73.3 [68.6--81.1] & 17.3k\\
+TC:LS & 79.4 & 91.8 & 73.4 [69.1--80.9] & 16.7k\\
+TC:LP & 79.3 & 90.3 & 70.3 [68.9--72.1] & 14.8k\\
+TC:LPS & 78.8 & 90.2 & 71.9 [69.1--73.4] & 14.7k\\
+OSB & 79.6 & 92.0 & 73.1 [69.6--79.9] & 18.8k\\
+OSB:P & 79.4 & 91.0 & 69.5 [69.1--69.9] & 16.3k\\\bottomrule
+\end{tabular}
+\caption{Crack branching, mean over three seeds. $^*$One seed has no branch point by the criterion, because its branches
+stay within $2\delta$ of the midline.}\label{tab:branch}
+\end{table}
+
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{All variants branch at about 70~mm}, 20~mm ahead of the pre-crack. The crack speed is the same within 2\%:
+the tip runs from about 79~mm at 28~$\mu$s to about 91~mm at 36~$\mu$s.
+\item The branch point is the most lattice-sensitive quantity. Constant-profile variants (TC:L, TC:LS, OSB) have one seed
+each that branches about 10~mm later. Parabolic profiles keep the range within 4~mm, which matches the Kalthoff result:
+P regularises the damage.
+\item Here $\nu=0.22$ in plane stress gives a negative coupling ($\zeta=-0.16$ with the continuum constants). TC and OSB
+behave alike, so a negative $\zeta$ causes no problem in dynamic fracture.
+\end{itemize}
+
+\input{wing.tex}
+
+\subsection{Near-incompressible Kalthoff--Winkler ($\nu=0.45$, $0.49$)}\label{sec:nu}
+Section~\ref{sec:incomp} showed that TC's short-wave shear stiffness grows like $\sqrt{K/G}$ as $\nu\to\frac12$, while
+OSB's stays bounded. To test whether this matters for fracture, we rerun the Kalthoff--Winkler test of \S\ref{sec:kw} with
+only $\nu$ changed (same $E$, $\rho$, $G_0$, impact speed; plane strain; $m=3$; seeds 0--1). The time step comes from a
+power iteration on each model, so the stiffer models are integrated stably. Table~\ref{tab:nu} gives the crack metrics
+for $\nu=0.3$ and $0.45$, Table~\ref{tab:nu49} the damage at $\nu=0.49$, and Fig.~\ref{fig:kwnu} the final damage.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llcccccc@{}}\toprule
+ & & \multicolumn{3}{c}{$\Delta x=0.5$~mm} & \multicolumn{3}{c}{$\Delta x=0.25$~mm}\\\cmidrule(lr){3-5}\cmidrule(l){6-8}
+$\nu$ & variant & angle [spread] & band, bonds & back & angle [spread] & band, bonds & back\\\midrule
+0.3 & TC & $65.9^\circ$ [2.2] & 1.12, 7.0k & 0 & $67.2^\circ$ [0.9] & 0.57, 13.7k & 0\\
+ & TC:LP & $66.1^\circ$ [3.1] & 0.90, 5.8k & 0 & $67.5^\circ$ [1.0] & 0.46, 11.5k & 0\\
+ & TC:LPS & $66.8^\circ$ [2.2] & 0.90, 5.7k & 0 & $67.1^\circ$ [1.6] & 0.46, 11.5k & 0\\
+ & OSB & $63.8^\circ$ [4.9] & 1.40, 11.7k & 34 & $66.7^\circ$ [1.7] & 0.68, 16.2k & 0\\
+ & OSB:P & $66.4^\circ$ [4.0] & 1.00, 6.2k & 0 & $68.0^\circ$ [0.9] & 0.51, 12.2k & 0\\\midrule
+0.45 & TC & $54.6^\circ$ [0.7] & 1.17, 12.7k & 21 & $66.7^\circ$ [0.4] & 0.52, 14.0k & 0\\
+ & TC:LP & $55.3^\circ$ [11.0] & 0.94, 11.0k & 31 & $65.8^\circ$ [1.9] & 0.41, 12.0k & 0\\
+ & TC:LPS & $55.1^\circ$ [6.4] & 1.05, 11.8k & 35 & $66.4^\circ$ [0.3] & 0.42, 11.9k & 0\\
+ & OSB & $50.8^\circ$ [6.3] & 2.41, 19.9k & 25 & $64.9^\circ$ [0.8] & 1.10, 36.7k & 16\\
+ & OSB:P & $64.4^\circ$ [6.8] & 1.66, 17.3k & 32 & $66.7^\circ$ [1.1] & 0.82, 22.6k & 0\\\bottomrule
+\end{tabular}
+\caption{Kalthoff--Winkler at $\nu=0.3$ (three seeds, from Table~\ref{tab:kw}) and $\nu=0.45$ (two seeds), $m=3$.
+Columns as in Table~\ref{tab:kw}; back: damaged area (mm$^2$) near the far edge opposite the impact
+($x>85$~mm, $|y|<30$~mm).}\label{tab:nu}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & \multicolumn{2}{c}{broken bonds} & \multicolumn{3}{c}{damaged nodes, $\Delta x=0.25$~mm}\\\cmidrule(lr){2-3}\cmidrule(l){4-6}
+variant & $\Delta x=0.5$ & $\Delta x=0.25$ & ligament, $D>0.35$ & rest, $D>0.35$ & rest, $D>0.05$\\\midrule
+TC & 251k & 923k & 74\% & 20.5\% & 77.6\%\\
+TC:LP & 235k & 816k & 69\% & 14.6\% & 69.2\%\\
+TC:LPS & 239k & 902k & 74\% & 17.2\% & 71.9\%\\
+OSB & 263k & 629k & 92\% & 7.1\% & 9.4\%\\
+OSB:P & 203k & 404k & 77\% & 2.5\% & 3.6\%\\\midrule
+all, $\nu=0.3$ & 6--12k & 12--16k & 0\% & 0.4--0.7\% & 0.9--1.3\%\\\bottomrule
+\end{tabular}
+\caption{Kalthoff--Winkler at $\nu=0.49$, mean of two seeds. Ligament: the struck part between the notches
+($x<50$~mm, $|y|<25$~mm); rest: all other nodes. $D$: nodal damage.}\label{tab:nu49}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.66\linewidth]{figs/kw_nu.pdf}
+\caption{Final damage of the Kalthoff--Winkler plate ($m=3$, $\Delta x=0.25$~mm, seed 0; impact on the left between the
+notches). Columns: $\nu=0.3$, $0.45$, $0.49$; rows: TC, TC:LPS, OSB, OSB:P. Grey level: nodal damage (nodes with
+$D<0.05$ not drawn).}\label{fig:kwnu}
+\end{figure}
+
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{$\nu=0.45$: no penalty for TC.} At $\Delta x=0.25$~mm all TC variants give the same single crack as at
+$\nu=0.3$ ($65.8$--$66.7^\circ$, broken bonds within 5\% and band 9--11\% narrower than at $\nu=0.3$, no damage near the far
+edge). OSB is the model that changes: its band doubles (0.68 to 1.10~mm), it breaks 2.3 times as many bonds, the cracks
+sprout short side branches (Fig.~\ref{fig:kwnu}), and constant-profile OSB again damages the far edge. OSB:P also
+widens its band by 60\%.
+\item At $\Delta x=0.5$~mm ($\delta=1.5$~mm) every model is under-resolved at $\nu=0.45$: the angle drops to
+$51$--$55^\circ$ (OSB:P $64^\circ$) with large seed spread, and all have some far-edge damage. Halving $\Delta x$ restores
+the $\nu=0.3$ answer, so this is a resolution effect, not a model difference.
+\item \textbf{$\nu=0.49$: every model fails, in different ways.} The struck ligament is pulverised in all of them
+(69--92\% of its nodes damaged). The cause is the critical stretch, not TC: with $E$ and $G_0$ fixed, $s_0\propto
+1/\sqrt{K}$ falls from $9.7\times10^{-3}$ ($\nu=0.3$) to $3.0\times10^{-3}$, below the shear strain of the impact,
+$v/c_s\approx5.8\times10^{-3}$ (ratio $s_0/(v/c_s)=1.77$, $1.06$, $0.51$ at $\nu=0.3$, $0.45$, $0.49$). A bond-stretch
+criterion calibrated through the bulk modulus cannot carry this load, whatever the model.
+\item \textbf{Where TC and OSB differ at $\nu=0.49$.} Outside the ligament, OSB's damage stays in discrete cracks (4--9\%
+of the nodes), while TC's spreads over the whole plate: 69--78\% of the nodes carry some damage, 15--21\% more than
+0.35. The S correction does not help (TC:LPS 72\%), because it fixes the affine moduli and not the non-affine
+stiffness of \S\ref{sec:incomp}. This is consistent with the short-wave argument: the impact sends broad-band waves
+through the plate, and TC's short-wave modes carry bond stretches $\propto\sqrt{K}$ that exceed the small $s_0$
+everywhere. OSB's short-wave shear stays at the scale $G$.
+\end{itemize}
+
+\keypoint{\textbf{Answer to \S\ref{sec:incomp}.} Up to $\nu=0.45$ the stiff short-wave shear of TC does not affect
+fracture; TC actually stays closer to its $\nu=0.3$ result than OSB does. At $\nu=0.49$ the stretch criterion fails for
+both models, and TC additionally spreads damage over the whole body while OSB keeps it local. Where the critical stretch
+falls below the expected shear strains ($s_0<v/c_s$ here) neither model should be used with a pure bond-stretch
+criterion; if one is, OSB degrades more gracefully.}
+
+\subsection{Three-dimensional runs}\label{sec:3d}
+\textbf{Set-up.} The same two tests in 3D ($\nu=0.3$ and $0.22$ as 3D materials, not plane strain), with free faces
+and the S correction on every face for the S variants. Kalthoff--Winkler: 9~mm thick plate, $m=3$, $\Delta x=0.5$~mm
+($\delta=1.5$~mm, 18 layers, 1.43~M nodes, 116~M bonds), seeds 0--2. Branching: 4~mm thick plate, $m=3$,
+$\Delta x=0.5$ and $0.25$~mm (8 and 16 layers, up to 1.02~M nodes), seed 0. The 3D solver is the same \texttt{pdlat.c}
+(\texttt{-DDIM=3}). Its seed-0 Kalthoff angles for TC, TC:LPS and OSB agree to $0.0^\circ$ with an independent earlier run
+of \texttt{kw3d.c}, which was verified against the Python reference to $10^{-8}$. That code also refined the
+Kalthoff plate to $\delta=0.75$~mm (36 layers, 11.4~M nodes); Table~\ref{tab:kw3dref} and Fig.~\ref{fig:kw3d} use it.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+variant & angle 3--25 / 25--50 / 50--80~mm & spread & damaged vol.\ (mm$^3$) & far edge (mm$^3$) & band, bonds\\\midrule
+TC & $67.6$ / $65.6$ / $66.2^\circ$ & 0.7 & 2095 & 385 & 0.98, 634k\\
+TC:LP & $68.1$ / $66.0$ / $66.6^\circ$ & 0.4 & 1674 & 188 & 0.83, 506k\\
+TC:LPS & $68.5$ / $66.4$ / $66.9^\circ$ & 0.4 & 1664 & 198 & 0.82, 508k\\
+OSB & $67.3$ / $65.4$ / $66.0^\circ$ & 0.7 & 2195 & 391 & 1.02, 673k\\
+OSB:P & $68.1$ / $66.4$ / $67.0^\circ$ & 0.3 & 1510 & 122 & 0.84, 464k\\\bottomrule
+\end{tabular}
+\caption{3D Kalthoff--Winkler, $\delta=1.5$~mm, mean of three seeds and both cracks. Spread: in the 25--50~mm band, over
+seeds and cracks. Damaged volume: nodes with damage $>0.35$; far edge: the part with $x>85$~mm, $|y|<30$~mm.}\label{tab:kw3d}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & $\delta=3$~mm (9 layers) & $\delta=1.5$~mm (18) & $\delta=0.75$~mm (36)\\\midrule
+TC:LPS & $64.3^\circ$, 435 & $66.6^\circ$, 198 & $67.3^\circ$, 0\\
+TC & $63.1^\circ$, 653 & $66.0^\circ$, 416 & $67.3^\circ$, 0\\
+OSB & $62.2^\circ$, 770 & $65.7^\circ$, 264 & $67.0^\circ$, 0\\\bottomrule
+\end{tabular}
+\caption{3D Kalthoff--Winkler under refinement at fixed $m=3$ (\texttt{kw3d.c}, seed 0): crack angle in the 25--50~mm band
+and far-edge damage (mm$^3$). 2D plane strain at $\delta=0.75$~mm gives $67.1$--$67.6^\circ$.}\label{tab:kw3dref}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.8\linewidth]{figs/kw3d.pdf}
+\caption{3D Kalthoff--Winkler under refinement (\texttt{kw3d.c}, seed 0): damage on the mid-plane, upper half, for TC:LPS,
+TC and OSB at $\delta=3$, $1.5$, $0.75$~mm, and the main-crack angle against $\delta$. Grey band: 2D result at
+$\delta=0.75$~mm.}\label{fig:kw3d}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & \multicolumn{3}{c}{$\Delta x=0.5$~mm ($\delta=1.5$~mm)} & \multicolumn{3}{c}{$\Delta x=0.25$~mm ($\delta=0.75$~mm)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+variant & tip 28 / 36~$\mu$s & branch point & bonds & tip 28 / 36~$\mu$s & branch point & bonds\\\midrule
+TC & 80.8 / 89.8 & 73.2 & 78k & 78.6 / 89.9 & 69.1 & 334k\\
+TC:LP & 80.8 / 90.8 & 73.8 & 70k & 79.4 / 89.6 & 69.4 & 304k\\
+TC:LPS & 79.2 / 90.2 & 72.2 & 73k & 78.6 / 88.9 & 68.6 & 310k\\
+OSB & 78.8 / 90.8 & 72.2 & 80k & 78.9 / 90.4 & 68.9 & 341k\\
+OSB:P & 78.2 / 90.2 & 72.8 & 72k & 78.9 / 89.9 & 68.9 & 305k\\\bottomrule
+\end{tabular}
+\caption{3D crack branching, 4~mm plate, $m=3$, seed 0. Positions in mm.}\label{tab:branch3d}
+\end{table}
+
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{3D reproduces 2D.} At $\delta=1.5$~mm the Kalthoff angles in the 25--50~mm band are $65.4$--$66.4^\circ$, within
+$0.4^\circ$ of 2D plane strain at the same $\delta$ for the TC variants and OSB:P (Table~\ref{tab:kw}); constant-profile
+OSB is $1.6^\circ$ higher in 3D. Under refinement the 3D angle converges to $67.0$--$67.3^\circ$, within $0.3^\circ$ of 2D
+(Table~\ref{tab:kw3dref}). Branching gives the same crack speed as in 2D (tip at about 79 and 90~mm at 28 and
+36~$\mu$s) and a branch point of $68.6$--$69.4$~mm on the fine grid, inside the 2D range.
+\item \textbf{The thickness averages out the lattice noise.} The seed spread of the angle is $0.3$--$0.7^\circ$ in 3D
+against $2$--$5^\circ$ in 2D at the same $\delta$: each crack front samples 18 independently jittered layers.
+\item \textbf{The far-edge damage in 3D is a resolution effect for every model.} At $\delta=1.5$~mm all models grow
+secondary cracks towards the far edge (Fig.~\ref{fig:kw3d}); TC:LP, TC:LPS and OSB:P damage a third to a half as
+much volume there as TC and OSB.
+At $\delta=0.75$~mm it is gone in every model.
+\item \textbf{The profile again decides the damage volume.} P reduces the damaged volume and the broken bonds by 20\% for
+TC (TC:LP against TC) and by 31\% for OSB. With the constant profile TC and OSB differ by 5--6\%; with P, OSB:P damages
+9\% less than TC:LPS. S has no visible effect (TC:LP against TC:LPS).
+\end{itemize}

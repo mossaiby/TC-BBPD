@@ -1,0 +1,6 @@
+  [osb_nu0.7778_lam1.5_free_m3] step 500/2868 t=13.6 us  a=12.7 mm  D=1.915e+00  off-plane=1920  wall=144s
+  [osb_nu0.7778_lam1.5_free_m3] step 1000/2868 t=27.2 us  a=12.7 mm  D=2.080e+00  off-plane=2132  wall=288s
+  [osb_nu0.7778_lam1.5_free_m3] step 1500/2868 t=40.8 us  a=12.7 mm  D=2.225e+00  off-plane=2318  wall=477s
+  [osb_nu0.7778_lam1.5_free_m3] step 2000/2868 t=54.4 us  a=12.7 mm  D=2.284e+00  off-plane=2396  wall=637s
+  [osb_nu0.7778_lam1.5_free_m3] step 2500/2868 t=68.0 us  a=12.7 mm  D=2.306e+00  off-plane=2430  wall=819s
+osb_nu0.7778_lam1.5_free_m3: s0=1.4631e-03 eps=4.714e-04 (eps/s0=0.32)  G_meas/G0=nan  per tip advance nan  v=nan m/s  off-plane share=nan  K rate/G=nan

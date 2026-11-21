@@ -1,0 +1,16 @@
+{'variant': 'osb:P', 'd': 3, 'case': 'branching', 'm': 3.0, 'dx': 0.00025, 'seed': 2, 'model': 1, 'prof': 1, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.0015746450058707192, 'lam': 23185011709.60187, 'mu': 29508196721.311478, 'K': 42857142857.14285, 'G': 29508196721.311478, 'rho': 2440.0}
+
+libgomp: Affinity not supported on this configuration
+d 3 case 1 model 1 prof 1 surf 0 m 3 dx 0.25 mm nz 16 jitter results/pdlat/branching_osb_P_d3_m3_dx0.25_t4_s2_jit.bin: nodes 1024000, bonds 82893296 (pre-cut 337823), offsets 178, per-node Q 1024000, threads 16, setup 0.4 s
+power iteration: omega_max 3.174587e+07, dt 2.583013e-08 (33.0 s)
+  step 200/1781  t=5.2 us  broken=2  wall=111s
+  step 400/1781  t=10.3 us  broken=14097  wall=220s
+  step 600/1781  t=15.5 us  broken=31815  wall=328s
+  step 800/1781  t=20.7 us  broken=67766  wall=435s
+  step 1000/1781  t=25.8 us  broken=125021  wall=543s
+  step 1200/1781  t=31.0 us  broken=159353  wall=651s
+  step 1400/1781  t=36.2 us  broken=204074  wall=759s
+  step 1600/1781  t=41.3 us  broken=229022  wall=867s
+  step 1781/1781  t=46.0 us  broken=231177  wall=964s
+wrote results/pdlat/branching_osb_P_d3_m3_dx0.25_t4_s2.bin, total 998 s
+wrote results/pdlat/branching_osb_P_d3_m3_dx0.25_t4_s2.npz

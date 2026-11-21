@@ -1,0 +1,13 @@
+{'variant': 'tc:LS|osb', 'd': 2, 'case': 'branching', 'm': 4.0, 'dx': 0.00025, 'seed': 2, 'model': 0, 'prof': 0, 'surf': 1, 'c': np.float64(2.050022002046984e+20), 'zeta': np.float64(-0.15088089667157778), 's0': 0.0015471080659616699, 'lam': 16645649432.534678, 'mu': 29508196721.311478, 'K': 46153846153.84615, 'G': 29508196721.311478, 'rho': 2440.0, 'hyb': 2}
+
+libgomp: Affinity not supported on this configuration
+hybrid 2: TC:S layer nodes 4416 (6.90% of 64000)
+d 2 case 1 model 0 prof 0 surf 1 m 4 dx 0.25 mm nz 1 jitter results/pdlat/branching_tc_LS_in_osb_d2_m4_dx0.25_s2_jit.bin: nodes 64000, bonds 2138040 (pre-cut 13548), offsets 68, per-node Q 4416, threads 16, setup 0.4 s
+power iteration: omega_max 1.726546e+07, dt 4.749366e-08 (4.4 s)
+  step 200/969  t=9.5 us  broken=612  wall=12s
+  step 400/969  t=19.0 us  broken=3139  wall=23s
+  step 600/969  t=28.5 us  broken=9300  wall=32s
+  step 800/969  t=38.0 us  broken=14224  wall=41s
+  step 969/969  t=46.0 us  broken=15518  wall=47s
+wrote results/pdlat/branching_tc_LS_in_osb_d2_m4_dx0.25_s2.bin, total 52 s
+wrote results/pdlat/branching_tc_LS_in_osb_d2_m4_dx0.25_s2.npz

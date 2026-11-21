@@ -1,0 +1,5 @@
+{'case': 'branching3d', 'variant': 'osb', 'K': 42857142857.14285, 'G': 29508196721.311478, 'nu': 0.22, 's0': np.float64(0.0009993643911705664), 'm': 3.0, 'dx': 0.0005, 'thick': 0.004, 'delta': 0.0015, 'dt': np.float64(6.347432375148076e-08), 'nodes': 128000, 'bonds': 9349936}
+  [branching3d/osb] step 200/725  t=12.7 us  broken=91184  wall=450s
+  [branching3d/osb] step 400/725  t=25.4 us  broken=148706  wall=857s
+  [branching3d/osb] step 600/725  t=38.1 us  broken=221224  wall=1246s
+wrote results/3d/branching_osb_m3_dx0.5.npz

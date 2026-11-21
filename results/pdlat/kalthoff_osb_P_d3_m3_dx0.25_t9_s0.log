@@ -1,0 +1,24 @@
+{'variant': 'osb:P', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 1, 'prof': 1, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.012003451647642754, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 158333333333.33334, 'G': 73076923076.92308, 'rho': 8000.0}
+
+libgomp: Affinity not supported on this configuration
+d 3 case 0 model 1 prof 1 surf 0 m 3 dx 0.25 mm nz 36 jitter -: nodes 11433600, bonds 508382852 (pre-cut 0), offsets 92, per-node Q 1474688, threads 16, setup 1.7 s
+power iteration: omega_max 2.998840e+07, dt 2.734391e-08 (139.4 s)
+  step 200/3292  t=5.5 us  broken=0  wall=456s
+  step 400/3292  t=10.9 us  broken=0  wall=897s
+  step 600/3292  t=16.4 us  broken=0  wall=1333s
+  step 800/3292  t=21.9 us  broken=348  wall=1767s
+  step 1000/3292  t=27.3 us  broken=53648  wall=2221s
+  step 1200/3292  t=32.8 us  broken=194560  wall=2668s
+  step 1400/3292  t=38.3 us  broken=374322  wall=3116s
+  step 1600/3292  t=43.8 us  broken=561682  wall=6335s
+  step 1800/3292  t=49.2 us  broken=744166  wall=6842s
+  step 2000/3292  t=54.7 us  broken=920686  wall=7332s
+  step 2200/3292  t=60.2 us  broken=1056020  wall=7844s
+  step 2400/3292  t=65.6 us  broken=1171486  wall=8389s
+  step 2600/3292  t=71.1 us  broken=1266460  wall=9063s
+  step 2800/3292  t=76.6 us  broken=1334084  wall=10052s
+  step 3000/3292  t=82.0 us  broken=1392524  wall=11082s
+  step 3200/3292  t=87.5 us  broken=1399190  wall=12150s
+  step 3292/3292  t=90.0 us  broken=1399530  wall=12626s
+wrote results/pdlat/kalthoff_osb_P_d3_m3_dx0.25_t9_s0.bin, total 12769 s
+wrote results/pdlat/kalthoff_osb_P_d3_m3_dx0.25_t9_s0.npz

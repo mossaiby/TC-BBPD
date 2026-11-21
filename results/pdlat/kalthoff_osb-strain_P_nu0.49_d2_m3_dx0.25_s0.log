@@ -1,0 +1,55 @@
+{'variant': 'osb-strain:P@0.49', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 1, 'prof': 1, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.005457649379850317, 'lam': 3124161073825.495, 'mu': 63758389261.74497, 'K': 3187919463087.24, 'G': 63758389261.74497, 'rho': 8000.0}
+d 2 case 0 model 1 prof 1 surf 0 m 3 dx 0.25 mm nz 1 jitter -: nodes 317600, bonds 3787254 (pre-cut 0), offsets 24, per-node Q 6384, threads 16, setup 0.0 s
+power iteration: omega_max 9.078544e+07, dt 9.032285e-09 (0.9 s)
+  step 200/9965  t=1.8 us  broken=0  wall=3s
+  step 400/9965  t=3.6 us  broken=0  wall=6s
+  step 600/9965  t=5.4 us  broken=12  wall=8s
+  step 800/9965  t=7.2 us  broken=222  wall=11s
+  step 1000/9965  t=9.0 us  broken=1572  wall=14s
+  step 1200/9965  t=10.8 us  broken=9870  wall=17s
+  step 1400/9965  t=12.6 us  broken=45867  wall=20s
+  step 1600/9965  t=14.5 us  broken=88643  wall=22s
+  step 1800/9965  t=16.3 us  broken=165060  wall=25s
+  step 2000/9965  t=18.1 us  broken=310512  wall=28s
+  step 2200/9965  t=19.9 us  broken=340068  wall=30s
+  step 2400/9965  t=21.7 us  broken=349348  wall=33s
+  step 2600/9965  t=23.5 us  broken=355295  wall=35s
+  step 2800/9965  t=25.3 us  broken=359795  wall=38s
+  step 3000/9965  t=27.1 us  broken=365323  wall=40s
+  step 3200/9965  t=28.9 us  broken=369781  wall=43s
+  step 3400/9965  t=30.7 us  broken=373275  wall=45s
+  step 3600/9965  t=32.5 us  broken=376818  wall=48s
+  step 3800/9965  t=34.3 us  broken=380427  wall=51s
+  step 4000/9965  t=36.1 us  broken=385539  wall=53s
+  step 4200/9965  t=37.9 us  broken=389377  wall=56s
+  step 4400/9965  t=39.7 us  broken=393430  wall=58s
+  step 4600/9965  t=41.5 us  broken=397384  wall=61s
+  step 4800/9965  t=43.4 us  broken=400874  wall=63s
+  step 5000/9965  t=45.2 us  broken=403868  wall=66s
+  step 5200/9965  t=47.0 us  broken=405358  wall=68s
+  step 5400/9965  t=48.8 us  broken=406444  wall=71s
+  step 5600/9965  t=50.6 us  broken=407793  wall=73s
+  step 5800/9965  t=52.4 us  broken=410813  wall=76s
+  step 6000/9965  t=54.2 us  broken=412317  wall=78s
+  step 6200/9965  t=56.0 us  broken=412771  wall=81s
+  step 6400/9965  t=57.8 us  broken=413027  wall=83s
+  step 6600/9965  t=59.6 us  broken=413224  wall=86s
+  step 6800/9965  t=61.4 us  broken=413396  wall=88s
+  step 7000/9965  t=63.2 us  broken=413564  wall=91s
+  step 7200/9965  t=65.0 us  broken=413690  wall=93s
+  step 7400/9965  t=66.8 us  broken=413826  wall=96s
+  step 7600/9965  t=68.6 us  broken=413956  wall=98s
+  step 7800/9965  t=70.5 us  broken=414080  wall=101s
+  step 8000/9965  t=72.3 us  broken=414201  wall=103s
+  step 8200/9965  t=74.1 us  broken=414775  wall=106s
+  step 8400/9965  t=75.9 us  broken=418078  wall=108s
+  step 8600/9965  t=77.7 us  broken=418883  wall=111s
+  step 8800/9965  t=79.5 us  broken=419400  wall=114s
+  step 9000/9965  t=81.3 us  broken=419752  wall=116s
+  step 9200/9965  t=83.1 us  broken=420161  wall=119s
+  step 9400/9965  t=84.9 us  broken=421281  wall=121s
+  step 9600/9965  t=86.7 us  broken=422237  wall=124s
+  step 9800/9965  t=88.5 us  broken=422945  wall=126s
+  step 9965/9965  t=90.0 us  broken=423331  wall=128s
+wrote results/pdlat/kalthoff_osb-strain_P_nu0.49_d2_m3_dx0.25_s0.bin, total 129 s
+wrote results/pdlat/kalthoff_osb-strain_P_nu0.49_d2_m3_dx0.25_s0.npz

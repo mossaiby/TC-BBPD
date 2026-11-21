@@ -1,0 +1,6 @@
+{'case': 'branching3d', 'variant': 'tc:LPS', 'zeta': np.float64(-0.08400984609363417), 'c': np.float64(1.6756278380286023e+23), 'nu': 0.22, 's0': np.float64(0.0011669086188362161), 'profile': 'parabolic', 'surface': True, 'm': 3.0, 'dx': 0.0005, 'thick': 0.004, 'delta': 0.0015, 'dt': np.float64(5.0398931784025066e-08), 'nodes': 128000, 'bonds': 9349936}
+  [branching3d/tc:LPS] step 200/913  t=10.1 us  broken=85188  wall=1140s
+  [branching3d/tc:LPS] step 400/913  t=20.2 us  broken=110892  wall=1928s
+  [branching3d/tc:LPS] step 600/913  t=30.2 us  broken=165386  wall=2562s
+  [branching3d/tc:LPS] step 800/913  t=40.3 us  broken=224148  wall=3205s
+wrote results/3d/branching_tc_LPS_m3_dx0.5.npz

@@ -1,0 +1,5 @@
+{'case': 'branching3d', 'variant': 'tc', 'zeta': -0.10948905109489043, 'c': 5.446801487235511e+22, 'nu': 0.22, 's0': np.float64(0.0010366912900311221), 'profile': 'constant', 'surface': False, 'm': 3.0, 'dx': 0.0005, 'thick': 0.004, 'delta': 0.0015, 'dt': np.float64(6.822821768169492e-08), 'nodes': 128000, 'bonds': 9349936}
+  [branching3d/tc] step 200/675  t=13.6 us  broken=94794  wall=664s
+  [branching3d/tc] step 400/675  t=27.3 us  broken=161582  wall=1330s
+  [branching3d/tc] step 600/675  t=40.9 us  broken=232106  wall=1979s
+wrote results/3d/branching_tc_m3_dx0.5.npz

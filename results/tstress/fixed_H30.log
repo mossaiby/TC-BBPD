@@ -1,0 +1,2 @@
+zeta=+1.00  G_meas=416.957  G0_cont=26.407  G0_lat=26.580  G/G0_cont=15.7896  G/G0_lat=15.6872  off-share=0.912  breaks=1944 off-plane=1633 (max |y| 14.5)  Delta_c in [11.6027,11548511265580.2598]
+FAILED: zeta=1.5: fit window not reached (Delta doubled at a=20.3); a_max=20.3, Delta first/last=8.7161/17.6060, breaks=1990

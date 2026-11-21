@@ -1,0 +1,2 @@
+FAILED: zeta=1.0: fit window not reached (Delta doubled at a=26.2); a_max=26.2, Delta first/last=3.2615/6.6209, breaks=1758
+FAILED: zeta=1.5: fit window not reached (Delta doubled at a=24.9); a_max=24.9, Delta first/last=3.1040/6.2379, breaks=1498

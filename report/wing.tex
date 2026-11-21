@@ -1,0 +1,73 @@
+\subsection{Wing cracks under uniaxial compression}\label{sec:wing}
+This is the test of Li et al.\ (their Sec.~8.4), after the gypsum experiments of Bobet \& Einstein: a
+$76.2\times152.4$~mm plate with two open flaws of length 12.7~mm at $45^\circ$, either coplanar (ligament 12.7~mm) or
+stepped (ligament 12.7~mm, step 12.7~mm). The material is $E=5.96$~GPa, $\nu=0.24$ (plane stress),
+$G_c=24$~N/m, and the grid is theirs: $\delta=1.5$~mm, $\Delta x=0.375$~mm ($m=4$).
+
+\paragraph{Set-up.} The top layer of nodes (one horizon thick) is a rigid platen moving down at 0.4~m/s after a 100~\textmu s
+ramp; the bottom layer is fixed vertically and one bottom node horizontally. Platen contact is frictionless and the
+platen layers cannot break. Mass-proportional damping $\eta=\tfrac12\pi c_p/H$ removes the lowest mode, so the load is
+applied quasi-statically. Bonds cut by a flaw carry no force. Bonds that break during the run carry a contact force
+$c\,\beta\,g\,s$ when compressed ($s<0$), with $c$ the TC bond constant at the same $E,\nu$, so new cracks cannot
+interpenetrate. The platen reaction divided by the width gives the mean stress. The C solver agrees with the Python
+reference to $10^{-8}$ or better for all five models and both layouts.
+
+\paragraph{Flaw faces.} When the pre-cut bonds also carry contact force (closed flaws), the flaw is locked: a central contact
+bond across a $45^\circ$ flaw resists sliding as well as closing. No wing cracks form and the plate fails by
+crushing at 33--35~MPa and $U\approx0.85$~mm. The flaws are therefore left open, as in the experiments; a frictional
+contact model would be needed for closed flaws.
+
+\paragraph{Results.} Figure~\ref{fig:wingcurves} gives the load curves and Table~\ref{tab:wing} the peaks. All models peak at
+21.8--23.3~MPa and $U=0.61$--$0.71$~mm, close to the coalescence load Li et al.\ report ($U\approx0.62$--$0.65$~mm)
+and to the measured 22--25~MPa. The models differ mainly after the peak: the ones with the parabolic profile (P)
+soften faster than those without. The jittered repeats move the peak by at most 0.7~MPa and 0.05~mm. Halving the
+loading rate (coarse grid, $m=3$) lowers the peak from 25.6 to 24.1~MPa, so the main runs carry a rate effect of a few
+per cent.
+
+\begin{table}[t]\centering\small
+\caption{Peak mean stress and platen displacement at the peak ($m=4$, $\Delta x=0.375$~mm). The second value in each cell
+is the jittered repeat where run.}
+\label{tab:wing}
+\begin{tabular}{lcccc}
+\hline
+ & \multicolumn{2}{c}{coplanar} & \multicolumn{2}{c}{stepped}\\
+model & peak (MPa) & $U$ (mm) & peak (MPa) & $U$ (mm)\\
+\hline
+TC:LPS & 22.97 / 22.95 & 0.610 / 0.654 & 23.32 / 22.66 & 0.671 / 0.641\\
+TC:LP  & 22.72 & 0.622 & 22.99 & 0.651\\
+TC     & 21.86 & 0.662 & 22.85 & 0.677\\
+OSB:P  & 21.80 / 21.78 & 0.625 / 0.637 & 22.58 / 22.11 & 0.682 / 0.646\\
+OSB    & 22.19 & 0.686 & 23.15 & 0.712\\
+\hline
+Li et al.\ (2025) & \multicolumn{2}{c}{coalescence at $U\approx0.62$--$0.65$} & \multicolumn{2}{c}{}\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/wing_curves.pdf}
+\caption{Mean stress against platen displacement for the two flaw layouts. Blue: TC variants; orange: OSB variants.}
+\label{fig:wingcurves}
+\end{figure}
+
+\paragraph{Crack patterns.} Figure~\ref{fig:wingmaps} shows damage for TC:LPS and OSB:P. Both models grow wing cracks from the
+flaw tips by $U=0.55$~mm, before the peak. In the coplanar case the inner tips then link through a
+tensile bridge, and the plate splits after the peak. In the stepped case TC:LPS links the flaws at the peak through a
+crack between the inner tips, while OSB:P has not linked them at the same $U$; after the peak both break up. The
+wing cracks run fairly straight at about $30^\circ$ to the load axis rather than curving fully into it as in the
+experiments; OSB:P does the same, so this comes from the shared bond-breaking rule, not from the coupling term.
+
+Two points matter for the comparison with Li et al.:
+\begin{itemize}
+\item At $\nu=0.24$ in plane stress, TC's coupling is negative ($\zeta=-0.115$). This is the branch Li et al.\ reject as
+unrealistic; here it is stable and gives wing cracks and peak loads that match both their model and the experiment.
+\item TC breaks bonds only in tension. Li et al.\ add a shear failure mode and show shear cracks in this test; TC
+has none, and all coalescence seen here is tensile.
+\end{itemize}
+
+\begin{figure}[p]\centering
+\includegraphics[height=0.88\textheight]{figs/wing_maps.pdf}
+\caption{Damage (nodes with damage above 0.05) for OSB:P and TC:LPS, coplanar and stepped flaws, before, near and
+after the peak. Magenta: flaws.}
+\label{fig:wingmaps}
+\end{figure}

@@ -1,0 +1,13 @@
+{'case': 'kalthoff', 'variant': 'osb-strain', 'zeta': nan, 'nu2D': 0.4285714285714286, 'c': nan, 'K2D': 182692307692.30768, 'G': 73076923076.92307, 's0': np.float64(0.013518475227243146), 'delta': 0.00075, 'dx': 0.00025, 'm': 3.0, 'dt': np.float64(3.794734847914512e-08), 'nodes': 317600, 'bonds': 5675290}
+  [kalthoff/osb-strain] step 200/2372  t=7.6 us  broken=0  wall=698s
+  [kalthoff/osb-strain] step 400/2372  t=15.2 us  broken=0  wall=1140s
+  [kalthoff/osb-strain] step 600/2372  t=22.8 us  broken=2  wall=1425s
+  [kalthoff/osb-strain] step 800/2372  t=30.4 us  broken=2518  wall=1705s
+  [kalthoff/osb-strain] step 1000/2372  t=37.9 us  broken=6692  wall=2131s
+  [kalthoff/osb-strain] step 1200/2372  t=45.5 us  broken=10940  wall=2498s
+  [kalthoff/osb-strain] step 1400/2372  t=53.1 us  broken=14994  wall=2799s
+  [kalthoff/osb-strain] step 1600/2372  t=60.7 us  broken=18922  wall=3063s
+  [kalthoff/osb-strain] step 1800/2372  t=68.3 us  broken=21664  wall=3329s
+  [kalthoff/osb-strain] step 2000/2372  t=75.9 us  broken=23524  wall=3608s
+  [kalthoff/osb-strain] step 2200/2372  t=83.5 us  broken=24476  wall=3886s
+wrote results/kalthoff_osb-strain_m3_dx0.25_s0.npz

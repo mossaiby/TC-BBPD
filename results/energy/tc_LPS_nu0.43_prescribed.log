@@ -1,0 +1,4 @@
+  [tc_LPS_nu0.43_lam2_prescribed_m3] step 500/3164 t=12.3 us  a=36.9 mm  D=3.850e+00  off-plane=0  wall=134s
+  [tc_LPS_nu0.43_lam2_prescribed_m3] step 1000/3164 t=24.7 us  a=66.0 mm  D=7.967e+00  off-plane=0  wall=248s
+  [tc_LPS_nu0.43_lam2_prescribed_m3] step 1500/3164 t=37.0 us  a=95.2 mm  D=1.209e+01  off-plane=0  wall=294s
+tc_LPS_nu0.43_lam2_prescribed_m3: s0=2.0414e-03 eps=7.819e-04 (eps/s0=0.38)  G_meas/G0=1.053  per tip advance 1.053  v=2363 m/s  off-plane share=0.000  K rate/G=0.49

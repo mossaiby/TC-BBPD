@@ -1,0 +1,30 @@
+{'variant': 'osb-strain:P@0.49', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 0, 'model': 1, 'prof': 1, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.003859140885830715, 'lam': 3124161073825.495, 'mu': 63758389261.74497, 'K': 3187919463087.24, 'G': 63758389261.74497, 'rho': 8000.0}
+d 2 case 0 model 1 prof 1 surf 0 m 3 dx 0.5 mm nz 1 jitter -: nodes 79600, bonds 943254 (pre-cut 2), offsets 24, per-node Q 3184, threads 16, setup 0.0 s
+power iteration: omega_max 4.539272e+07, dt 1.806457e-08 (0.2 s)
+  step 200/4983  t=3.6 us  broken=1430  wall=1s
+  step 400/4983  t=7.2 us  broken=19733  wall=1s
+  step 600/4983  t=10.8 us  broken=90521  wall=2s
+  step 800/4983  t=14.5 us  broken=141398  wall=3s
+  step 1000/4983  t=18.1 us  broken=153669  wall=3s
+  step 1200/4983  t=21.7 us  broken=159490  wall=4s
+  step 1400/4983  t=25.3 us  broken=165221  wall=4s
+  step 1600/4983  t=28.9 us  broken=170580  wall=5s
+  step 1800/4983  t=32.5 us  broken=174837  wall=5s
+  step 2000/4983  t=36.1 us  broken=180432  wall=6s
+  step 2200/4983  t=39.7 us  broken=187137  wall=7s
+  step 2400/4983  t=43.4 us  broken=191592  wall=7s
+  step 2600/4983  t=47.0 us  broken=196169  wall=8s
+  step 2800/4983  t=50.6 us  broken=200128  wall=8s
+  step 3000/4983  t=54.2 us  broken=202075  wall=9s
+  step 3200/4983  t=57.8 us  broken=203332  wall=9s
+  step 3400/4983  t=61.4 us  broken=204376  wall=10s
+  step 3600/4983  t=65.0 us  broken=205009  wall=10s
+  step 3800/4983  t=68.6 us  broken=205740  wall=11s
+  step 4000/4983  t=72.3 us  broken=206530  wall=11s
+  step 4200/4983  t=75.9 us  broken=207189  wall=12s
+  step 4400/4983  t=79.5 us  broken=207587  wall=13s
+  step 4600/4983  t=83.1 us  broken=207930  wall=13s
+  step 4800/4983  t=86.7 us  broken=208246  wall=14s
+  step 4983/4983  t=90.0 us  broken=208523  wall=14s
+wrote results/pdlat/kalthoff_osb-strain_P_nu0.49_d2_m3_dx0.5_s0.bin, total 14 s
+wrote results/pdlat/kalthoff_osb-strain_P_nu0.49_d2_m3_dx0.5_s0.npz

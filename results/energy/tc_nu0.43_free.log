@@ -1,0 +1,5 @@
+  [tc_nu0.43_lam2_free_m3] step 500/2164 t=18.0 us  a=29.1 mm  D=6.890e+00  off-plane=3304  wall=206s
+  [tc_nu0.43_lam2_free_m3] step 1000/2164 t=36.1 us  a=29.2 mm  D=1.140e+01  off-plane=6768  wall=444s
+  [tc_nu0.43_lam2_free_m3] step 1500/2164 t=54.1 us  a=29.2 mm  D=1.279e+01  off-plane=7840  wall=598s
+  [tc_nu0.43_lam2_free_m3] step 2000/2164 t=72.1 us  a=29.2 mm  D=1.281e+01  off-plane=7860  wall=687s
+tc_nu0.43_lam2_free_m3: s0=1.8151e-03 eps=7.819e-04 (eps/s0=0.43)  G_meas/G0=nan  per tip advance nan  v=nan m/s  off-plane share=nan  K rate/G=nan

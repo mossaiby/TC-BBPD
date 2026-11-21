@@ -1,0 +1,7 @@
+{'case': 'branching', 'variant': 'osb', 'zeta': nan, 'nu2D': 0.22, 'c': nan, 'K2D': 46153846153.84615, 'G': 29508196721.311478, 's0': np.float64(0.0015585133790935398), 'delta': 0.001, 'dx': 0.00025, 'm': 4, 'dt': np.float64(4.5836366994371786e-08), 'nodes': 64000, 'bonds': 2138040}
+  [branching/osb] step 200/1004  t=9.2 us  broken=14394  wall=105s
+  [branching/osb] step 400/1004  t=18.3 us  broken=18214  wall=211s
+  [branching/osb] step 600/1004  t=27.5 us  broken=28999  wall=314s
+  [branching/osb] step 800/1004  t=36.7 us  broken=38319  wall=418s
+  [branching/osb] step 1000/1004  t=45.8 us  broken=45475  wall=489s
+wrote results/branching_osb.npz

@@ -1,0 +1,12 @@
+{'variant': 'tc:LPS', 'd': 3, 'case': 'branching', 'm': 3.0, 'dx': 0.0005, 'seed': 1, 'model': 0, 'prof': 1, 'surf': 1, 'c': np.float64(1.6756278380286023e+23), 'zeta': np.float64(-0.08400984609363417), 's0': 0.0011669086188362161, 'lam': 23185011709.60187, 'mu': 29508196721.311478, 'K': 0.0, 'G': 0.0, 'rho': 2440.0}
+
+libgomp: Affinity not supported on this configuration
+d 3 case 1 model 0 prof 1 surf 1 m 3 dx 0.5 mm nz 8 jitter results/pdlat/branching_tc_LPS_d3_m3_dx0.5_t4_s1_jit.bin: nodes 128000, bonds 9349936 (pre-cut 77783), offsets 178, per-node Q 128000, threads 16, setup 0.1 s
+power iteration: omega_max 1.689552e+07, dt 4.853357e-08 (4.9 s)
+  step 200/948  t=9.7 us  broken=2858  wall=17s
+  step 400/948  t=19.4 us  broken=13054  wall=33s
+  step 600/948  t=29.1 us  broken=38697  wall=49s
+  step 800/948  t=38.8 us  broken=63101  wall=66s
+  step 948/948  t=46.0 us  broken=72751  wall=78s
+wrote results/pdlat/branching_tc_LPS_d3_m3_dx0.5_t4_s1.bin, total 83 s
+wrote results/pdlat/branching_tc_LPS_d3_m3_dx0.5_t4_s1.npz

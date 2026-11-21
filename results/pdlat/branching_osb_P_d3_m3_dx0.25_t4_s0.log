@@ -1,0 +1,14 @@
+{'variant': 'osb:P', 'd': 3, 'case': 'branching', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 1, 'prof': 1, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.0015746450058707192, 'lam': 23185011709.60187, 'mu': 29508196721.311478, 'K': 42857142857.14285, 'G': 29508196721.311478, 'rho': 2440.0}
+d 3 case 1 model 1 prof 1 surf 0 m 3 dx 0.25 mm nz 16 jitter -: nodes 1024000, bonds 43699044 (pre-cut 141784), offsets 92, per-node Q 282688, threads 16, setup 0.1 s
+power iteration: omega_max 3.196568e+07, dt 2.565251e-08 (11.4 s)
+  step 200/1794  t=5.1 us  broken=0  wall=37s
+  step 400/1794  t=10.3 us  broken=13766  wall=74s
+  step 600/1794  t=15.4 us  broken=31964  wall=111s
+  step 800/1794  t=20.5 us  broken=66946  wall=149s
+  step 1000/1794  t=25.7 us  broken=133172  wall=186s
+  step 1200/1794  t=30.8 us  broken=173674  wall=223s
+  step 1400/1794  t=35.9 us  broken=231732  wall=260s
+  step 1600/1794  t=41.0 us  broken=289300  wall=297s
+  step 1794/1794  t=46.0 us  broken=305350  wall=332s
+wrote results/pdlat/branching_osb_P_d3_m3_dx0.25_t4_s0.bin, total 344 s
+wrote results/pdlat/branching_osb_P_d3_m3_dx0.25_t4_s0.npz

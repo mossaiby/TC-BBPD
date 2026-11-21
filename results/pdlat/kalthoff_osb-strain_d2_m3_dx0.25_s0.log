@@ -1,0 +1,17 @@
+{'variant': 'osb-strain', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 1, 'prof': 0, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.01338696406176668, 'lam': 109615384615.38461, 'mu': 73076923076.92307, 'K': 182692307692.30768, 'G': 73076923076.92307, 'rho': 8000.0}
+d 2 case 0 model 1 prof 0 surf 0 m 3 dx 0.25 mm nz 1 jitter -: nodes 317600, bonds 5675290 (pre-cut 0), offsets 36, per-node Q 9552, threads 16, setup 0.0 s
+power iteration: omega_max 2.160898e+07, dt 3.794719e-08 (1.4 s)
+  step 200/2372  t=7.6 us  broken=0  wall=4s
+  step 400/2372  t=15.2 us  broken=0  wall=9s
+  step 600/2372  t=22.8 us  broken=2  wall=13s
+  step 800/2372  t=30.4 us  broken=1646  wall=18s
+  step 1000/2372  t=37.9 us  broken=4464  wall=23s
+  step 1200/2372  t=45.5 us  broken=7242  wall=27s
+  step 1400/2372  t=53.1 us  broken=9990  wall=32s
+  step 1600/2372  t=60.7 us  broken=12530  wall=37s
+  step 1800/2372  t=68.3 us  broken=14216  wall=41s
+  step 2000/2372  t=75.9 us  broken=15368  wall=46s
+  step 2200/2372  t=83.5 us  broken=15876  wall=51s
+  step 2372/2372  t=90.0 us  broken=15890  wall=55s
+wrote results/pdlat/kalthoff_osb-strain_d2_m3_dx0.25_s0.bin, total 56 s
+wrote results/pdlat/kalthoff_osb-strain_d2_m3_dx0.25_s0.npz

@@ -1,0 +1,30 @@
+tc:LS|osb 2 branching 4 0.25 0
+tc:LS|bb 2 branching 4 0.25 0
+tc:LS 2 branching 4 0.25 0
+tc:LS@0.3333333333333333 2 branching 4 0.25 0
+tc:L@0.3333333333333333 2 branching 4 0.25 0
+tc:LS|osb 2 branching 4 0.25 1
+tc:LS|bb 2 branching 4 0.25 1
+tc:LS 2 branching 4 0.25 1
+tc:LS@0.3333333333333333 2 branching 4 0.25 1
+tc:L@0.3333333333333333 2 branching 4 0.25 1
+tc:LS|osb 2 branching 4 0.25 2
+tc:LS|bb 2 branching 4 0.25 2
+tc:LS 2 branching 4 0.25 2
+tc:LS@0.3333333333333333 2 branching 4 0.25 2
+tc:L@0.3333333333333333 2 branching 4 0.25 2
+tc:LS|osb 3 kalthoff 3 0.5 0 9
+tc:LS|bb 3 kalthoff 3 0.5 0 9
+tc:LS 3 kalthoff 3 0.5 0 9
+tc:LS@0.25 3 kalthoff 3 0.5 0 9
+tc:L@0.25 3 kalthoff 3 0.5 0 9
+tc:LS|osb 3 kalthoff 3 0.5 1 9
+tc:LS|bb 3 kalthoff 3 0.5 1 9
+tc:LS 3 kalthoff 3 0.5 1 9
+tc:LS@0.25 3 kalthoff 3 0.5 1 9
+tc:L@0.25 3 kalthoff 3 0.5 1 9
+tc:LS|osb 3 kalthoff 3 0.5 2 9
+tc:LS|bb 3 kalthoff 3 0.5 2 9
+tc:LS 3 kalthoff 3 0.5 2 9
+tc:LS@0.25 3 kalthoff 3 0.5 2 9
+tc:L@0.25 3 kalthoff 3 0.5 2 9

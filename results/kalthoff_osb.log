@@ -1,0 +1,7 @@
+{'case': 'kalthoff', 'variant': 'osb', 'zeta': nan, 'nu2D': 0.3, 'c': nan, 'K2D': 135714285714.28572, 'G': 73076923076.92308, 's0': np.float64(0.010089450847914338), 'delta': 0.0015, 'dx': 0.0005, 'm': 3, 'dt': np.float64(7.901057366718151e-08), 'nodes': 79600, 'bonds': 1412686}
+  [kalthoff/osb] step 200/1140  t=15.8 us  broken=602  wall=72s
+  [kalthoff/osb] step 400/1140  t=31.6 us  broken=1910  wall=143s
+  [kalthoff/osb] step 600/1140  t=47.4 us  broken=6111  wall=215s
+  [kalthoff/osb] step 800/1140  t=63.2 us  broken=9867  wall=286s
+  [kalthoff/osb] step 1000/1140  t=79.0 us  broken=12023  wall=357s
+wrote results/kalthoff_osb.npz

@@ -1,0 +1,10 @@
+{'case': 'kalthoff', 'variant': 'tc-strain:LPS+a-0.3', 'zeta': np.float64(0.1697716660933676), 'nu2D': 0.4285714285714286, 'c': np.float64(4.7160325487874664e+20), 's0': np.float64(0.01000125480804991), 'profile': 'parabolic', 'surface': True, 'alpha': -0.3, 'kappa': 0.266, 'delta': 0.0015, 'dx': 0.0005, 'm': 3, 'dt': np.float64(5.246662409451161e-08), 'nodes': 79600, 'bonds': 1412686}
+  [kalthoff/tc-strain:LPS+a-0.3] step 200/1716  t=10.5 us  broken=602  wall=870s
+  [kalthoff/tc-strain:LPS+a-0.3] step 400/1716  t=21.0 us  broken=609  wall=1573s
+  [kalthoff/tc-strain:LPS+a-0.3] step 600/1716  t=31.5 us  broken=2067  wall=2162s
+  [kalthoff/tc-strain:LPS+a-0.3] step 800/1716  t=42.0 us  broken=4528  wall=2716s
+  [kalthoff/tc-strain:LPS+a-0.3] step 1000/1716  t=52.5 us  broken=6973  wall=7362s
+  [kalthoff/tc-strain:LPS+a-0.3] step 1200/1716  t=63.0 us  broken=9039  wall=7807s
+  [kalthoff/tc-strain:LPS+a-0.3] step 1400/1716  t=73.5 us  broken=10305  wall=8356s
+  [kalthoff/tc-strain:LPS+a-0.3] step 1600/1716  t=83.9 us  broken=10790  wall=9107s
+wrote results/kalthoff_tc-strain_LPS_a-0.3.npz

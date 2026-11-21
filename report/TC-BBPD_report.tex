@@ -1,0 +1,554 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage{bm}
+\usepackage{graphicx,booktabs,xcolor,enumitem,tikz,caption,hyperref}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\definecolor{tcblue}{HTML}{2a78d6}\definecolor{osborange}{HTML}{eb6834}\definecolor{boxgray}{HTML}{f3f2ef}
+\newcommand{\vn}{\mathbf n}\newcommand{\vS}{\mathbf S}\newcommand{\vQ}{\mathbf Q}\newcommand{\vM}{\mathbf M}
+\newcommand{\vC}{\mathbf C}\newcommand{\veps}{\boldsymbol\varepsilon}\newcommand{\vxi}{\boldsymbol\xi}
+\newcommand{\keypoint}[1]{\par\smallskip\noindent\colorbox{boxgray}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}\par\smallskip}
+\title{Transverse-coupled bond-based peridynamics (TC-BBPD)\\[2pt]\large Formulation, implementation and benchmarks: a report for checking the model}
+\author{Working report}
+\date{\today}
+\begin{document}
+\maketitle
+
+\keypoint{\textbf{In one paragraph.} TC-BBPD is a peridynamic model in which every bond is a central spring whose stretch is
+augmented by the average stretch of the bonds \emph{transverse} to it. One parameter $\zeta$ sets how strongly a bond feels
+its transverse neighbours, which frees Poisson's ratio from the BB value. The model is variational, central-force and
+objective, is provably stable for every admissible $\nu$, and costs two passes over the bonds, like OSB-PD. Under uniform
+strain it is \emph{exactly} the classical isotropic continuum (and therefore identical to OSB-PD); the two models differ only in
+non-uniform and damaged states. With a per-node tensor correction it has the exact moduli at every node, surfaces and corners
+included. This report states the formulation step by step (Sections~\ref{sec:model}--\ref{sec:damage}), shows where it
+differs from OSB-PD and from axis-aligned double-bond models (Sections~\ref{sec:class},~\ref{sec:incomp}), and collects the
+benchmark evidence (Section~\ref{sec:bench}), including the results that do \emph{not} favour TC.}
+
+\tableofcontents
+\newpage
+
+%=====================================================================================================
+\section{Why a new bond-based model}
+Bond-based PD (BB) uses $\mathbf f=c\,s\,\mathbf e$ with the bond stretch
+$s=(|\vxi+\boldsymbol\eta|-|\vxi|)/|\vxi|$. Under homogeneous strain $s=\vn\cdot\veps\cdot\vn$ ($\vn=\vxi/|\vxi|$), and the
+energy $W=\tfrac14\int_{\mathcal H}c\,r\,s^2\,dV$ ($r=|\vxi|$) gives $\lambda=\mu$: $\nu=1/4$ in 3D and plane strain,
+$1/3$ in plane stress. One scalar response per bond can only produce one elastic constant. To get a second one, a bond must
+know what its neighbours are doing.
+
+The obvious neighbour information, the transverse \emph{displacement} of a bond, contains rigid rotation and needs a local
+rotation to be defined (micropolar or correspondence models). TC-BBPD uses only bond \emph{stretches}, which are invariant
+under rigid motion, so objectivity is automatic.
+
+%=====================================================================================================
+\section{The model}\label{sec:model}
+\subsection{Transverse stretch}
+For a bond $\vxi$ of the node at $\mathbf x$, the transverse stretch is the $\sin^2$-weighted mean stretch of the other bonds
+of the same node (Fig.~\ref{fig:concept}a):
+\begin{equation}
+\boxed{\;s_\perp(\mathbf x,\vxi)=\frac1{N}\int_{\mathcal H_{\mathbf x}}\sin^2\theta(\vxi,\vxi')\;c(r')\,r'\,s(\vxi')\,dV',\qquad
+N=\langle\sin^2\rangle\int_{\mathcal H}c\,r\,dV\;}
+\label{eq:sperp}
+\end{equation}
+with $\sin^2\theta=1-(\vn\cdot\vn')^2$, $\langle\sin^2\rangle=2/3$ (3D) or $1/2$ (2D). Perpendicular bonds count fully,
+collinear ones not at all, so the bond's own stretch is excluded. Under isotropic expansion $s\equiv e$, $s_\perp=e$.
+
+\subsection{Energy and bond force}
+\begin{equation}
+\boxed{\;W(\mathbf x)=\frac14\int_{\mathcal H}c\,r\,s^2\,dV+\frac\zeta4\int_{\mathcal H}c\,r\,s\,s_\perp\,dV\;}
+\label{eq:W}
+\end{equation}
+$\zeta=0$ is BB. The coupling term is a symmetric bilinear form in $s$, so $\delta W=\tfrac12\int c\,r\,(s+\zeta s_\perp)\,\delta s\,dV$
+and the pairwise force is
+\begin{equation}
+\boxed{\;\mathbf f=c\Big[s+\tfrac\zeta2\big(s_\perp(\mathbf x,\vxi)+s_\perp(\mathbf x',-\vxi)\big)\Big]\,\mathbf e\;}
+\label{eq:force}
+\end{equation}
+\keypoint{\textbf{Engineering reading.} A bond is a BB spring whose stretch is replaced by $s+\zeta\bar s_\perp$, where
+$\bar s_\perp$ is the average sideways stretch of its neighbourhood (mean of both ends). For $\zeta>0$ a bond in a
+neighbourhood that is pulled sideways pulls harder; for $\zeta<0$ it relaxes. That is the Poisson effect, written bond by bond.
+The force is central and $\mathbf f(-\boldsymbol\eta,-\vxi)=-\mathbf f$, so linear and angular momentum are balanced. No
+shape tensor, no inverse and no deformation gradient are needed.}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/concept.pdf}
+\caption{(a) A node family ($m=\delta/\Delta x=3$) and one bond $\vxi$ (orange). Every other bond enters $s_\perp$ with
+weight $\sin^2\theta$ (colour and width). (b) The pair kernel of each model as a function of the angle between two bonds:
+TC uses $\sin^2\theta$, OSB a constant (its coupling is the dilatation squared), BB none. (c) An axis-aligned kernel of the
+Scabbia et al.\ type, $n_xn_y\,n'_xn'_y$: the weight depends on the \emph{absolute} orientation of the bonds, not only on the
+angle between them. A bond along $x$ has no coupling at all; a bond at $45^\circ$ couples positively and negatively. TC (dashed)
+is the same curve for every bond.}
+\label{fig:concept}
+\end{figure}
+
+\subsection{Elastic constants}
+For homogeneous strain, $\int n'_in'_j\,d\Omega=\tfrac{4\pi}3\delta_{ij}$ and
+$\int(\vn\cdot\vn')^2n'_in'_j\,d\Omega=\tfrac{4\pi}{15}(\delta_{ij}+2n_in_j)$ give, in 3D,
+\begin{equation}
+s_\perp=\tfrac25\,\mathrm{tr}\,\veps-\tfrac15\,s,\qquad
+\lambda=\frac{2\pi m}{15}\Big(1+\frac{9\zeta}5\Big),\quad \mu=\frac{2\pi m}{15}\Big(1-\frac\zeta5\Big),\quad
+m=\int_0^\delta c\,r^3dr,
+\end{equation}
+\begin{equation}
+\nu=\frac{5+9\zeta}{20+16\zeta}\;\Longleftrightarrow\;\zeta=\frac{5-20\nu}{16\nu-9},\qquad
+c=\frac{18\kappa}{\pi\delta^4(1+\zeta)}=\frac{3E(9-16\nu)}{2\pi\delta^4(1-2\nu)(1+\nu)}\quad(\text{constant }c).
+\end{equation}
+In 2D (thickness $t$, $m_2=\int_0^\delta c\,r^2dr$): $s_\perp=\tfrac34\mathrm{tr}\,\veps-\tfrac12 s$,
+$\lambda=\tfrac{\pi m_2}8(1+\tfrac{5\zeta}2)$, $\mu=\tfrac{\pi m_2}8(1-\tfrac\zeta2)$,
+$\nu_{2D}=\frac{2+5\zeta}{6+3\zeta}$, $c=\frac{2E_{2D}(5-3\nu_{2D})}{\pi t\delta^3(1-\nu_{2D}^2)}$ (plane stress:
+$E_{2D}=E,\nu_{2D}=\nu$; plane strain: $E_{2D}=E/(1-\nu^2)$, $\nu_{2D}=\nu/(1-\nu)$). At $\zeta=0$ both reduce to the
+classical BB constants ($c=12E/\pi\delta^4$, $9E/\pi t\delta^3$).
+
+\keypoint{\textbf{Under uniform strain TC-BBPD is exactly classical isotropic elasticity}, with the same $\lambda,\mu$ as
+OSB-PD and as the continuum. Any patch test, any homogeneous-strain calibration and any long-wave property of OSB carries
+over unchanged. The two models differ \emph{only} where the deformation is non-uniform over a horizon: near surfaces, crack
+faces and crack tips, and for waves of length comparable to $\delta$. This is a strength for adoption: nothing is changed
+where the classical theory is known to be right.}
+
+\subsection{Stability}\label{sec:stab}
+Written as a quadratic form in the bond stretches and compared with the BB form $\tfrac14\int c\,r\,s^2$, the kernel
+$\sin^2\theta$ contains only the angular harmonics $l=0$ and $l=2$. By Funk--Hecke the generalised eigenvalues are
+\begin{equation}
+\{1,\;1+\zeta,\;1-\zeta/5\}\ \text{(3D)},\qquad\{1,\;1+\zeta,\;1-\zeta/2\}\ \text{(2D)},
+\end{equation}
+so $W_{TC}\ge\min(1+\zeta,1-\zeta/5)\,W_{BB}$ for \emph{every} deformation. The micro-stability bounds coincide with
+$\kappa>0,\mu>0$: the model is stable for the whole admissible range $-1<\nu<\tfrac12$ (Fig.~\ref{fig:nuzeta}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/nu_zeta.pdf}
+\caption{(a) Poisson's ratio as a function of the coupling parameter. (b) The three generalised eigenvalues of the 3D energy
+relative to BB. Both non-trivial ones stay positive exactly on $-1<\zeta<5$, i.e.\ $-1<\nu<1/2$.}
+\label{fig:nuzeta}
+\end{figure}
+
+%=====================================================================================================
+\section{TC-BBPD, OSB-PD and double-bond models: one formula, different kernels}\label{sec:class}
+Inserting \eqref{eq:sperp} into \eqref{eq:W} gives a double sum over \emph{pairs} of bonds of a node:
+\begin{equation}
+W=\frac14\int c\,r\,s^2\,dV+\frac\zeta{4N}\iint c\,r\,c'r'\,\underbrace{\sin^2\theta(\vxi,\vxi')}_{\text{kernel}}\,s\,s'\,dV\,dV'
+=\frac14\int c\,r\,s^2+\frac\zeta{4N}\big(S_0^2-\vS:\vS\big),
+\end{equation}
+with $S_0=\int c\,r\,s$ and $\vS=\int c\,r\,s\,\vn\otimes\vn$ ($S_0=\mathrm{tr}\,\vS$). The coupling is twice the second
+invariant of the node's stretch tensor. This is the double-bond energy class of Scabbia, Zaccariotto and Galvanetto
+(CMAME 427, 2024, Eq.~22), and the kernel is what distinguishes the members:
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+model & pair kernel $\lambda\langle\vxi,\vxi'\rangle$ & depends on & isotropic for\\\midrule
+BB & 0 & -- & homogeneous strain ($\nu$ fixed)\\
+OSB / LPS & constant ($\Rightarrow\theta^2$) & nothing & any deformation\\
+Scabbia et al., isotropic & $\lambda_{xyxy}\,n_xn_y\,n'_xn'_y$ (2D) & absolute orientation & homogeneous strain\\
+\textbf{TC-BBPD} & $\sin^2\theta=1-(\vn\cdot\vn')^2$ & angle between bonds & any deformation\\\bottomrule
+\end{tabular}\end{center}
+
+\paragraph{OSB and TC:S.} With the surface correction, TC is a fitted strain plus a BB penalty
+(\S\ref{sec:surface}); OSB has the same structure, but its fit is the scalar dilatation only. The two coincide when
+$\omega=c/r$, the penalty weights agree, and $c$ gives the penalty the target shear modulus:
+\begin{itemize}[leftmargin=12pt]
+\item in 1D everywhere, because the strain has one component (\S\ref{sec:perifit});
+\item in the bulk of 2D and 3D bodies, wherever the family's second moment is isotropic. On a 2D lattice the node
+energies differ by 0.66\% at $m=3$ and 0.005\% at $m=12$, the square-lattice anisotropy that the tensor $\vQ_i$ removes.
+\end{itemize}
+At surface nodes they cannot coincide. OSB's own-family $m_i$ corrects the dilatation, but its shear and uniaxial
+stiffness come from the truncated penalty: at a mid-edge node $C_{66}$ stays at half the target, $C_{11}$ is 21--30\% low and
+$C_{12}$ 28--53\% high, for $m$ from 3 to 12 (\texttt{osb\_vs\_tcs.py}). TC:S is a strict generalisation of OSB: a tensor fit with a per-node $\vQ_i$.
+
+\paragraph{Why the kernel matters: crack orientation.} For homogeneous strain all three free-$\nu$ kernels can be fitted to
+the same $\vC$. A crack is not homogeneous strain: the critical-state energy of \S\ref{sec:damage} integrates the energy of
+the bonds that cross the crack plane. Figure~\ref{fig:orient} evaluates it in the continuum (2D, constant micromodulus, all
+three models fitted to the same isotropic $\vC$) for crack planes at angle $\varphi$ to the $x$ axis. TC and OSB give the same
+$G$ in every direction, as they must. The axis-aligned kernel gives an \emph{orientation-dependent toughness for an isotropic
+material}: $+14\%$ at $45^\circ$ for $\nu_{2D}=0.2$, $+3\%$ at $0.3$ and $-8\%$ at $0.43$.
+The axis-aligned model is their isotropic 2D case: single-bond micromodulus $k_{xxxx}n_x^4+k_{xxyy}n_x^2n_y^2+k_{yyyy}n_y^4$
+(their Eq.~28 with $k_{xxxy}=k_{yyyx}=0$) and double-bond $\lambda_{xyxy}n_xn_yn'_xn'_y$ (Eq.~29). The constants fitted in
+\texttt{report/orientation.py} agree with their closed form, Eq.~(30), to all printed digits at the three $\nu_{2D}$ values.
+Their Remark~3 notes that some constants can be negative; here $k$ has negative parts at $\nu_{2D}=0.2$ and $\lambda_{xyxy}<0$
+at $0.43$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\linewidth]{figs/orientation.pdf}
+\caption{Continuum critical-state fracture energy against crack orientation, normalised by the value for a crack along $x$.
+All models have the same isotropic moduli. Only the rotation-invariant kernels (TC, OSB) give an isotropic toughness.}
+\label{fig:orient}
+\end{figure}
+
+%=====================================================================================================
+\section{Discrete form and algorithm}\label{sec:discrete}
+\subsection{Moments and the folded form}
+Because $\sin^2\theta=1-n_an_bn'_an'_b$, the double sum factorises into moments per node. In Mandel notation
+($\boldsymbol\phi(\vn)=(n_x^2,n_y^2,\sqrt2n_xn_y)$ in 2D, six components in 3D, so that $\vn\cdot\veps\cdot\vn=\boldsymbol\phi\cdot\veps$):
+\begin{equation}
+\vS_i=\sum_k w_{ik}\,s_{ik}\,\boldsymbol\phi_{ik},\qquad w_{ik}=c\,g(r_{ik})\,\beta_{ik}\,r_{ik}V\mu_{ik},\qquad
+W_i=\frac14\sum_kw_{ik}s_{ik}^2+\frac12\vS_i^{\mathsf T}\vQ_i\vS_i ,
+\end{equation}
+with $\beta$ the partial-volume factor, $g$ the micromodulus profile, $\mu\in\{0,1\}$ the intact flag, and
+\begin{equation}
+\vQ_i^{TC}=\frac\zeta{2N_i}\begin{pmatrix}\mathbf 1\mathbf 1^{\mathsf T}-\mathbf I&\mathbf0\\\mathbf0&-\mathbf I\end{pmatrix},
+\qquad N_i=\tfrac{d-1}d\sum_kw_{ik}^{\rm ref}.
+\end{equation}
+The force on bond $ij$ is
+\begin{equation}
+\boxed{\;\mathbf f_{ij}=c\,g\,\beta\,\mu\,\big[s_{ij}+\boldsymbol\phi_{ij}\cdot(\mathbf q_i+\mathbf q_j)\big]\,\mathbf e_{ij},\qquad \mathbf q_i=\vQ_i\vS_i\;}
+\end{equation}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[node distance=4mm and 9mm, box/.style={draw=black!50,rounded corners=2pt,fill=boxgray,align=left,font=\small,inner sep=4pt}]
+\node[box] (a) {\textbf{Pass 1 (per node $i$)}\\for each intact bond $k$: $s_{ik}=(l-r)/r$\\$\vS_i\mathrel{+}=w_{ik}s_{ik}\boldsymbol\phi_{ik}$\\(break if $s_{ik}>s_0$)\\then $\mathbf q_i=\vQ_i\vS_i$};
+\node[box,right=of a] (b) {\textbf{Pass 2 (per node $i$)}\\for each intact bond $k$ to $j$:\\$F=c\,g\,\beta\,[\,s+\boldsymbol\phi\cdot(\mathbf q_i+\mathbf q_j)\,]$\\$\mathbf a_i\mathrel{+}=\frac V\rho F\,\mathbf e$};
+\node[box,right=of b] (c) {\textbf{OSB, for comparison}\\pass 1: $\theta_i=\frac dm\sum\omega\beta r e V$\\pass 2: $t=\frac{dK\theta}m r+\frac{aG}m(e-\frac{\theta r}d)$\\per node: 1 scalar (TC: 3 or 6)};
+\draw[-{Latex}] (a) -- (b);
+\end{tikzpicture}
+\caption{One force evaluation. TC has the same two-pass structure as OSB; it stores $d(d+1)/2$ numbers per node instead of one.}
+\label{fig:algo}
+\end{figure}
+
+\subsection{An exact node-level decomposition}
+Let $\vM_i=\sum_kw_{ik}\boldsymbol\phi_{ik}\boldsymbol\phi_{ik}^{\mathsf T}$ and $\tilde\veps_i=\vM_i^{-1}\vS_i$, the
+$w$-weighted least-squares strain fitted to the bond stretches. Splitting $s=\boldsymbol\phi\cdot\tilde\veps+\text{residual}$
+gives, exactly and for any symmetric $\vQ_i$,
+\begin{equation}
+\boxed{\;W_i=\frac14\sum_kw_{ik}\big(s_{ik}-\vn_{ik}\cdot\tilde\veps_i\cdot\vn_{ik}\big)^2+\frac12\,\tilde\veps_i:\vC_i:\tilde\veps_i,
+\qquad \vC_i=\tfrac12\vM_i+\vM_i\vQ_i\vM_i\;}
+\label{eq:decomp}
+\end{equation}
+(Fig.~\ref{fig:decomp}). TC is the Cauchy energy of the strain the bonds ``agree on'', plus a BB penalty on what they do not
+agree on. Consequences: $W_i\ge0$ for every deformation iff $\vC_i\succ0$, for any profile, lattice or truncated family; with
+broken bonds and fixed $\vQ_i$ the energy stays positive semi-definite.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.6\linewidth]{figs/decomposition.pdf}
+\caption{What a node ``sees''. Dots: the stretches of its bonds under a strain plus a non-affine perturbation. Line: the
+least-squares strain $\tilde\veps_i$ evaluated along each direction. The grey segments are the non-affine residuals,
+penalised by the BB term; the fitted strain carries the elastic energy $\frac12\tilde\veps:\vC:\tilde\veps$.}
+\label{fig:decomp}
+\end{figure}
+
+%=====================================================================================================
+\section{Surface correction: exact moduli at every node}\label{sec:surface}
+Near a free surface, every PD model loses part of the family and with it part of the stiffness. In TC the fix follows
+directly from \eqref{eq:decomp}: choose $\vQ_i$ so that $\vC_i$ is the target $\vC$ at \emph{every} node,
+\begin{equation}
+\boxed{\;\vQ_i=\vM_i^{-1}\big(\vC-\tfrac12\vM_i\big)\vM_i^{-1}\;}\qquad\Longrightarrow\qquad
+W_i=\frac14\sum_kw_{ik}\big(s_{ik}-\vn\cdot\tilde\veps_i\cdot\vn\big)^2+\frac12\,\tilde\veps_i:\vC:\tilde\veps_i .
+\end{equation}
+\keypoint{\textbf{The surface correction is exact, cheap and safe.}
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{Exact:} every node, corners included, has the target moduli to round-off, for every homogeneous strain
+(not only the one used to calibrate it). Fig.~\ref{fig:surface}: node-energy errors down to $-64\%$ (uniaxial) and $-76\%$
+(shear) at edges and corners for BB and TC, between $-28\%$ and $+29\%$ for OSB, and below 0.02\% for TC with the
+correction (the residue is the geometric nonlinearity of the $10^{-3}$ test strain). Static patch test of a free-edge plate: $E$ and $\nu$ exact to
+0.05\%; without it the surface layer shifts $E$ by 2--7\% and $\nu$ by up to 5\%, OSB the most.
+\item \textbf{Cheap:} $\vM_i$ uses the reference family, so $\vQ_i$ is precomputed (6 or 21 numbers per surface node).
+The corrected kernel runs at the same speed.
+\item \textbf{Safe:} stable whenever $\vC\succ0$, for any family shape and any damage pattern (by \eqref{eq:decomp}).
+\item \textbf{General:} $\vC$ can be any positive-definite tensor: orthotropic elasticity uses the same formula.
+\item \textbf{It also removes the lattice anisotropy in the bulk}: the regular-grid $C_{66}$ error of the uncorrected model
+(up to 7\% in 3D with the analytic constants; long-wave limit of Fig.~\ref{fig:disp}) vanishes.
+\end{itemize}
+OSB has no comparable built-in correction: its node-wise $m_i$ fixes the dilatation normalisation but not the deviatoric
+part (Fig.~\ref{fig:surface}). This is the clearest structural advantage of TC.}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/surface.pdf}
+\caption{Node energy error $W_i/W_{\rm exact}-1$ under homogeneous uniaxial strain (top) and shear (bottom) on a free
+$24\times16$ plate, $m=3$, $\nu_{2D}=0.3$ (BB at its fixed $1/3$). Values below each map: corner and mid-edge nodes.}
+\label{fig:surface}
+\end{figure}
+
+\subsection{Comparison with perifit's surface corrections}\label{sec:perifit}
+perifit v3 (the updated package of Shojaei et al., \emph{Int.\ J.\ Numer.\ Meth.\ Eng.} 2026) corrects the surface effect
+of bond-based PD with one multiplier per bond:
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{nodal weights} $(w_i+w_j)/2$, from a least-squares fit of derivative and energy moments;
+\item \textbf{bond weights} $\beta_b$, the minimum-norm change from 1 that gives every node the full-ball energy moments.
+\end{itemize}
+For bond-based PD, the bond weights' target is the same as that of $\vQ_i$: the nodal energy is exact for every uniform
+strain. TC reaches it in closed form, node by node. perifit reaches it with a global least-squares solve, and only for
+the bond-based $\nu$ ($1/3$ in 2D plane stress). The full study is a separate report (\texttt{surface\_comparison.pdf});
+its main points follow.
+
+\paragraph{perifit's own benchmark.} This is a unit-square cantilever on a vertex grid. The exact displacement is
+prescribed on the $x=0$ node column, and the end shear is applied as point forces on the $x=1$ column. We reproduce
+perifit's README convergence graph exactly. On this benchmark the bond weights have the smallest displacement error:
+\begin{itemize}[leftmargin=12pt]
+\item 0.35\% at $\Delta x=1/200$, $m=4$, against 0.65\% for TC:S, 1.46\% for the nodal weights and 6.98\% for standard BB;
+\item TC:S wins at $m=5$.
+\end{itemize}
+An error attribution shows that this ranking does not measure the surface correction. The displacement error is a sum
+of parts that are not about surfaces:
+\begin{itemize}[leftmargin=12pt]
+\item the point-force load edge, which no PD model can carry consistently;
+\item the clamp;
+\item the vertex grid's boundary nodes, which carry a full $\Delta x^2$ volume and so double the outer fibres;
+\item for the bond weights, interior spurious forces: the global fit changes interior bonds, and $\beta$ varies by up to
+10\% for the same bond vector.
+\end{itemize}
+For the bond weights these parts are up to eight times the net error and cancel by different amounts. With consistent
+boundary volumes and a clamp layer the ranking flips: TC:S 0.24\% and TC:PS 0.063\% against 0.63\% for the bond weights at
+$1/200$.
+
+\paragraph{A clean surface test.} An infinite strip $0\le y\le H$, periodic in $x$, is deformed through the periodic jump
+of an exact tension or bending field. It has no ends, no clamp and no load, so the two free surfaces are its only
+boundaries.
+\begin{itemize}[leftmargin=12pt]
+\item Both energy-exact methods store the exact energy of the imposed field. Their stiffness error is therefore exactly
+the relaxation driven by their spurious forces: $E_{\min}=E_h(\mathbf u_{\rm exact})-\tfrac12\mathbf r^{\mathsf T}\mathbf K^{-1}\mathbf r$.
+\item TC has no spurious forces beyond $2\delta$, so it relaxes much less than the bond weights.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+strip, cell-centred grid, $m=4$, $\Delta x=1/200$ & standard BB & perifit nodal & perifit bond & TC:S & TC:PS\\\midrule
+tension stiffness error (\%) & $-1.83$ & $+3.52$ & $-0.096$ & $-0.017$ & $\mathbf{-0.011}$\\
+bending stiffness error (\%) & $-2.65$ & $+2.79$ & $-0.283$ & $-0.070$ & $\mathbf{-0.050}$\\
+Poisson contraction error (\%) & $-4.15$ & $-4.15$ & $+0.59$ & $+0.28$ & $\mathbf{+0.14}$\\\bottomrule
+\end{tabular}
+\caption{Free-surface strip, $H=1$, $\nu=1/3$ (perifit's only admissible value). Node rows are at $(k+\tfrac12)\Delta x$,
+so every nodal volume is exact.}\label{tab:perifit}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/surface_strip_conv.pdf}
+\caption{Free-surface strip: $|$effective stiffness error$|$ against $\Delta x$ for tension (top) and bending (bottom) on
+three grids. Filled markers: too stiff; open markers: too soft. Middle column: perifit's vertex grid, whose boundary
+nodes carry a full volume.}\label{fig:perifit}
+\end{figure}
+
+\keypoint{\textbf{TC's surface correction is the most accurate when the grid's volumes are right.}
+\begin{itemize}[leftmargin=12pt]
+\item TC:S is 5--6$\times$ more accurate than perifit's bond weights in tension and 2--5$\times$ in bending; TC:PS is 8--9$\times$
+and 3--7$\times$ more accurate (Table~\ref{tab:perifit}, Fig.~\ref{fig:perifit}).
+\item The same holds on a vertex grid with consistent boundary volumes.
+\item perifit's nodal weights do not converge. Their interior weight, 1.054, over-corrects the bulk $C_{11}$ by $+2.7\%$.
+\item Only on perifit's full-volume vertex grid are the bond weights ahead, by 15--20\%. There the target energy is too
+high, and their larger relaxation offsets it.
+\item For strips thinner than about $3\delta$ in bending, TC and the bond weights are equal, because neither corrects
+strain gradients across the horizon.
+\item TC gives the same accuracy for $\nu$ from 0 to 0.45, which perifit's bond-based corrections cannot address.
+\end{itemize}}
+
+\paragraph{perifit's 1D bar.} The third perifit benchmark is a unit bar ($E=1$, $N=1/\Delta x$ cell-centred nodes, no
+partial volumes). Node 0 is held at $u=0$ and a unit force acts on the last node; the exact solution is $u=x$.
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{In 1D, TC is BB.} All bonds are collinear, so $\sin^2\theta=0$, $s_\perp=0$ and $\vQ^{\rm TC}=0$; the L and P
+options act on BB alone. Only S changes the model:
+$W_i=\tfrac14\sum w(s-\bar s_i)^2+\tfrac12E\,\bar s_i^2$ with $\bar s_i=\sum ws/\sum w$.
+\item \textbf{In 1D, TC:S is OSB.} The dilatation of an OSB normalised by the node's own $m_i$ is a weighted mean stretch.
+With $\omega=c/r$, so that its weight $\omega r^2$ is TC's $w=c\,r$, and the same penalty weight, OSB gives TC:S's
+displacements to all digits.
+\item \textbf{OSB with perifit's weights.} perifit computes bond weights for BB only. For state-based solvers its README
+multiplies every deformation term by the bond factor and keeps $m$ at its analytic value; we used that rule with the bond
+weights. They are fitted to BB's moment $\sum\beta rV$; OSB with $\omega=1$ needs $\sum\beta r^2V$, so a 0.7--0.8\% bulk
+modulus error remains and the bar error stops converging at about 1\%. With $\omega=1/r$ the moments coincide, the
+dilatation term vanishes, and OSB with bond weights becomes BB with bond weights.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+relative $L^2$ error, $N=400$ & $m=4$ & $m=3$\\\midrule
+BB, $c=2/\delta^2$ (perifit's ``standard PD'') & 19.3\% & 24.7\%\\
+BB:L $=$ TC:L & 0.98\% & 0.44\%\\
+BB:LP $=$ TC:LP & 0.24\% & \textbf{0.038\%}\\
+TC:S $=$ OSB with $\omega=1/r$ & \textbf{0.092\%} & 0.28\%\\
+TC:PS & 0.36\% & 0.39\%\\
+OSB, own $m_i$, $\omega=1$ & 0.49\% & 0.052\%\\
+BB $+$ perifit nodal weights & 0.17\% & 0.094\%\\
+BB $+$ perifit bond weights & 0.11\% & 0.19\%\\
+OSB (analytic $m$) $+$ perifit bond weights & 1.24\% & 0.78\%\\\bottomrule
+\end{tabular}
+\caption{perifit's 1D bar (\texttt{bar1d.py}). BB and both perifit corrections reproduce perifit's README to all
+printed digits.}\label{tab:bar1d}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.72\linewidth]{figs/bar1d.pdf}
+\caption{perifit's 1D bar: relative $L^2$ displacement error against $N$. Top: BB and TC with perifit's BB
+corrections. Bottom: OSB, with its own $m_i$ or with the analytic $m$ and perifit's weights.}\label{fig:bar1d}
+\end{figure}
+
+\keypoint{\textbf{The 1D bar does not rank surface corrections.}
+\begin{itemize}[leftmargin=12pt]
+\item perifit's ``standard PD'' error grows towards 20--25\% because $c=2/\delta^2$ is the continuum value: the lattice
+sum makes the bulk modulus $(m+1)/m$. This is not the boundary layer; L removes it.
+\item Every model with the right bulk modulus has the exact strain in the middle half (to $10^{-7}$; perifit's bond
+weights leave 0.036\% at $m=3$) and converges at first order. The remaining error is a constant shift of $u$, a fixed number of $\Delta x$ per model. It comes from the
+one-node clamp and the one-node point load, which no nonlocal model carries exactly. Holding the clamp node at its exact
+value $\Delta x/2$ instead of 0 moves every shift by $0.5\,\Delta x$.
+\item The ranking therefore depends on $m$: TC:S is best at $m=4$, and BB:LP, which has no surface correction, is best at
+$m=3$ (Table~\ref{tab:bar1d}, Fig.~\ref{fig:bar1d}). The free-surface strip remains the clean test.
+\end{itemize}}
+
+%=====================================================================================================
+\section{Damage}\label{sec:damage}
+\paragraph{Failure rule.} A bond breaks irreversibly when its own stretch exceeds $s_0$. The coupling enters only through the
+calibration of $s_0$; $N_i$ and $\vQ_i$ stay at their reference values, which keeps the damaged energy positive semi-definite.
+
+\paragraph{Critical stretch.} In the Silling--Askari critical state every bond crossing a plane is at $s_0$ and all others at
+0. For a node at distance $z$ from the plane, with crossing-bond moments $A=\int_{\mathcal C}c\,r$ and
+$\vM=\int_{\mathcal C}c\,r\,\vn\otimes\vn$,
+\begin{equation}
+W(z)=\frac{s_0^2}4\Big[A+\frac\zeta N\big(A^2-\vM:\vM\big)\Big],\qquad G_0=\int_{-\delta}^{\delta}W(z)\,dz=G_0^{BB}(1+\rho\zeta),
+\end{equation}
+\begin{equation}
+\rho_{3D}=\frac{115}{378},\qquad \rho_{2D}=1-\frac{1919-90\,\mathrm G}{840\pi}\approx0.30405\ (\mathrm G=\text{Catalan's constant}),
+\qquad
+s_0^{3D}=\sqrt{\frac{210(1+\zeta)G_0}{(378+115\zeta)\kappa\delta}} .
+\end{equation}
+On the lattice, and for the profile and surface variants, $s_0$ is computed from the same critical state summed over the
+actual discrete bonds (``lattice $s_0$''). Checks: lattice sums converge to $\rho$; in dynamic crack-growth tests the
+dissipated energy is within 1.4--5\% of $G_0$ for TC:LPS (up to 11\% for TC and OSB).
+
+%=====================================================================================================
+\section{Model variants and their differences}\label{sec:variants}
+All variants share the energy $W_i=\frac14\sum_kw_{ik}s_{ik}^2+\frac12\vS_i^{\mathsf T}\vQ_i\vS_i$, the force
+$\mathbf f_{ij}=c\,g\,\beta\,\mu\,[s_{ij}+\boldsymbol\phi_{ij}\cdot(\mathbf q_i+\mathbf q_j)]\,\mathbf e_{ij}$ and the
+failure rule $s>s_0$. A variant is named by its base model and option letters, for example TC:LPS.
+
+\paragraph{The options.} Each letter changes one ingredient; the letters combine freely.
+\begin{description}[leftmargin=12pt,itemsep=2pt]
+\item[TC (no letter).] Continuum constants. $\zeta(\nu)$ and $c$ come from the continuum integrals
+(2D: $\zeta=2(3\nu-1)/(5-3\nu)$, $c=2E(5-3\nu)/[\pi\delta^3(1-\nu^2)]$, with plane-strain $E,\nu$ where applicable). The
+coupling is the TC tensor $\vQ_i^{TC}=\frac{\zeta}{2N_i}(\dots)$, the micromodulus profile is constant ($g=1$), and $s_0$
+is the continuum value. On a lattice the moduli are then off by the quadrature error of the horizon sums, a few \%
+at $m=3$.
+\item[L (lattice constants).] $\zeta$ and $c$ are chosen so that an \emph{interior lattice node} has exactly the target
+$C_{11}$ and $C_{12}$: two equations from the discrete bulk tensors $\vM$, $N$ of the regular family. $s_0$ is the
+lattice value (Section~\ref{sec:damage}). The shear modulus $C_{66}$ stays off by the lattice anisotropy.
+\item[P (parabolic profile).] $g(r)=1-(r/\delta)^2$ instead of $g=1$, with $c$ rescaled to the same bulk moduli and a
+lattice $s_0$. Long bonds carry less stiffness, so the bonds that break first are short and the damage band narrows.
+\item[S (surface/tensor correction).] $\vQ_i=\vM_i^{-1}(\vC-\tfrac12\vM_i)\vM_i^{-1}$ at every node
+(Section~\ref{sec:surface}), with $\vM_i$ from the node's actual reference family. Every node, whether interior,
+surface or corner, has exactly the target $\vC$, including $C_{66}$. $\zeta$ no longer enters the elasticity: with S,
+the constants of L (or of TC) set only the micromodulus $c$, which splits the energy between the BB term and the $\vQ$
+term, and $s_0$.
+\item[OSB, OSB:P.] Ordinary state-based PD (LPS, $\omega=1$) with the constant or the parabolic influence function, and a
+lattice $s_0$.
+\end{description}
+In the runs, \texttt{-strain} marks plane strain ($\nu_{2D}=\nu/(1-\nu)$) and \texttt{@0.45} sets Poisson's ratio.
+TC:S and TC:PS, used in the comparison with perifit (Section~\ref{sec:perifit}), are S with the continuum $c$, and the
+parabolic profile in TC:PS. At $\nu=1/3$ in plane stress $\zeta=0$, so L changes only $c$ there.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccccc@{\qquad}cccc@{}}\toprule
+ & & \multicolumn{4}{c}{interior lattice node, $m=3$} & \multicolumn{4}{c}{$m=4$}\\
+variant & profile & $C_{11}$ & $C_{12}$ & $C_{66}$ & $G/G_0$ & $C_{11}$ & $C_{12}$ & $C_{66}$ & $G/G_0$\\\midrule
+TC & const. & 1.030 & 0.997 & 0.986 & 1.033 & 1.015 & 1.007 & 1.004 & 1.020\\
+TC:P & parab. & 0.943 & 0.923 & 0.916 & 1 & 0.975 & 0.972 & 0.971 & 1\\
+TC:L & const. & 1 & 1 & 0.936 & 1 & 1 & 1 & 0.984 & 1\\
+TC:LP & parab. & 1 & 1 & 0.956 & 1 & 1 & 1 & 0.993 & 1\\
+TC:S, TC:LS & const. & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+TC:LPS & parab. & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\\bottomrule
+\end{tabular}
+\caption{What each option fixes: moduli of an interior node of the regular lattice relative to the target, and the
+critical-state fracture energy of a straight crack relative to $G_0$ (2D plane strain, $\nu=0.3$; the ratios do not
+depend on $E$ or $\Delta x$; \texttt{variants\_table.py}). At a free surface only S is exact (Fig.~\ref{fig:surface}:
+$-48\%$ to $-76\%$ node-energy errors without it, below $0.02\%$ with it).}\label{tab:variants}
+\end{table}
+
+\keypoint{\textbf{What the options change in practice} (Section~\ref{sec:bench}):
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{L} removes the bulk moduli error and calibrates $s_0$ on the lattice. Its effect on crack paths is small:
+Kalthoff--Winkler angles move by less than $0.5^\circ$.
+\item \textbf{P} has the largest effect on fracture. The damage band narrows by about 20\% (0.23 against 0.29~mm at
+$\Delta x=0.125$~mm) and 17\% fewer bonds break. With L and S added (TC:LPS), the dissipated energy is within
+1.4--5\% of $G_0$.
+\item \textbf{S} matters wherever surfaces or the lattice anisotropy matter: static accuracy near free edges, flaws and
+holes, wave speeds along diagonals. In bulk-dominated crack growth its effect is within the seed spread.
+\item TC:LPS combines all three and is the recommended variant. TC without letters remains a consistent continuum model
+whose errors converge with $m$.
+\end{itemize}}
+
+%=====================================================================================================
+\section{The near-incompressible limit $\nu\to\tfrac12$}\label{sec:incomp}
+Both models reach $\nu=\tfrac12$ in the long-wave limit: TC at the stability boundary $\zeta\to5$, OSB through $K\to\infty$.
+They get there differently, and the difference is \emph{not} in TC's favour.
+
+\begin{itemize}
+\item \textbf{OSB} penalises only the dilatation: $W=\tfrac12K\theta^2+(\text{shear term}\propto G)$. As $K/G\to\infty$ only
+volume-changing modes stiffen; shear waves of any wavelength stay at the scale $G$.
+\item \textbf{TC} carries the bulk stiffness in its micromodulus: $c\propto\kappa/(1+\zeta)$, so as $\nu\to\frac12$ the BB part
+$\tfrac14\int c\,r\,s^2$ grows like $\kappa$. Its long-wave shear modulus stays right, because the $l=2$ eigenvalue
+$1-\zeta/5\to0$ cancels the growth exactly, but every non-affine stretch pattern ($l\ge4$ and radial variation) keeps
+eigenvalue 1 and therefore stiffness $\propto\kappa$.
+\end{itemize}
+Figure~\ref{fig:disp} shows the consequence on the lattice (Bloch analysis of the linearised discrete models, $m=3$). At
+$\nu=0.3$ TC and OSB have nearly the same dispersion. At $\nu=0.45$ and $0.49$ TC's transverse branch rises well above the
+continuum line for wavelengths below about $4\Delta x$ (up to $1.7\times$ the continuum frequency at $\lambda=4\Delta x$ for
+$\nu=0.49$), while OSB's falls below it ($0.73\times$). Fig.~\ref{fig:dtnu}: the highest transverse frequency of TC grows like
+$\sqrt{K/G}$: it is 2.6 times that of OSB at $\nu=0.49$ and 3.7 (3D) to 4.9 (2D) times at $\nu=0.495$, while OSB's
+does not change. The critical time step is affected much less (TC's is 25\% (3D) to 35\% (2D) smaller than OSB's at
+$\nu=0.49$), because it is set by the longitudinal branch in both models.
+
+\keypoint{\textbf{Assessment.} Near incompressibility TC's short-wave shear response is too stiff by a factor that grows
+with $\sqrt{K/G}$; OSB's stays bounded. Both are nonlocal approximations that are accurate only for $k\delta\ll1$, but OSB
+degrades gracefully as $\nu\to\frac12$ and TC does not. For nearly incompressible materials (rubber-like, $\nu>0.45$) OSB is
+the safer choice; for $\nu\lesssim0.4$ (most metals, ceramics, glass, rock) the two are equivalent in this respect. The
+Kalthoff--Winkler runs at $\nu=0.45$ and $0.49$ in \S\ref{sec:nu} test whether this matters for fracture.}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/dispersion.pdf}
+\caption{Bloch-wave dispersion along [100] of the linearised lattice models (3D, $m=3$, surface-corrected TC so that both
+models have the exact long-wave moduli). Solid: transverse; dashed: longitudinal; dotted: continuum transverse.}
+\label{fig:disp}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/dt_nu.pdf}
+\caption{Highest lattice frequency (sets the time step, normalised by $c_p/\Delta x$) and highest transverse frequency
+(normalised by $c_s/\Delta x$) against Poisson's ratio, at fixed $E$.}
+\label{fig:dtnu}
+\end{figure}
+
+%=====================================================================================================
+\section{Benchmarks}\label{sec:bench}
+\input{bench.tex}
+
+%=====================================================================================================
+\section{Relation to the literature}\label{sec:lit}
+\begin{itemize}
+\item \textbf{Scabbia, Zaccariotto \& Galvanetto, CMAME 427 (2024) 117059}: the general double-bond energy class. TC-BBPD is a
+member with a rotation-invariant kernel; they use axis-aligned polynomial kernels and treat elasticity only.
+\item \textbf{Li, Zhu, Du \& Shao, ``An extended bond-based peridynamic model with bond transverse deformation effects for
+quasi-brittle rocks'', Int.\ J.\ Rock Mech.\ Min.\ Sci.\ 190 (2025) 106099}: closest idea and name. Their bond force is
+$\frac{c}{\xi}(\ell+\alpha_v\ell')\vn+\frac{\kappa}{\xi}\boldsymbol\gamma$, with stretch $\ell$, transverse deformation
+$\ell'=\veps:(\mathbf I-\vn\otimes\vn)$ and shear $\boldsymbol\gamma$ all taken from a \emph{local strain tensor} at the node.
+Under uniform strain TC's $s_\perp$ is $\propto 2\ell'+\ell$ (3D), so TC is exactly their central-only branch $\kappa=0$,
+reparametrised. They reject that branch as unrealistic for $\nu<1/4$, where the coupling turns negative; TC's spectrum
+(\S\ref{sec:stab}) shows it is stable for every admissible $\nu$. The differences are in what happens away from uniform
+strain: TC builds $s_\perp$ from scalar stretches (no strain reconstruction, no rotations, central forces, momentum balance
+for any deformation), derives the forces from one energy (energy-conserving dynamics, PSD under damage), and has the
+fracture calibration, surface correction and dynamic fracture. They have quasi-static tests only, with FE coupling at the
+boundaries, but an explicit shear failure mode and compression tests that TC lacks.
+\item \textbf{Guan \& Guo, Appl.\ Math.\ Model.\ 128 (2024)}: central forces with a least-squares mean strain, but no energy
+functional. Stabilised correspondence models share the structure of \eqref{eq:decomp} (strain energy plus a non-affine
+penalty) but use rotations and a deformation gradient.
+\end{itemize}
+Candidate contributions: the rotation-invariant $\sin^2\theta$ kernel with its spectrum and O(n) evaluation; the fracture
+calibration $\rho_{3D}=115/378$, $\rho_{2D}$ for a double-bond model; the exact node-wise surface correction with its stability
+proof; and the benchmark evidence, including the limits found here.
+
+%=====================================================================================================
+\section{Assessment}\label{sec:assess}
+\input{assess.tex}
+
+\appendix
+\section{Reproducing the results}
+\begin{itemize}
+\sloppy
+\item \texttt{pdlat.c} (build \texttt{-DDIM=2/3}), driver \texttt{pdlat\_run.py}, job runner \texttt{run\_pdlat.sh}, analysis
+\texttt{ana\_pdlat.py}; \texttt{kw3d.c} for the 3D Kalthoff--Winkler refinement; Python reference \texttt{dyn3d.py},
+\texttt{dyn\_tcbbpd.py}. Job lists: \texttt{results/pdlat/jobs\_nu.txt} ($\nu=0.45$, $0.49$), \texttt{jobs\_3d.txt} (3D).
+\item Tables: \texttt{ana\_variants.py [\_nu0.45]} (Kalthoff and branching per variant), \texttt{variants\_table.py}
+(interior moduli of the variants); surface comparison: \texttt{surface\_strip.py}, \texttt{surface\_compare.py}
+(details in \texttt{surface\_comparison.pdf}); 1D bar: \texttt{bar1d.py 4 3} (\texttt{results/bar1d.txt}); OSB
+against TC:S node energies: \texttt{osb\_vs\_tcs.py [m]}.
+\item Figures: \texttt{python report/make\_figs.py}; dispersion \texttt{report/dispersion.py}; crack orientation
+\texttt{report/orientation.py}; $\nu$ damage maps \texttt{plot\_kw\_nu.py}; surface strip \texttt{plot\_surface.py}; 1D bar \texttt{plot\_bar1d.py}.
+\item Variant names: \texttt{tc} (analytic constants), options \texttt{L} (lattice-calibrated $c,\zeta$), \texttt{P}
+(parabolic profile $g=1-r^2/\delta^2$; for OSB the influence function), \texttt{S} (surface correction); \texttt{-strain}
+= 2D plane strain; \texttt{@0.45} sets $\nu$.
+\end{itemize}
+\end{document}

@@ -1,0 +1,36 @@
+{'variant': 'tc-strain:LPS@0.49', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 0, 'model': 0, 'prof': 1, 'surf': 1, 'c': np.float64(3.510220896405768e+21), 'zeta': np.float64(1.7423982550414507), 's0': 0.0033098739350574105, 'lam': 3124161073825.495, 'mu': 63758389261.74497, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+d 2 case 0 model 0 prof 1 surf 1 m 3 dx 0.5 mm nz 1 jitter -: nodes 79600, bonds 943254 (pre-cut 2), offsets 24, per-node Q 3184, threads 16, setup 0.0 s
+power iteration: omega_max 5.549167e+07, dt 1.477699e-08 (0.2 s)
+  step 200/6091  t=3.0 us  broken=135  wall=1s
+  step 400/6091  t=5.9 us  broken=6865  wall=1s
+  step 600/6091  t=8.9 us  broken=35185  wall=2s
+  step 800/6091  t=11.8 us  broken=71231  wall=3s
+  step 1000/6091  t=14.8 us  broken=103089  wall=4s
+  step 1200/6091  t=17.7 us  broken=131914  wall=4s
+  step 1400/6091  t=20.7 us  broken=149333  wall=5s
+  step 1600/6091  t=23.6 us  broken=159397  wall=5s
+  step 1800/6091  t=26.6 us  broken=163798  wall=6s
+  step 2000/6091  t=29.6 us  broken=166364  wall=7s
+  step 2200/6091  t=32.5 us  broken=169426  wall=7s
+  step 2400/6091  t=35.5 us  broken=175069  wall=8s
+  step 2600/6091  t=38.4 us  broken=180316  wall=9s
+  step 2800/6091  t=41.4 us  broken=185548  wall=9s
+  step 3000/6091  t=44.3 us  broken=194514  wall=10s
+  step 3200/6091  t=47.3 us  broken=201715  wall=10s
+  step 3400/6091  t=50.2 us  broken=208212  wall=11s
+  step 3600/6091  t=53.2 us  broken=213855  wall=12s
+  step 3800/6091  t=56.2 us  broken=216430  wall=12s
+  step 4000/6091  t=59.1 us  broken=217724  wall=13s
+  step 4200/6091  t=62.1 us  broken=220799  wall=13s
+  step 4400/6091  t=65.0 us  broken=223747  wall=14s
+  step 4600/6091  t=68.0 us  broken=226249  wall=14s
+  step 4800/6091  t=70.9 us  broken=228436  wall=15s
+  step 5000/6091  t=73.9 us  broken=229387  wall=16s
+  step 5200/6091  t=76.8 us  broken=231254  wall=16s
+  step 5400/6091  t=79.8 us  broken=233842  wall=17s
+  step 5600/6091  t=82.8 us  broken=235070  wall=17s
+  step 5800/6091  t=85.7 us  broken=236640  wall=18s
+  step 6000/6091  t=88.7 us  broken=238084  wall=19s
+  step 6091/6091  t=90.0 us  broken=238512  wall=19s
+wrote results/pdlat/kalthoff_tc-strain_LPS_nu0.49_d2_m3_dx0.5_s0.bin, total 19 s
+wrote results/pdlat/kalthoff_tc-strain_LPS_nu0.49_d2_m3_dx0.5_s0.npz

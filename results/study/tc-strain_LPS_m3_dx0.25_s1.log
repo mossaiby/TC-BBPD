@@ -1,0 +1,19 @@
+{'case': 'kalthoff', 'variant': 'tc-strain:LPS', 'zeta': np.float64(0.1697716660933676), 'nu2D': 0.4285714285714286, 'c': np.float64(3.772826039029973e+21), 's0': np.float64(0.01537047401683689), 'profile': 'parabolic', 'surface': True, 'delta': 0.00075, 'dx': 0.00025, 'm': 3.0, 'dt': np.float64(2.5029226425226757e-08), 'nodes': 317600, 'bonds': 5675290}
+  [kalthoff/tc-strain:LPS] step 200/3596  t=5.0 us  broken=0  wall=1264s
+  [kalthoff/tc-strain:LPS] step 400/3596  t=10.0 us  broken=0  wall=6476s
+  [kalthoff/tc-strain:LPS] step 600/3596  t=15.0 us  broken=0  wall=7587s
+  [kalthoff/tc-strain:LPS] step 800/3596  t=20.0 us  broken=0  wall=9131s
+  [kalthoff/tc-strain:LPS] step 1000/3596  t=25.0 us  broken=242  wall=10555s
+  [kalthoff/tc-strain:LPS] step 1200/3596  t=30.0 us  broken=1890  wall=11905s
+  [kalthoff/tc-strain:LPS] step 1400/3596  t=35.0 us  broken=4085  wall=13300s
+  [kalthoff/tc-strain:LPS] step 1600/3596  t=40.0 us  broken=6268  wall=14542s
+  [kalthoff/tc-strain:LPS] step 1800/3596  t=45.1 us  broken=8409  wall=15583s
+  [kalthoff/tc-strain:LPS] step 2000/3596  t=50.1 us  broken=10434  wall=16542s
+  [kalthoff/tc-strain:LPS] step 2200/3596  t=55.1 us  broken=12503  wall=17543s
+  [kalthoff/tc-strain:LPS] step 2400/3596  t=60.1 us  broken=14449  wall=18558s
+  [kalthoff/tc-strain:LPS] step 2600/3596  t=65.1 us  broken=16103  wall=19569s
+  [kalthoff/tc-strain:LPS] step 2800/3596  t=70.1 us  broken=17384  wall=20531s
+  [kalthoff/tc-strain:LPS] step 3000/3596  t=75.1 us  broken=18387  wall=21285s
+  [kalthoff/tc-strain:LPS] step 3200/3596  t=80.1 us  broken=19311  wall=22010s
+  [kalthoff/tc-strain:LPS] step 3400/3596  t=85.1 us  broken=19420  wall=22797s
+wrote results/kalthoff_tc-strain_LPS_m3_dx0.25_s1.npz

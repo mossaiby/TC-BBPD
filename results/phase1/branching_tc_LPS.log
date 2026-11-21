@@ -1,0 +1,8 @@
+{'case': 'branching', 'variant': 'tc:LPS', 'zeta': np.float64(-0.15419780489816834), 'nu2D': 0.22, 'c': np.float64(5.349276105317913e+20), 's0': np.float64(0.0018228670157914948), 'profile': 'parabolic', 'surface': True, 'delta': 0.001, 'dx': 0.00025, 'm': 4, 'dt': np.float64(3.5876517373077024e-08), 'nodes': 64000, 'bonds': 2138040}
+  [branching/tc:LPS] step 200/1283  t=7.2 us  broken=13708  wall=91s
+  [branching/tc:LPS] step 400/1283  t=14.4 us  broken=16252  wall=182s
+  [branching/tc:LPS] step 600/1283  t=21.5 us  broken=20349  wall=273s
+  [branching/tc:LPS] step 800/1283  t=28.7 us  broken=27488  wall=363s
+  [branching/tc:LPS] step 1000/1283  t=35.9 us  broken=33508  wall=453s
+  [branching/tc:LPS] step 1200/1283  t=43.1 us  broken=39990  wall=540s
+wrote results/branching_tc_LPS.npz

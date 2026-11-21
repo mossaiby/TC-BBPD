@@ -1,0 +1,21 @@
+{'variant': 'osb', 'dx': 0.00025, 'c': 0.0, 'zeta': 0.0, 's0': np.float64(0.010774954703698074), 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 158333333333.33334, 'G': 73076923076.92308}
+
+libgomp: Affinity not supported on this configuration
+model 2 m 3 dx 0.25 mm nz 36: nodes 11433600, bonds 975039208 (pre-cut 0), offsets 178, surface-Q nodes 2192160, threads 16, setup 2.3 s
+power iteration: omega_max 2.391804e+07, dt 3.428375e-08 (241.5 s)
+  step 200/2626  t=6.9 us  broken=0  wall=833s
+  step 400/2626  t=13.7 us  broken=0  wall=1646s
+  step 600/2626  t=20.6 us  broken=948  wall=2459s
+  step 800/2626  t=27.4 us  broken=142100  wall=3268s
+  step 1000/2626  t=34.3 us  broken=603702  wall=4094s
+  step 1200/2626  t=41.1 us  broken=1171322  wall=4887s
+  step 1400/2626  t=48.0 us  broken=1739734  wall=5678s
+  step 1600/2626  t=54.9 us  broken=2295676  wall=6466s
+  step 1800/2626  t=61.7 us  broken=2707640  wall=7254s
+  step 2000/2626  t=68.6 us  broken=3040696  wall=8051s
+  step 2200/2626  t=75.4 us  broken=3254448  wall=8838s
+  step 2400/2626  t=82.3 us  broken=3414838  wall=9657s
+  step 2600/2626  t=89.1 us  broken=3418998  wall=10573s
+  step 2626/2626  t=90.0 us  broken=3419110  wall=10682s
+wrote results/3d/kalthoff_osb_m3_dx0.25_c.bin, total 10928 s
+wrote results/3d/kalthoff_osb_m3_dx0.25_c.npz

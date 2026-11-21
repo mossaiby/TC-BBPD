@@ -1,0 +1,20 @@
+{'zeta': np.float64(-0.14062509555077246), 'nu2D': 0.22, 'c': np.float64(1.0417466233724529e+23), 's0': np.float64(0.000635280985186013), 'profile': 'parabolic', 'surface': True, 'dT': 280.0, 'scale': 25000.0, 't_ramp': 2e-06, 'dt': np.float64(5.837036483533148e-09), 'heat_substeps': 1, 'nodes': 50000, 'bonds': 884430, 'depth_at_end_mm': np.float64(3.3262354001118912)}
+  [quench dT=280] step 500/8566 t=2.9 us broken=40916 Tmid=-0 wall=161s
+  [quench dT=280] step 1000/8566 t=5.8 us broken=51040 Tmid=-0 wall=321s
+  [quench dT=280] step 1500/8566 t=8.8 us broken=55048 Tmid=-4 wall=474s
+  [quench dT=280] step 2000/8566 t=11.7 us broken=57320 Tmid=-10 wall=634s
+  [quench dT=280] step 2500/8566 t=14.6 us broken=58084 Tmid=-18 wall=782s
+  [quench dT=280] step 3000/8566 t=17.5 us broken=58620 Tmid=-27 wall=941s
+  [quench dT=280] step 3500/8566 t=20.4 us broken=58644 Tmid=-37 wall=1100s
+  [quench dT=280] step 4000/8566 t=23.3 us broken=58644 Tmid=-46 wall=1259s
+  [quench dT=280] step 4500/8566 t=26.3 us broken=58644 Tmid=-55 wall=1416s
+  [quench dT=280] step 5000/8566 t=29.2 us broken=58644 Tmid=-64 wall=1575s
+  [quench dT=280] step 5500/8566 t=32.1 us broken=58648 Tmid=-73 wall=1731s
+  [quench dT=280] step 6000/8566 t=35.0 us broken=58648 Tmid=-82 wall=1887s
+  [quench dT=280] step 6500/8566 t=37.9 us broken=58648 Tmid=-91 wall=2044s
+  [quench dT=280] step 7000/8566 t=40.9 us broken=58648 Tmid=-99 wall=2200s
+  [quench dT=280] step 7500/8566 t=43.8 us broken=58648 Tmid=-107 wall=2347s
+  [quench dT=280] step 8000/8566 t=46.7 us broken=58648 Tmid=-114 wall=2492s
+  [quench dT=280] step 8500/8566 t=49.6 us broken=58648 Tmid=-122 wall=2640s
+edge cracks crossing depth d [mm] (both long edges, 1 < x < 49 mm; mean spacing mm):  0.8: 56 (1.6)  1: 48 (1.9)  1.5: 36 (2.6)  2: 32 (2.6)  2.5: 24 (3.5)  3: 0  4: 0
+row-mean damage 0-1.1 mm from the bottom edge (parallel band): [0.   0.51 0.5  0.38 0.26 0.18 0.12 0.08 0.07 0.07 0.06 0.05]

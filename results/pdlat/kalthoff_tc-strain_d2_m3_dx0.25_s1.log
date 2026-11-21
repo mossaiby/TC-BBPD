@@ -1,0 +1,17 @@
+{'variant': 'tc-strain', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.00025, 'seed': 1, 'model': 0, 'prof': 0, 'surf': 0, 'c': 1.4335734133314423e+21, 'zeta': 0.15384615384615388, 's0': 0.013666371045733403, 'lam': 109615384615.38461, 'mu': 73076923076.92307, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+d 2 case 0 model 0 prof 0 surf 0 m 3 dx 0.25 mm nz 1 jitter results/pdlat/kalthoff_tc-strain_d2_m3_dx0.25_s1_jit.bin: nodes 317600, bonds 5675290 (pre-cut 0), offsets 36, per-node Q 317600, threads 16, setup 0.1 s
+power iteration: omega_max 2.168007e+07, dt 3.782276e-08 (2.2 s)
+  step 200/2380  t=7.6 us  broken=0  wall=7s
+  step 400/2380  t=15.1 us  broken=0  wall=15s
+  step 600/2380  t=22.7 us  broken=5  wall=22s
+  step 800/2380  t=30.3 us  broken=1478  wall=29s
+  step 1000/2380  t=37.8 us  broken=3913  wall=36s
+  step 1200/2380  t=45.4 us  broken=6308  wall=43s
+  step 1400/2380  t=53.0 us  broken=8658  wall=51s
+  step 1600/2380  t=60.5 us  broken=10876  wall=58s
+  step 1800/2380  t=68.1 us  broken=12346  wall=65s
+  step 2000/2380  t=75.6 us  broken=13323  wall=73s
+  step 2200/2380  t=83.2 us  broken=13829  wall=80s
+  step 2380/2380  t=90.0 us  broken=13835  wall=87s
+wrote results/pdlat/kalthoff_tc-strain_d2_m3_dx0.25_s1.bin, total 89 s
+wrote results/pdlat/kalthoff_tc-strain_d2_m3_dx0.25_s1.npz

@@ -1,0 +1,5 @@
+  [tc:LPS] step 500/2340 t=12.8 us broken=2794 wall=667s
+  [tc:LPS] step 1000/2340 t=25.7 us broken=5689 wall=1444s
+  [tc:LPS] step 1500/2340 t=38.5 us broken=5767 wall=2134s
+  [tc:LPS] step 2000/2340 t=51.3 us broken=5875 wall=2866s
+iso: eps=3.373e-04  s0(min)=2.118e-03  crack angle +0.0 deg (near tip +0.0), fibre angle 0 deg, damaged nodes 236

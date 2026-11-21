@@ -1,0 +1,29 @@
+{'variant': 'tc-strain:L', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.000125, 'seed': 1, 'model': 0, 'prof': 0, 'surf': 0, 'c': np.float64(1.102005761637209e+22), 'zeta': np.float64(0.1771105272021555), 's0': 0.019341331143889664, 'lam': 109615384615.38461, 'mu': 73076923076.92307, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+d 2 case 0 model 0 prof 0 surf 0 m 3 dx 0.125 mm nz 1 jitter results/pdlat/kalthoff_tc-strain_L_d2_m3_dx0.125_s1_jit.bin: nodes 1270400, bonds 22784090 (pre-cut 0), offsets 36, per-node Q 1270400, threads 16, setup 0.2 s
+power iteration: omega_max 4.250567e+07, dt 1.929154e-08 (14.4 s)
+  step 200/4666  t=3.9 us  broken=0  wall=50s
+  step 400/4666  t=7.7 us  broken=0  wall=99s
+  step 600/4666  t=11.6 us  broken=0  wall=148s
+  step 800/4666  t=15.4 us  broken=0  wall=196s
+  step 1000/4666  t=19.3 us  broken=0  wall=244s
+  step 1200/4666  t=23.1 us  broken=0  wall=292s
+  step 1400/4666  t=27.0 us  broken=805  wall=341s
+  step 1600/4666  t=30.9 us  broken=3058  wall=389s
+  step 1800/4666  t=34.7 us  broken=5505  wall=439s
+  step 2000/4666  t=38.6 us  broken=8055  wall=489s
+  step 2200/4666  t=42.4 us  broken=10542  wall=538s
+  step 2400/4666  t=46.3 us  broken=12994  wall=587s
+  step 2600/4666  t=50.2 us  broken=15291  wall=636s
+  step 2800/4666  t=54.0 us  broken=17772  wall=696s
+  step 3000/4666  t=57.9 us  broken=20240  wall=755s
+  step 3200/4666  t=61.7 us  broken=22374  wall=804s
+  step 3400/4666  t=65.6 us  broken=24106  wall=856s
+  step 3600/4666  t=69.4 us  broken=25328  wall=923s
+  step 3800/4666  t=73.3 us  broken=26387  wall=972s
+  step 4000/4666  t=77.2 us  broken=27210  wall=1029s
+  step 4200/4666  t=81.0 us  broken=28103  wall=1088s
+  step 4400/4666  t=84.9 us  broken=28143  wall=1138s
+  step 4600/4666  t=88.7 us  broken=28143  wall=1200s
+  step 4666/4666  t=90.0 us  broken=28143  wall=1222s
+wrote results/pdlat/kalthoff_tc-strain_L_d2_m3_dx0.125_s1.bin, total 1237 s
+wrote results/pdlat/kalthoff_tc-strain_L_d2_m3_dx0.125_s1.npz

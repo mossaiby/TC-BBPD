@@ -1,0 +1,138 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{silling2000reformulation}
+S.~Silling, Reformulation of elasticity theory for discontinuities and
+  long-range forces, Journal of the Mechanics and Physics of Solids 48~(1)
+  (2000) 175--209.
+\newblock \href {https://doi.org/10.1016/s0022-5096(99)00029-0}
+  {\path{doi:10.1016/s0022-5096(99)00029-0}}.
+
+\bibitem{silling2007peridynamic}
+S.~A. Silling, M.~Epton, O.~Weckner, J.~Xu, E.~Askari, Peridynamic states and
+  constitutive modeling, Journal of Elasticity 88~(2) (2007) 151--184.
+\newblock \href {https://doi.org/10.1007/s10659-007-9125-1}
+  {\path{doi:10.1007/s10659-007-9125-1}}.
+
+\bibitem{silling2005meshfree}
+S.~Silling, E.~Askari, A meshfree method based on the peridynamic model of
+  solid mechanics, Computers \& Structures 83~(17-18) (2005) 1526--1535.
+\newblock \href {https://doi.org/10.1016/j.compstruc.2004.11.026}
+  {\path{doi:10.1016/j.compstruc.2004.11.026}}.
+
+\bibitem{ha2010studies}
+Y.~D. Ha, F.~Bobaru, Studies of dynamic crack propagation and crack branching
+  with peridynamics, International Journal of Fracture 162~(1-2) (2010)
+  229--244.
+\newblock \href {https://doi.org/10.1007/s10704-010-9442-4}
+  {\path{doi:10.1007/s10704-010-9442-4}}.
+
+\bibitem{bobaru2015why}
+F.~Bobaru, G.~Zhang, Why do cracks branch? {A} peridynamic investigation of
+  dynamic brittle fracture, International Journal of Fracture 196~(1-2) (2015)
+  59--98.
+\newblock \href {https://doi.org/10.1007/s10704-015-0056-8}
+  {\path{doi:10.1007/s10704-015-0056-8}}.
+
+\bibitem{madenci2014peridynamic}
+E.~Madenci, E.~Oterkus, Peridynamic Theory and Its Applications, Springer New
+  York, 2014.
+\newblock \href {https://doi.org/10.1007/978-1-4614-8465-3}
+  {\path{doi:10.1007/978-1-4614-8465-3}}.
+
+\bibitem{javili2019peridynamics}
+A.~Javili, R.~Morasata, E.~Oterkus, S.~Oterkus, Peridynamics review,
+  Mathematics and Mechanics of Solids 24~(11) (2019) 3714--3739.
+\newblock \href {https://doi.org/10.1177/1081286518803411}
+  {\path{doi:10.1177/1081286518803411}}.
+
+\bibitem{le2018surface}
+Q.~V. Le, F.~Bobaru, Surface corrections for peridynamic models in elasticity
+  and fracture, Computational Mechanics 61~(4) (2018) 499--518.
+\newblock \href {https://doi.org/10.1007/s00466-017-1469-1}
+  {\path{doi:10.1007/s00466-017-1469-1}}.
+
+\bibitem{macek2007peridynamics}
+R.~W. Macek, S.~A. Silling, Peridynamics via finite element analysis, Finite
+  Elements in Analysis and Design 43~(15) (2007) 1169--1178.
+\newblock \href {https://doi.org/10.1016/j.finel.2007.08.012}
+  {\path{doi:10.1016/j.finel.2007.08.012}}.
+
+\bibitem{mitchell2015position}
+J.~Mitchell, S.~Silling, D.~Littlewood, A position-aware linear solid
+  constitutive model for peridynamics, Journal of Mechanics of Materials and
+  Structures 10~(5) (2015) 539--557.
+\newblock \href {https://doi.org/10.2140/jomms.2015.10.539}
+  {\path{doi:10.2140/jomms.2015.10.539}}.
+
+\bibitem{scabbia2021novel}
+F.~Scabbia, M.~Zaccariotto, U.~Galvanetto, A novel and effective way to impose
+  boundary conditions and to mitigate the surface effect in state‐based
+  {Peridynamics}, International Journal for Numerical Methods in Engineering
+  122~(20) (2021) 5773--5811.
+\newblock \href {https://doi.org/10.1002/nme.6773}
+  {\path{doi:10.1002/nme.6773}}.
+
+\bibitem{shojaei2026surface}
+A.~Shojaei, G.~Ongaro, A.~Hermann, S.~A. Silling, P.~Trovalusci, C.~J. Cyron,
+  Surface and boundary corrections in peridynamics using optimized nodal
+  influence weights, International Journal for Numerical Methods in Engineering
+  127~(14) (2026) e70385.
+\newblock \href {https://doi.org/10.1002/nme.70385}
+  {\path{doi:10.1002/nme.70385}}.
+
+\bibitem{gerstle2007peridynamic}
+W.~Gerstle, N.~Sau, S.~Silling, Peridynamic modeling of concrete structures,
+  Nuclear Engineering and Design 237~(12-13) (2007) 1250--1258.
+\newblock \href {https://doi.org/10.1016/j.nucengdes.2006.10.002}
+  {\path{doi:10.1016/j.nucengdes.2006.10.002}}.
+
+\bibitem{zhu2017peridynamic}
+Q.-z. Zhu, T.~Ni, Peridynamic formulations enriched with bond rotation effects,
+  International Journal of Engineering Science 121 (2017) 118--129.
+\newblock \href {https://doi.org/10.1016/j.ijengsci.2017.09.004}
+  {\path{doi:10.1016/j.ijengsci.2017.09.004}}.
+
+\bibitem{scabbia2024general}
+F.~Scabbia, M.~Zaccariotto, U.~Galvanetto, A general ordinary state-based
+  peridynamic formulation for anisotropic materials, Computer Methods in
+  Applied Mechanics and Engineering 427 (2024) 117059.
+\newblock \href {https://doi.org/10.1016/j.cma.2024.117059}
+  {\path{doi:10.1016/j.cma.2024.117059}}.
+
+\bibitem{li2025extended}
+W.-J. Li, Q.-Z. Zhu, Y.-L. Du, J.-F. Shao, An extended bond-based peridynamic
+  model with bond transverse deformation effects for quasi-brittle rocks,
+  International Journal of Rock Mechanics and Mining Sciences 190 (2025)
+  106099.
+\newblock \href {https://doi.org/10.1016/j.ijrmms.2025.106099}
+  {\path{doi:10.1016/j.ijrmms.2025.106099}}.
+
+\bibitem{seleson2014improved}
+P.~Seleson, Improved one-point quadrature algorithms for two-dimensional
+  peridynamic models based on analytical calculations, Computer Methods in
+  Applied Mechanics and Engineering 282 (2014) 184--217.
+\newblock \href {https://doi.org/10.1016/j.cma.2014.06.016}
+  {\path{doi:10.1016/j.cma.2014.06.016}}.
+
+\bibitem{timoshenko1970theory}
+S.~P. Timoshenko, J.~N. Goodier, Theory of Elasticity, 3rd Edition,
+  McGraw-Hill, New York, 1970, tODO: check entry (no DOI).
+
+\bibitem{kalthoff1988failure}
+J.~F. Kalthoff, S.~Winkler, Failure mode transition at high rates of shear
+  loading, in: C.~Y. Chiem, H.-D. Kunze, L.~W. Meyer (Eds.), Impact Loading and
+  Dynamic Behavior of Materials, Vol.~1, DGM Informationsgesellschaft, 1988,
+  pp. 185--195, tODO: check entry (no DOI).
+
+\bibitem{silling2003dynamic}
+S.~Silling, Dynamic fracture modeling with a meshfree peridynamic code, in:
+  Computational Fluid and Solid Mechanics 2003, Elsevier, 2003, pp. 641--644.
+\newblock \href {https://doi.org/10.1016/b978-008044046-0.50157-3}
+  {\path{doi:10.1016/b978-008044046-0.50157-3}}.
+
+\end{thebibliography}

@@ -1,0 +1,25 @@
+{'variant': 'tc:LPS', 'dx': 0.00025, 'c': np.float64(7.151713381253602e+24), 'zeta': np.float64(0.26860784935666093), 's0': np.float64(0.012321830331305728), 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 0.0, 'G': 0.0}
+
+libgomp: Affinity not supported on this configuration
+model 1 m 3 dx 0.25 mm nz 36: nodes 11433600, bonds 508382852 (pre-cut 0), offsets 92, surface-Q nodes 1474688, threads 16, setup 1.4 s
+power iteration: omega_max 3.207988e+07, dt 2.556119e-08 (136.2 s)
+  step 200/3521  t=5.1 us  broken=0  wall=443s
+  step 400/3521  t=10.2 us  broken=0  wall=888s
+  step 600/3521  t=15.3 us  broken=0  wall=1355s
+  step 800/3521  t=20.4 us  broken=300  wall=1816s
+  step 1000/3521  t=25.6 us  broken=23520  wall=2272s
+  step 1200/3521  t=30.7 us  broken=118200  wall=2736s
+  step 1400/3521  t=35.8 us  broken=271086  wall=3194s
+  step 1600/3521  t=40.9 us  broken=435886  wall=3640s
+  step 1800/3521  t=46.0 us  broken=601754  wall=4093s
+  step 2000/3521  t=51.1 us  broken=762918  wall=4524s
+  step 2200/3521  t=56.2 us  broken=914846  wall=4955s
+  step 2400/3521  t=61.3 us  broken=1032034  wall=5395s
+  step 2600/3521  t=66.5 us  broken=1137702  wall=5861s
+  step 2800/3521  t=71.6 us  broken=1223784  wall=6330s
+  step 3000/3521  t=76.7 us  broken=1280570  wall=6782s
+  step 3200/3521  t=81.8 us  broken=1335590  wall=7244s
+  step 3400/3521  t=86.9 us  broken=1349070  wall=7702s
+  step 3521/3521  t=90.0 us  broken=1349370  wall=7966s
+wrote results/3d/kalthoff_tc_LPS_m3_dx0.25_c.bin, total 8105 s
+wrote results/3d/kalthoff_tc_LPS_m3_dx0.25_c.npz

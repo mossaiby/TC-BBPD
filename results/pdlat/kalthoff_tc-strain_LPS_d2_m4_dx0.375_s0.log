@@ -1,0 +1,14 @@
+{'variant': 'tc-strain:LPS', 'd': 2, 'case': 'kalthoff', 'm': 4.0, 'dx': 0.000375, 'seed': 0, 'model': 0, 'prof': 1, 'surf': 1, 'c': np.float64(4.589030432492036e+20), 'zeta': np.float64(0.15632914311941842), 's0': 0.010701005579682418, 'lam': 109615384615.38461, 'mu': 73076923076.92307, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+d 2 case 0 model 0 prof 1 surf 1 m 4 dx 0.375 mm nz 1 jitter -: nodes 141247, bonds 3069220 (pre-cut 6), offsets 44, per-node Q 6356, threads 16, setup 0.0 s
+power iteration: omega_max 1.510071e+07, dt 5.430208e-08 (0.7 s)
+  step 200/1658  t=10.9 us  broken=0  wall=2s
+  step 400/1658  t=21.7 us  broken=2  wall=5s
+  step 600/1658  t=32.6 us  broken=3079  wall=7s
+  step 800/1658  t=43.4 us  broken=7931  wall=10s
+  step 1000/1658  t=54.3 us  broken=12656  wall=12s
+  step 1200/1658  t=65.2 us  broken=16628  wall=15s
+  step 1400/1658  t=76.0 us  broken=18777  wall=17s
+  step 1600/1658  t=86.9 us  broken=19427  wall=19s
+  step 1658/1658  t=90.0 us  broken=19428  wall=20s
+wrote results/pdlat/kalthoff_tc-strain_LPS_d2_m4_dx0.375_s0.bin, total 21 s
+wrote results/pdlat/kalthoff_tc-strain_LPS_d2_m4_dx0.375_s0.npz

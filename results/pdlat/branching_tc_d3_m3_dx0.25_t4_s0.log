@@ -1,0 +1,12 @@
+{'variant': 'tc', 'd': 3, 'case': 'branching', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 0, 'prof': 0, 'surf': 0, 'c': 8.714882379576818e+23, 'zeta': -0.10948905109489043, 's0': 0.0014661028823560727, 'lam': 23185011709.60187, 'mu': 29508196721.311478, 'K': 0.0, 'G': 0.0, 'rho': 2440.0}
+d 3 case 1 model 0 prof 0 surf 0 m 3 dx 0.25 mm nz 16 jitter -: nodes 1024000, bonds 82893296 (pre-cut 338172), offsets 178, per-node Q 417240, threads 16, setup 0.3 s
+power iteration: omega_max 2.414989e+07, dt 3.395460e-08 (24.9 s)
+  step 200/1355  t=6.8 us  broken=1346  wall=81s
+  step 400/1355  t=13.6 us  broken=29780  wall=163s
+  step 600/1355  t=20.4 us  broken=70596  wall=245s
+  step 800/1355  t=27.2 us  broken=163694  wall=327s
+  step 1000/1355  t=34.0 us  broken=228568  wall=413s
+  step 1200/1355  t=40.7 us  broken=313500  wall=498s
+  step 1355/1355  t=46.0 us  broken=334390  wall=563s
+wrote results/pdlat/branching_tc_d3_m3_dx0.25_t4_s0.bin, total 588 s
+wrote results/pdlat/branching_tc_d3_m3_dx0.25_t4_s0.npz

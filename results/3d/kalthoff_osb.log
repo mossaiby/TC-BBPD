@@ -1,0 +1,5 @@
+{'case': 'kalthoff3d', 'variant': 'osb', 'K': 158333333333.33334, 'G': 73076923076.92308, 'nu': 0.3, 's0': np.float64(0.005387477351849037), 'm': 3.0, 'dx': 0.001, 'thick': 0.009000000000000001, 'delta': 0.003, 'dt': np.float64(1.3743487595017777e-07), 'nodes': 178200, 'bonds': 13254678}
+  [kalthoff3d/osb] step 200/655  t=27.5 us  broken=19295  wall=989s
+  [kalthoff3d/osb] step 400/655  t=55.0 us  broken=196484  wall=1987s
+  [kalthoff3d/osb] step 600/655  t=82.5 us  broken=322186  wall=2855s
+wrote results/3d/kalthoff_osb_m3_dx1.npz

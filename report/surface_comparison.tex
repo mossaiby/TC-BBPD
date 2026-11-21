@@ -1,0 +1,622 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage{bm}
+\usepackage{graphicx,booktabs,xcolor,enumitem,caption,hyperref,multirow}
+\hypersetup{colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\definecolor{boxgray}{HTML}{f3f2ef}
+\newcommand{\vn}{\mathbf n}\newcommand{\vS}{\mathbf S}\newcommand{\vQ}{\mathbf Q}\newcommand{\vM}{\mathbf M}
+\newcommand{\vC}{\mathbf C}\newcommand{\veps}{\boldsymbol\varepsilon}\newcommand{\vxi}{\boldsymbol\xi}
+\newcommand{\vu}{\mathbf u}\newcommand{\vr}{\mathbf r}\newcommand{\vK}{\mathbf K}
+\newcommand{\keypoint}[1]{\par\smallskip\noindent\colorbox{boxgray}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}\par\smallskip}
+\newcommand{\best}[1]{\textbf{#1}}
+\title{Surface correction in peridynamics:\\[2pt]\large TC-BBPD (nodal $\vS$ correction) compared with perifit v3 (nodal and bond weights)}
+\author{Working report}
+\date{\today}
+\begin{document}
+\maketitle
+
+\keypoint{\textbf{In one paragraph.} perifit v3 corrects the peridynamic surface effect with one multiplier per bond: either a
+nodal weight $(w_i+w_j)/2$ or a per-bond weight $\beta_b$. TC-BBPD corrects it with a per-node tensor $\vQ_i$ that makes the
+nodal energy exact for every uniform strain. We solved perifit's README benchmark (a 2D cantilever) with both and
+reproduced perifit's convergence graph exactly. On that benchmark perifit's bond weights give the smallest displacement
+error. We traced the result through four further boundary treatments and three diagnostics (energy, patch test, error
+attribution). Most of the bond weights' advantage is a cancellation between errors that are not about surfaces: the end
+load applied as point forces on one node column, the boundary volumes of the vertex grid, and interior spurious forces
+from the bond weights themselves. We therefore designed a clean example: an infinite strip, periodic in $x$, whose only
+boundaries are two free surfaces. On a grid with correct volumes, TC's correction gives a stiffness error 4--6 times
+smaller than perifit's bond weights in tension and 2--5 times smaller in bending. perifit's nodal weights do not converge
+($+3.5\%$). TC also works at any Poisson ratio, which perifit's bond-based corrections cannot.
+perifit's 1D bar does not separate the methods either (Section~\ref{sec:bar}). In 1D, TC:S is an OSB, and the bar's error
+is set by its one-node clamp and load.}
+
+\tableofcontents
+
+%=====================================================================================================
+\section{What was compared}\label{sec:methods}
+All methods are linearised (small displacement), 2D plane stress, $E=1$. Bond $b=(i,j)$ has $\vxi=\mathbf x_j-\mathbf x_i$,
+$r=|\vxi|$, $\vn=\vxi/r$ and linearised stretch $s_b=\vn\cdot(\vu_j-\vu_i)/r$. The bond stiffness is $k_b=c\,g(r)\,r$, with
+micromodulus $c=9/(\pi\delta^3)$ (constant profile $g=1$, perifit's value) and nodal volumes $V_i$.
+
+\begin{description}[leftmargin=12pt]
+\item[Standard BB.] $E=\sum_b\tfrac12 k_bV_iV_js_b^2$. Plane stress, $\nu=1/3$ only. No partial-volume factor, as in perifit.
+\item[perifit, nodal weights.] Each bond is multiplied by $(w_i+w_j)/2$. The weight $w_i$ comes from a per-node least-squares
+fit to the full-disc values of 6 derivative rows (third moments, the force from an affine field) and 4 energy rows
+(fourth moments), assembled into one global system $w_i-\sum_j a_{ij}w_j=\beta_i$. The README notes it was validated
+for $m=\delta/\Delta x=3$--4.
+\item[perifit, bond weights.] Each bond is multiplied by its own $\beta_b$. The weights are the minimum-norm change from 1
+($\min\|\beta-1\|$, $\beta\ge0$) such that, at every node,
+\[\textstyle\sum_{j}\beta_{ij}\,r\,e^a\,V_j=\int_{|\xi|<\delta}|\xi|\,e^a\,dV,\qquad e^a\in\{e_x^2,e_y^2,e_x^4,e_x^2e_y^2,e_y^4\}.\]
+These are solved globally with LSMR and an active set for $\beta\ge0$.
+\item[TC-BBPD, $\vS$ correction (TC:S).] $E=\sum_b\tfrac12k_bV_iV_js_b^2+\sum_iV_i\tfrac12\vS_i\cdot\vQ_i\vS_i$, where
+$\vS_i=\sum_jk_bV_js_b\,\boldsymbol\phi_b$ (Mandel $\boldsymbol\phi=(n_x^2,n_y^2,\sqrt2n_xn_y)$) and
+\[\vQ_i=\vM_i^{-1}\big(\vC-\tfrac12\vM_i\big)\vM_i^{-1},\qquad \vM_i=\textstyle\sum_jk_bV_j\boldsymbol\phi_b\boldsymbol\phi_b^{\mathsf T}.\]
+With this $\vQ_i$ the energy of node $i$ is $\tfrac12\veps:\vC:\veps$ for every uniform strain $\veps$, surfaces and
+corners included. At $\nu=1/3$ in plane stress, TC's bulk coupling vanishes ($\zeta=0$), so uncorrected TC is standard
+BB, and every difference from BB in this report comes from the surface treatment alone.
+\item[TC:PS.] The same with the parabolic profile $g=1-(r/\delta)^2$, with $c$ rescaled to the same bulk moduli.
+\end{description}
+
+\keypoint{\textbf{The two strongest corrections share one target.} For bond-based PD the moment equations of the bond
+weights state exactly that the nodal energy is exact for every uniform strain, which is also what $\vQ_i$ achieves. The
+methods differ in \emph{how} they reach it, and so in the forces they produce:
+\begin{itemize}[leftmargin=12pt]
+\item Bond weights rescale pair springs, keeping forces central and pairwise. Because the fit is global, every bond
+changes, interior bonds included.
+\item TC keeps the springs and adds a per-node term in the node's average strain $\vS_i$. It is local and closed form,
+but not pairwise: it couples bonds that share a node, so the stiffness stencil is $2\delta$.
+\end{itemize}}
+
+%=====================================================================================================
+\section{Implementation and verification}\label{sec:impl}
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{perifit is used unchanged} (v3.0.0, \texttt{perifit-main.zip}). For the cantilever we use perifit's own
+problem objects (\texttt{perifit.benchmarks}): nodes, bonds, volumes, loads, prescribed degrees of freedom, exact solution, error
+function and solver. Only the stiffness matrix is ours for TC (\texttt{surface\_compare.py}).
+\item \textbf{Reproduction.} Standard BB, perifit nodal and perifit bond reproduce perifit's
+\texttt{docs/data/convergence.csv} and \texttt{horizon\_ratio.csv} to all printed digits. Uncorrected TC equals perifit's
+standard PD to round-off ($\zeta=0$).
+\item \textbf{Periodic strip.} perifit uses the coordinates only through bond vectors. For the strip we call perifit's own
+pieces with periodic (minimum-image) bond vectors:
+\begin{itemize}[leftmargin=12pt]
+\item the 2D local system and targets, and the global weight solve, for the nodal weights;
+\item the moment system and the active-set LSMR, copied verbatim, for the bond weights.
+\end{itemize}
+On a non-periodic grid these wrappers give weights identical to \texttt{perifit.surface\_correction} (maximum difference
+exactly 0), and perifit's interior nodal weight is the same in the strip and in the cantilever (1.0543 at $1/50$).
+\item \textbf{Volumes.} Every method receives the same nodal volumes in every set-up. perifit takes the volumes as input,
+and its solver builds the stiffness from them.
+\end{itemize}
+
+%=====================================================================================================
+\section{The set-ups}\label{sec:setups}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llll@{}}\toprule
+ & displacement prescribed on & volumes & load \\\midrule
+A & $x=0$ node column (perifit README) & full $\Delta x^2$ on every node & parabolic shear as nodal forces on $x=1$\\
+B & all nodes with $x<\delta$ (clamp layer) & full & same\\
+C & $x=0$ column & consistent ($\Delta x^2/2$ edges, $/4$ corners) & same\\
+D & clamp layer & consistent & same\\
+E & $x<\delta$ and $x>1-\delta$ (both ends) & full / consistent & none (top and bottom free)\\
+F & periodic strip, no ends (Section~\ref{sec:strip}) & cell grid / vertex full / vertex consistent & none (jump of the exact field)\\\bottomrule
+\end{tabular}
+\caption{Boundary treatments. A--E use perifit's cantilever: unit square, vertex grid (nodes on the boundary), plane stress
+$\nu=1/3$, $\delta=m(1+\Delta x/100)\Delta x$, the exact Timoshenko displacement. The error is the relative $L^2$
+displacement error over all nodes (A--D) or over the free nodes (E).}\label{tab:setups}
+\end{table}
+
+%=====================================================================================================
+\section{perifit's README benchmark (set-up A)}\label{sec:readme}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcccc@{\qquad}ccc@{}}\toprule
+ & \multicolumn{4}{c}{$m=4$} & \multicolumn{3}{c}{$\Delta x=1/200$}\\
+ & $1/25$ & $1/50$ & $1/100$ & $1/200$ & $m=3$ & $m=4$ & $m=5$\\\midrule
+standard BB & 23.4 & 14.3 & 9.44 & 6.98 & 3.05 & 6.98 & 2.01\\
+perifit nodal & 11.4 & 6.18 & 3.04 & 1.46 & 1.08 & 1.46 & 6.23\\
+perifit bond & \best{3.39} & \best{1.60} & \best{0.743} & \best{0.353} & \best{0.759} & \best{0.353} & 0.561\\
+TC:S & 4.34 & 2.40 & 1.27 & 0.654 & 1.19 & 0.654 & \best{0.473}\\
+TC:PS & 8.29 & 4.43 & 2.30 & 1.17 & 1.38 & 1.17 & 0.751\\\bottomrule
+\end{tabular}
+\caption{Set-up A, relative $L^2$ displacement error (\%). The first three rows are perifit's README data, reproduced
+exactly.}\label{tab:readme}
+\end{table}
+
+\paragraph{The README convergence graph is correct.}
+\begin{itemize}[leftmargin=12pt]
+\item Both perifit corrections converge at first order (the bond-weight error halves with $\Delta x$), as the graph's
+slope triangle shows.
+\item Standard PD converges at about order 0.4 on the last two grids.
+\item The horizon-ratio panel is right too: standard PD is non-monotone in $m$, and the nodal weights are worse than no
+correction at $m=5$, which the README states ("validated for $m=3$--4").
+\item On this set-up the bond weights are best at $m=3$ and 4 (1.5--2$\times$ better than TC:S). TC:S beats the nodal
+weights by about $2.5\times$ and the bond weights at $m=5$.
+\end{itemize}
+
+%=====================================================================================================
+\section{Other boundary treatments (set-ups B--D)}\label{sec:bcd}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/surface_cantilever.pdf}
+\caption{Cantilever, $m=4$, relative $L^2$ displacement error for the four boundary treatments of
+Table~\ref{tab:setups}.}\label{fig:cant}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llcccc@{}}\toprule
+set-up & method & $1/25$ & $1/50$ & $1/100$ & $1/200$\\\midrule
+\multirow{5}{*}{B: clamp layer, full volumes} & standard BB & 2.87 & 3.51 & 3.98 & 4.25\\
+ & perifit nodal & 2.25 & 1.96 & 1.72 & 1.58\\
+ & perifit bond & \best{1.25} & \best{0.831} & \best{0.460} & \best{0.240}\\
+ & TC:S & 5.66 & 3.49 & 1.96 & 1.04\\
+ & TC:PS & 4.71 & 3.01 & 1.72 & 0.922\\\midrule
+\multirow{5}{*}{C: clamp column, consistent volumes} & standard BB & 80.9 & 41.5 & 22.6 & 13.4\\
+ & perifit nodal & 53.6 & 27.2 & 13.4 & 6.33\\
+ & perifit bond & 21.7 & 11.2 & 5.75 & 2.91\\
+ & TC:S & 30.5 & 14.6 & 7.12 & 3.51\\
+ & TC:PS & \best{15.6} & \best{7.49} & \best{3.65} & \best{1.80}\\\midrule
+\multirow{5}{*}{D: clamp layer, consistent volumes} & standard BB & 10.1 & 7.60 & 6.15 & 5.36\\
+ & perifit nodal & 4.88 & 2.32 & 0.975 & 0.802\\
+ & perifit bond & 3.71 & 2.15 & 1.19 & 0.631\\
+ & TC:S & 1.79 & 0.903 & 0.469 & 0.242\\
+ & TC:PS & \best{0.714} & \best{0.282} & \best{0.128} & \best{0.0628}\\\bottomrule
+\end{tabular}
+\caption{Relative $L^2$ displacement error (\%), $m=4$.}\label{tab:bcd}
+\end{table}
+
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{The ranking depends on the boundary treatment.} With full volumes (A, B) the bond weights win. With
+consistent volumes (C, D) TC:PS wins, and in D TC:S beats the bond weights by $2.6\times$ and TC:PS by $10\times$.
+\item \textbf{Errors in B are not monotone in $\Delta x$ for standard BB}, and every method's error in C is 3--7 times
+larger than in A. Neither behaviour is a surface effect.
+\item A ranking that flips with the volume model and the clamp cannot measure the surface correction alone.
+Section~\ref{sec:why} finds the cause.
+\end{itemize}
+
+%=====================================================================================================
+\section{Why the cantilever rankings differ}\label{sec:why}
+
+\subsection{No bug: both corrections reach their energy target}\label{sec:energy}
+We imposed exact fields (uniaxial tension $u=(x,-\nu y)$, simple shear $u=(y,0)$, pure bending) on the cantilever grid and
+compared $\tfrac12\vu^{\mathsf T}\vK\vu$ with the continuum energy over the unit square.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llcccccc@{}}\toprule
+ & & \multicolumn{3}{c}{full volumes (A, B)} & \multicolumn{3}{c}{consistent volumes (C, D)}\\
+field & method & $1/25$ & $1/50$ & $1/100$ & $1/25$ & $1/50$ & $1/100$\\\midrule
+\multirow{4}{*}{tension} & standard BB & $-7.4$ & $-4.4$ & $-2.9$ & $-15.8$ & $-8.7$ & $-5.1$\\
+ & perifit nodal & $-0.9$ & $+1.4$ & $+2.6$ & $-9.7$ & $-3.1$ & $+0.4$\\
+ & perifit bond & $+8.2$ & $+4.0$ & $+2.0$ & $0.00$ & $0.00$ & $0.00$\\
+ & TC:S & $+8.2$ & $+4.0$ & $+2.0$ & $0.00$ & $0.00$ & $0.00$\\\midrule
+\multirow{4}{*}{bending} & standard BB & $-6.0$ & $-3.6$ & $-2.5$ & $-22.3$ & $-12.4$ & $-7.0$\\
+ & perifit nodal & $+2.4$ & $+2.9$ & $+3.4$ & $-14.8$ & $-6.2$ & $-1.3$\\
+ & perifit bond & $+16.0$ & $+8.0$ & $+4.0$ & $-0.44$ & $-0.11$ & $-0.03$\\
+ & TC:S & $+15.8$ & $+7.9$ & $+4.0$ & $-0.87$ & $-0.24$ & $-0.06$\\\bottomrule
+\end{tabular}
+\caption{Energy of the exact field, error relative to the continuum (\%). Simple shear behaves like tension for the two
+energy-exact methods. The bond-weight moment equations are met to a residual of $2\times10^{-10}$.}\label{tab:energy}
+\end{table}
+
+\begin{itemize}[leftmargin=12pt]
+\item With consistent volumes, perifit's bond weights and TC:S store the exact energy of every uniform strain and almost
+exactly that of bending. Both work as designed.
+\item With full volumes, both overcount by exactly the node quadrature error. A boundary node of the vertex grid carries
+$\Delta x^2$ although it represents $\Delta x^2/2$, so the total area is $(1+\Delta x)^2$ ($+8.2\%$ at $1/25$). In bending
+the outer fibres, which carry the most energy, are doubled ($+16\%$).
+\item Standard BB is too soft. With full volumes its missing surface stiffness happens to offset part of the
+overcounting. With consistent volumes it is 2--3 times worse.
+\end{itemize}
+
+\subsection{The load edge}\label{sec:load}
+The end shear is applied as point forces $-6y(1-y)\Delta x$ on the last node column. In a PD body, the internal force
+produced by a stress field near a boundary is spread over a layer of thickness $\delta$, not over the last column. The
+applied load therefore leaves a residual near $x=1$: zero resultant, but a force pattern over the $\delta$-layer. This
+error is the same for every method, and the error it causes in the displacement depends on how stiff each method's
+surface layer is.
+
+\subsection{perifit's bond weights change the interior}\label{sec:interior}
+The bond-weight problem is a single global minimum-norm solve. Its correction does not stay near the surface; it spreads
+into the interior and decays only slowly. On the README grid we grouped interior bonds by bond vector and measured the
+spread of $\beta$ within each group, where an exact translation-invariant correction would have zero spread:
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+distance of the bond from the nearest surface & $2$--$3\delta$ & $3$--$5\delta$ & $>5\delta$\\\midrule
+largest std.\ of $\beta$ for one bond vector, $\Delta x=1/50$ & 0.101 & 0.033 & 0.011\\
+largest std.\ of $\beta$ for one bond vector, $\Delta x=1/100$ & 0.094 & 0.029 & 0.0046\\\bottomrule
+\end{tabular}\end{center}
+
+\begin{itemize}[leftmargin=12pt]
+\item The bulk weights also vary with orientation (0.94--1.11), which corrects the lattice anisotropy of the grid. That
+part is wanted.
+\item The position-dependent part breaks the symmetry of the neighbourhoods. A uniform strain then produces spurious
+forces deep inside the body.
+\item The per-node $\vQ_i$ of TC depends only on node $i$'s own family, which is identical for all nodes beyond
+$\delta$ from a surface. TC therefore has no spurious force beyond $2\delta$.
+\end{itemize}
+
+\subsection{Patch test: forces under a uniform strain}\label{sec:patch}
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{uniaxial strain $\varepsilon_{xx}$} & \multicolumn{2}{c}{shear strain $\varepsilon_{xy}$}\\
+spurious force / boundary force & interior ($>2\delta$) & layer $\delta$--$2\delta$ & interior & layer\\\midrule
+standard BB & $\approx0$ & $\approx0$ & $\approx0$ & $\approx0$\\
+perifit nodal & $6\times10^{-4}$ & $5.4\times10^{-3}$ & $7.5\times10^{-4}$ & $3.9\times10^{-3}$\\
+perifit bond & $6.0\times10^{-2}$ & $1.5\times10^{-1}$ & $5.5\times10^{-3}$ & $1.4\times10^{-1}$\\
+TC:S & $10^{-14}$ & $8.3\times10^{-2}$ & $10^{-14}$ & $7.6\times10^{-3}$\\\bottomrule
+\end{tabular}\end{center}
+The figures are for set-up A at $\Delta x=1/100$. Displacement error of the affine patch tests: tension, bond 0.67\% and
+TC:S 0.90\%; shear, bond 0.30\% and TC:S 0.67\%.
+\begin{itemize}[leftmargin=12pt]
+\item These patch-test errors are measured on the full-volume grid, whose energy target is itself wrong (Table~\ref{tab:energy}).
+\item Standard BB has no spurious force inside, but it has the wrong surface stiffness.
+\item perifit's nodal weights are almost free of spurious forces, but a single scalar per node cannot give a surface node
+the right stiffness in every direction.
+\end{itemize}
+
+\subsection{Error attribution: large parts that cancel}\label{sec:attrib}
+The displacement error satisfies $\mathbf e=\vK_{ff}^{-1}\vr_f$, where $\vr=\vK\vu_{\rm exact}-\mathbf F$ is the force
+residual of the exact solution on the free degrees of freedom. Splitting $\vr$ by region, $\mathbf e=\sum_R\mathbf e_R$,
+and $\mathbf e_R\cdot\mathbf e/|\mathbf e|^2$ is region $R$'s signed share of the error, summing to 100\%
+(\texttt{surface\_attrib.py}).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+set-up & method & error & clamp edge & load edge & surface $<\delta$ & surface $\delta$--$2\delta$ & interior\\\midrule
+\multirow{5}{*}{A} & standard BB & 14.3\% & $+72$ & $+57$ & $-40$ & $-1$ & $+12$\\
+ & perifit nodal & 6.18\% & $+137$ & $+28$ & $-95$ & $-1$ & $+30$\\
+ & perifit bond & 1.60\% & $+156$ & $\mathbf{-741}$ & $+156$ & $+233$ & $+296$\\
+ & TC:S & 2.40\% & $-119$ & $+85$ & $+238$ & $-95$ & $-9$\\
+ & TC:PS & 4.43\% & $+12$ & $+25$ & $+78$ & $-13$ & $-2$\\\midrule
+\multirow{5}{*}{B} & standard BB & 3.51\% & $0$ & $+171$ & $-101$ & $-2$ & $+33$\\
+ & perifit nodal & 1.96\% & $+3$ & $-53$ & $+174$ & $+12$ & $-37$\\
+ & perifit bond & 0.83\% & $-246$ & $\mathbf{-800}$ & $+440$ & $+223$ & $+483$\\
+ & TC:S & 3.49\% & $+16$ & $+50$ & $+106$ & $-58$ & $-14$\\
+ & TC:PS & 3.01\% & $+3$ & $+32$ & $+85$ & $-15$ & $-5$\\\midrule
+\multirow{5}{*}{D} & standard BB & 7.60\% & $+1$ & $+98$ & $-10$ & $-2$ & $+14$\\
+ & perifit nodal & 2.32\% & $+1$ & $+125$ & $-58$ & $-1$ & $+33$\\
+ & perifit bond & 2.15\% & $+152$ & $+585$ & $-378$ & $+157$ & $-415$\\
+ & TC:S & 0.90\% & $+93$ & $+334$ & $+174$ & $-312$ & $-189$\\
+ & TC:PS & 0.28\% & $+55$ & $+381$ & $+141$ & $-294$ & $-183$\\\bottomrule
+\end{tabular}
+\caption{Signed share (\%) of the displacement error by the region of the force residual, $\Delta x=1/50$, $m=4$.}\label{tab:attrib}
+\end{table}
+
+\keypoint{\textbf{This is the cause of the flipping rankings.}
+\begin{itemize}[leftmargin=12pt]
+\item In set-ups A and B, the bond weights' load-edge part ($-741\%$, $-800\%$ of the net error) cancels their interior
+and surface parts almost exactly. A net error of 0.8--1.6\% is left from parts of 3--13\%.
+\item With consistent volumes (D) the parts change and cancel less, and the bond weights fall behind.
+\item TC's parts are smaller, but in D they also cancel threefold.
+\end{itemize}
+The cantilever error therefore measures how well each method's load-edge, clamp and interior errors happen to cancel,
+not the quality of its surface correction. The sizes of the individual parts are a more robust indicator. Measured alone (each $|\mathbf e_R|$), the largest
+part is 11.0\% for the bond weights and 4.2\% for TC:S in set-up B, and 12.8\% against 3.3\% in set-up D.}
+
+\subsection{Why energy-exact methods still differ in stiffness: relaxation}\label{sec:relax}
+For any problem with prescribed displacements (or prescribed periodic jumps) and no load, the discrete solution minimises
+the energy. Writing $\vu=\vu_{\rm exact}+\mathbf w$,
+\[
+E_{\min}=E_h(\vu_{\rm exact})-\tfrac12\,\vr_f^{\mathsf T}\vK_{ff}^{-1}\vr_f,\qquad \vr=\vK\vu_{\rm exact}.
+\]
+\begin{itemize}[leftmargin=12pt]
+\item For a method whose energy is exact for the imposed field, $E_h(\vu_{\rm exact})$ is exact. The effective stiffness
+is then below the exact one by exactly the energy norm of the spurious forces of the exact field.
+\item Larger spurious forces mean more relaxation, and so a softer response.
+\item With full volumes, $E_h(\vu_{\rm exact})$ is $+4$--$16\%$ too high. A method that relaxes a lot, like the bond weights
+with their interior and surface spurious forces, lands closer to the exact stiffness by coincidence. A method that barely
+relaxes, like TC, keeps the overcount and is too stiff.
+\end{itemize}
+This one identity explains every result in Sections~\ref{sec:readme}--\ref{sec:free} and Section~\ref{sec:strip}.
+
+\subsection{Free surfaces only (set-up E)}\label{sec:free}
+Here the exact displacement is prescribed on both end layers ($x<\delta$ and $x>1-\delta$), there is no load, and the top
+and bottom edges are free. Two measures are used:
+\begin{itemize}[leftmargin=12pt]
+\item the displacement error on the free nodes, which hardly sees the stiffness in a displacement-controlled problem;
+\item the shear reaction on the right layer, exact value 1. It is set by the bending stiffness, which is exactly what a
+surface effect changes.
+\end{itemize}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llccccc@{}}\toprule
+volumes & $\Delta x$ & standard BB & perifit nodal & perifit bond & TC:S & TC:PS\\\midrule
+full & $1/25$ & 0.45 / $-6.4$ & 0.52 / $-0.8$ & 0.99 / $-1.4$ & 0.71 / $+4.0$ & 0.45 / $+3.0$\\
+full & $1/50$ & 0.40 / $-6.1$ & 0.44 / $-0.8$ & 0.52 / $-0.5$ & 0.40 / $+2.1$ & 0.29 / $+1.7$\\
+full & $1/100$ & 0.40 / $-6.1$ & 0.42 / $-0.9$ & 0.28 / \best{$-0.25$} & 0.21 / $+1.1$ & 0.16 / $+0.9$\\
+consistent & $1/25$ & 0.36 / $-9.7$ & 0.29 / $-4.4$ & 0.89 / $-4.1$ & 0.64 / $+2.0$ & 0.28 / $+0.7$\\
+consistent & $1/50$ & 0.16 / $-8.1$ & 0.17 / $-2.9$ & 0.46 / $-2.1$ & 0.30 / $+0.8$ & 0.10 / $+0.2$\\
+consistent & $1/100$ & 0.23 / $-7.1$ & 0.25 / $-2.0$ & 0.25 / $-1.1$ & 0.14 / $+0.4$ & 0.04 / \best{$+0.1$}\\\bottomrule
+\end{tabular}
+\caption{Set-up E (\texttt{surface\_free.py}). Each cell gives the displacement error on the free nodes (\%), then the
+error of the shear reaction, i.e.\ the bending stiffness (\%).}\label{tab:free}
+\end{table}
+
+\begin{itemize}[leftmargin=12pt]
+\item The reaction confirms Section~\ref{sec:relax}. With full volumes the bond weights are closest, because their
+relaxation offsets the overcount, and TC is too stiff.
+\item With consistent volumes the overcount is gone. TC:S is then 2--3 times and TC:PS 6--11 times more accurate, and the bond weights'
+relaxation becomes an error in its own right: too soft.
+\end{itemize}
+The ends are still a boundary here (the prescribed layers meet the free surfaces at the corners), so we designed an
+example without ends.
+
+%=====================================================================================================
+\section{A clean comparison: the free-surface strip (set-up F)}\label{sec:strip}
+
+\subsection{Design}
+Requirements:
+\begin{enumerate}[leftmargin=14pt]
+\item the free surface must be the only boundary: no clamp, no ends, no applied load;
+\item the exact solution must be known;
+\item the measure must be sensitive to the stiffness;
+\item the grid's own volumes must not be in question;
+\item it must be fair to perifit: bond-based, plane stress, $\nu=1/3$.
+\end{enumerate}
+
+\textbf{The example.} An infinite strip $0\le y\le H$, periodic in $x$ with period $L>2\delta$.
+\begin{itemize}[leftmargin=12pt]
+\item The macroscopic deformation is imposed through the periodic \emph{jump} of an exact elasticity field: the solution is
+$\vu=\vu_{\rm exact}+\mathbf w$ with $\mathbf w$ periodic. A bond that crosses the period uses the exact field at the image
+position. The discrete fluctuation $\mathbf w$ minimises the energy.
+\item Two exact fields, with traction-free faces $y=0,H$:
+\[
+\text{tension: }\vu=(\varepsilon x,\,-\nu\varepsilon y),\quad EH;\qquad
+\text{bending: }\vu=\big(\kappa x(y-c),\,-\tfrac{\kappa}{2}(x^2+\nu(y-c)^2)\big),\ c=\tfrac H2,\quad \tfrac{EH^3}{12}.
+\]
+\item The bending jump across one period is an infinitesimal rotation plus a translation, which the linearised bond
+stretch does not feel, so the problem is well posed.
+\end{itemize}
+
+\textbf{Measures.}
+\begin{itemize}[leftmargin=12pt]
+\item The effective stiffness: discrete energy per period divided by the exact energy. By Section~\ref{sec:relax} it is
+exactly the energy-exactness of the method minus its relaxation.
+\item The Poisson contraction of the thickness in tension.
+\item The nodal energy density across the thickness.
+\end{itemize}
+
+\textbf{Grids}, each tested with all methods:
+\begin{itemize}[leftmargin=12pt]
+\item cell-centred: node rows at $(k+\tfrac12)\Delta x$, volume $\Delta x^2$, so the volumes are exact;
+\item vertex grid with full volumes: node rows at $k\Delta x$, perifit's grid;
+\item vertex grid with consistent volumes: $\Delta x^2/2$ on the surface rows.
+\end{itemize}
+Unless noted, $H=1$, $m=4$ and $L$ is the smallest multiple of $\Delta x$ above $2\delta+2\Delta x$ (by translation
+invariance the fluctuation does not depend on $x$). The script is \texttt{surface\_strip.py}.
+
+\subsection{Results}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/surface_strip_conv.pdf}
+\caption{Free-surface strip, $H=1$, $m=4$: $|$effective stiffness error$|$ against $\Delta x$. Filled markers: too stiff;
+open markers: too soft.}\label{fig:stripconv}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lllccccc@{}}\toprule
+grid & case & $\Delta x$ & standard BB & perifit nodal & perifit bond & TC:S & TC:PS\\\midrule
+\multirow{6}{*}{cell (exact volumes)} & tension & $1/50$ & $-3.12$ & $+2.42$ & $-0.384$ & $-0.068$ & \best{$-0.046$}\\
+ & tension & $1/200$ & $-1.83$ & $+3.52$ & $-0.096$ & $-0.017$ & \best{$-0.011$}\\
+ & tension & $1/400$ & $-1.62$ & $+3.70$ & $-0.048$ & $-0.008$ & \best{$-0.006$}\\
+ & bending & $1/50$ & $-6.28$ & $-0.46$ & $-1.10$ & $-0.51$ & \best{$-0.39$}\\
+ & bending & $1/200$ & $-2.65$ & $+2.79$ & $-0.283$ & $-0.070$ & \best{$-0.050$}\\
+ & bending & $1/400$ & $-2.03$ & $+3.33$ & $-0.143$ & $-0.030$ & \best{$-0.021$}\\\midrule
+\multirow{2}{*}{vertex, full volumes} & tension & $1/200$ & $-1.34$ & $+4.04$ & \best{$+0.404$} & $+0.483$ & $+0.489$\\
+ & bending & $1/200$ & $-1.18$ & $+4.34$ & \best{$+1.22$} & $+1.44$ & $+1.46$\\\midrule
+\multirow{2}{*}{vertex, consistent} & tension & $1/200$ & $-1.94$ & $+3.41$ & $-0.070$ & $-0.015$ & \best{$-0.009$}\\
+ & bending & $1/200$ & $-2.97$ & $+2.48$ & $-0.204$ & $-0.061$ & \best{$-0.038$}\\\bottomrule
+\end{tabular}
+\caption{Free-surface strip, effective stiffness error (\%), $H=1$, $m=4$. Full data in
+\texttt{results/surface/strip\_conv\_m4.csv}.}\label{tab:strip}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$\Delta x$ & standard BB & perifit nodal & perifit bond & TC:S & TC:PS\\\midrule
+$1/50$ & $-1.87$ & $-1.87$ & $+2.38$ & $+1.13$ & \best{$+0.59$}\\
+$1/200$ & $-4.15$ & $-4.15$ & $+0.59$ & $+0.28$ & \best{$+0.14$}\\
+$1/400$ & $-4.52$ & $-4.52$ & $+0.29$ & $+0.14$ & \best{$+0.07$}\\\bottomrule
+\end{tabular}
+\caption{Free-surface strip, tension, cell grid: error of the Poisson contraction of the thickness (\%).}\label{tab:contr}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/surface_strip_prof.pdf}
+\caption{Free-surface strip in tension ($\Delta x=1/50$, $m=4$): nodal energy density of the discrete solution divided by
+the exact value, against the distance from the surface.}\label{fig:prof}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/surface_strip_thick.pdf}
+\caption{Free-surface strip: effective stiffness error against the thickness $H/\delta$ (cell grid, $\Delta x=1/50$,
+$m=4$).}\label{fig:thick}
+\end{figure}
+
+\keypoint{\textbf{On a grid whose volumes are right, TC's surface correction is clearly the most accurate.}
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{Tension.} TC:S is $5.6\times$ more accurate than perifit's bond weights at every grid ($-0.017\%$ against
+$-0.096\%$ at $1/200$), and TC:PS 8--9$\times$. All three converge at first order.
+\item \textbf{Bending.} TC:S is $2.2\times$ more accurate at $1/50$, $4\times$ at $1/200$ and $4.8\times$ at $1/400$
+(TC:PS 2.8, 5.7 and $6.8\times$). Its convergence is slightly faster than first order.
+\item \textbf{Poisson contraction.} TC:S has half the bond weights' error, and TC:PS a quarter.
+\item \textbf{The same holds on the vertex grid with consistent volumes.}
+\end{itemize}}
+
+\paragraph{Why.} In this example both energy-exact methods have $E_h(\vu_{\rm exact})=E_{\rm exact}$ in tension, so the
+whole error is relaxation (Section~\ref{sec:relax}). Fig.~\ref{fig:prof} shows where it happens:
+\begin{itemize}[leftmargin=12pt]
+\item The bond weights' energy density oscillates by $\pm4\%$ down to $2.5\delta$, which is the non-local footprint of
+the global fit (Section~\ref{sec:interior}).
+\item TC's density is flat to within 1--2\% at the surface rows and exact beyond $\delta$.
+\item On the full-volume vertex grid the surface rows are doubled, the energy target is too high, and the bond weights'
+larger relaxation brings them closer (by 15--20\%). This is the same coincidence as in set-ups A, B and E.
+\end{itemize}
+
+\paragraph{perifit's nodal weights do not converge on this example} ($+3.5\%$ at $1/200$, $+3.7\%$ at $1/400$, contraction
+$-4.5\%$). The cause is in the bulk, not at the surface. perifit's interior nodal weight is $w=1.054$ at every $\Delta x$,
+both in the strip and in perifit's own cantilever. The interior BB modulus $C_{11}$ at $m=4$ is 0.974 of the target, so
+the weighted bulk is $2.7\%$ too stiff in $C_{11}$. One scalar weight cannot correct the lattice anisotropy, and the fit
+mixes derivative and energy rows. On the cantilever this error is hidden by cancellation with the boundary errors.
+
+\paragraph{Thin strips} (Fig.~\ref{fig:thick}).
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{Tension:} TC stays within $0.5\%$ down to $H=1.5\delta$, where the surface layers fill the whole strip. The
+bond weights reach $-4\%$ and behave non-monotonically, for example $-2.2\%$ at $H=3\delta$, because the global fit changes
+with $H$. The moments are met to $10^{-13}$, so this is not a solver failure.
+\item \textbf{Bending:} for $H\lesssim3\delta$, TC:S and the bond weights are about equal ($-10\%$ at $H=2\delta$), and TC:PS
+is slightly better. Here the strain varies across the horizon. No correction that is exact only for uniform strain can fix
+this, and it is the non-local model's own size effect rather than a discretisation error.
+\end{itemize}
+
+\subsection{Beyond $\nu=1/3$ (TC only)}
+perifit's corrections are bond-based and therefore limited to $\nu=1/3$ in 2D plane stress. TC's $\vQ_i$ uses the target
+$\vC$, so the same strip can be run at any $\nu$ (cell grid, $m=4$, $\Delta x=1/200$):
+\begin{center}\footnotesize
+\begin{tabular}{@{}lccccc@{}}\toprule
+$\nu$ & 0 & 0.2 & 0.3 & 0.4 & 0.45\\\midrule
+TC:S tension / bending stiffness (\%) & $-0.018$ / $-0.065$ & $-0.018$ / $-0.070$ & $-0.017$ / $-0.071$ & $-0.016$ / $-0.069$ & $-0.016$ / $-0.068$\\
+TC:PS tension / bending stiffness (\%) & $-0.012$ / $-0.046$ & $-0.012$ / $-0.050$ & $-0.012$ / $-0.051$ & $-0.011$ / $-0.050$ & $-0.011$ / $-0.049$\\
+TC:S / TC:PS contraction (\%) & -- & $+0.50$ / $+0.26$ & $+0.32$ / $+0.16$ & $+0.22$ / $+0.12$ & $+0.19$ / $+0.10$\\\bottomrule
+\end{tabular}\end{center}
+The accuracy does not depend on $\nu$, and all values converge at the rates of Table~\ref{tab:strip}.
+
+%=====================================================================================================
+\section{perifit's 1D bar}\label{sec:bar}
+perifit's third benchmark (\texttt{perifit.benchmarks.bar}) is a unit bar: $E=1$, $N=1/\Delta x$ cell-centred nodes of
+volume $\Delta x$, $\delta=m\Delta x$, no partial volumes, micromodulus $c=2/\delta^2$. Node 0 (at $x=\Delta x/2$) is held at
+$u=0$, a unit force acts on the last node, and the exact solution is $u=x$. We use perifit's problem, weights and error
+measure unchanged; \texttt{bar1d.py} adds the other models. BB and both perifit corrections reproduce perifit's README to
+all printed digits (19.3\%, 0.17\% and 0.11\% at $m=4$, $N=400$).
+
+\paragraph{The models in 1D.}
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{TC is BB.} All bonds are collinear, so TC's coupling vanishes ($\sin^2\theta=0$). L (lattice-calibrated $c$)
+and P (parabolic profile) act on BB alone.
+\item \textbf{TC:S} is $W_i=\tfrac14\sum w(s-\bar s_i)^2+\tfrac12E\bar s_i^2$, $\bar s_i=\sum ws/\sum w$, $w=c\,g(r)\,r\,V$.
+\item \textbf{OSB} (1D LPS) is $W_i=\tfrac12E\theta_i^2+\tfrac\alpha2\sum\omega r^2V(s-\theta_i)^2$ with
+$\theta_i=\sum\omega r^2Vs/m_i$. With its own-family $m_i$ it is exact at every node for uniform stretch, because 1D has
+no shear. With $\omega=c/r$ and $\alpha m=E$ (TC:S's penalty weight) it \emph{is} TC:S; the displacements agree to all
+digits.
+\item \textbf{OSB with perifit's weights.} perifit computes bond weights for BB only, and its OSB option is nodal weights in
+3D. Its README rule for state-based solvers is to multiply every deformation term by the bond factor and keep $m$ at its
+analytic full-horizon value. We apply that rule with the 1D nodal weights and with the bond weights.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{relative $L^2$ error, $N=400$} & \multicolumn{2}{c}{strain error, middle half}\\
+ & $m=4$ & $m=3$ & $m=4$ & $m=3$\\\midrule
+BB, $c=2/\delta^2$ (``standard PD'') & 19.3\% & 24.7\% & $-20\%$ & $-25\%$\\
+BB:L $=$ TC:L & 0.98\% & 0.44\% & 0 & 0\\
+BB:LP $=$ TC:LP & 0.24\% & \best{0.038\%} & 0 & 0\\
+TC:S $=$ OSB, $\omega=1/r$, own $m_i$ & \best{0.092\%} & 0.28\% & 0 & 0\\
+TC:PS & 0.36\% & 0.39\% & 0 & 0\\
+OSB, own $m_i$, $\omega=1$ & 0.49\% & 0.052\% & 0 & 0\\
+OSB:P, own $m_i$ & 0.20\% & 0.36\% & 0 & 0\\
+perifit nodal weights (BB) & 0.17\% & 0.094\% & $9\times10^{-8}$ & $7\times10^{-8}$\\
+perifit bond weights (BB) & 0.11\% & 0.19\% & $-6\times10^{-8}$ & $+0.036\%$\\
+OSB, analytic $m$, uncorrected & 53\% & 65\% & $-55\%$ & $-66\%$\\
+OSB, analytic $m$ $+$ perifit nodal & 21\% & 28\% & $-22\%$ & $-28\%$\\
+OSB, analytic $m$ $+$ perifit bond & 1.24\% & 0.78\% & $+0.8\%$ & $+0.7\%$\\
+OSB, $\omega=1/r$, analytic $m$ $+$ perifit bond & 0.11\% & 0.19\% & $-6\times10^{-8}$ & $+0.036\%$\\\bottomrule
+\end{tabular}
+\caption{The 1D bar. ``0'' means below $10^{-11}$; perifit's bond weights leave a 0.036\% bulk error at $m=3$. The strain error is the slope of $u$ over $0.25<x<0.75$ minus 1.}
+\label{tab:bar1d}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.85\linewidth]{figs/bar1d.pdf}
+\caption{Relative $L^2$ error against $N$. Top: BB and TC, with perifit's BB corrections. Bottom: OSB, with its own $m_i$
+or with the analytic $m$ and perifit's weights.}\label{fig:bar1d}
+\end{figure}
+
+\keypoint{\textbf{What the bar shows.}
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{The growing ``standard PD'' error is a bulk error.} With $c=2/\delta^2$ the lattice sum gives a bulk modulus
+of $(m+1)/m$, 25\% too stiff at $m=4$; the error tends to that value as the boundary layer shrinks. Calibrating $c$ on the
+lattice (L) removes it.
+\item \textbf{The rest is a constant shift.} Every model with the right bulk modulus gets the strain in the middle exactly
+and converges at first order. What remains is a shift of $u$ by a fixed number of $\Delta x$, set by how the one-node clamp
+and the one-node point load pass through the nonlocal end layers. No 1D correction removes it. Holding the clamp node at
+its exact value $\Delta x/2$ instead of 0 changes every shift by $0.5\,\Delta x$.
+\item \textbf{So the ranking is not about surfaces.} TC:S is best at $m=4$; at $m=3$ BB:LP, with no surface correction, is
+best, and OSB moves from seventh to second. Like perifit's cantilever (Section~\ref{sec:why}), the bar mixes the surface
+correction with load and clamp effects.
+\item \textbf{perifit's bond weights fit BB's moment, not OSB's.} Applied to OSB with $\omega=1$, whose dilatation needs
+$\sum\beta r^2V$ rather than $\sum\beta rV$, they leave a 0.7--0.8\% bulk modulus error, and the error stops converging at
+about 1\%. With $\omega=1/r$ the moments coincide: every node's weighted volume becomes exact, the dilatation term drops
+out, and OSB with bond weights is BB with bond weights.
+\end{itemize}}
+
+%=====================================================================================================
+\section{Differences beyond the numbers}\label{sec:diff}
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}@{}}\toprule
+ & perifit bond weights & perifit nodal weights & TC-BBPD $\vS$ correction\\\midrule
+Poisson's ratio & bond-based only (1/3 in 2D plane stress, 1/4 in 3D) & same for BB; an LPS variant in 3D & any $\nu$, any $\vC\succ0$ (also anisotropic)\\
+What is matched & full-ball energy moments per node & derivative and energy rows (least squares) & nodal energy exact for every uniform strain\\
+Computation & global sparse least squares, $\beta\ge0$ (LSMR, active set) & global sparse non-symmetric system & closed form: one $3\times3$ ($6\times6$ in 3D) inverse per node\\
+Locality & global: interior bonds change & global solve, nearly local effect & local: $\vQ_i$ from node $i$'s family only\\
+Spurious forces & everywhere, decaying from the surface & small & none beyond $2\delta$\\
+Force structure & pairwise, central & pairwise, central & central springs plus per-node coupling (stencil $2\delta$)\\
+Bulk accuracy & corrects lattice anisotropy & bulk $C_{11}$ about $+2.7\%$ at $m=4$ & corrects lattice anisotropy\\
+Damage & set $\beta_b=0$, other weights kept & recompute or keep & $\vM_i$, $\vQ_i$ from the reference family (stable by construction)\\
+Storage & one number per bond & one per node & one $3\times3$ / $6\times6$ per node\\\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================================================
+\section{Conclusions}\label{sec:concl}
+\begin{enumerate}[leftmargin=14pt]
+\item \textbf{perifit's README example and graph are correct}, and we reproduce them exactly. On that benchmark the bond
+weights have the smallest displacement error (0.35\% at $1/200$, against 0.65\% for TC:S).
+\item \textbf{That benchmark does not isolate the surface effect.} Its error is a sum of a load-edge error (point loads on
+one node column), clamp errors, the boundary-volume overcount of the vertex grid, and, for the bond weights, interior
+spurious forces. These parts are up to eight times larger than the net error and cancel by different amounts for each
+method and each boundary treatment, so the ranking flips when the volumes or the clamp change.
+\item \textbf{The two strong corrections have the same energy target.} With consistent volumes both reach it, to
+$10^{-4}$ for uniform strain. They differ in the spurious forces they leave, and so in how much the free surface
+relaxes. TC's correction is local and leaves no spurious forces beyond $2\delta$. perifit's bond weights are a global fit
+and leave them everywhere.
+\item \textbf{On the clean free-surface strip with correct volumes}, TC:S is 5--6 times more accurate than perifit's bond
+weights in tension and 2--5 times in bending, and TC:PS 8--9 and 3--7 times. perifit's nodal weights do not converge because of a bulk
+modulus error. Only on perifit's full-volume vertex grid are the bond weights ahead (by 15--20\%), because their extra
+relaxation offsets the doubled boundary volumes.
+\item \textbf{perifit's 1D bar} (Section~\ref{sec:bar}). Its growing ``standard PD'' error is the lattice bulk error of
+$c=2/\delta^2$. Once that is removed, every method converges at first order and differs only by a constant shift from the
+one-node clamp and load, so the ranking changes with $m$: TC:S is best at $m=4$, BB:LP at $m=3$. In 1D, TC is BB, and TC:S
+is an OSB with $\omega=1/r$. perifit's bond weights applied to an OSB with $\omega=1$ leave a 0.7--0.8\% bulk error.
+\item \textbf{What to claim in the TC paper:}
+\begin{itemize}[leftmargin=12pt]
+\item the free-surface strip, with exact or consistent volumes;
+\item the closed form and locality of the correction;
+\item its validity for any $\nu$ and any $\vC$.
+\end{itemize}
+\item \textbf{What to acknowledge:} perifit's bond weights are the closest competitor and win on perifit's own benchmark.
+Point-load and boundary-volume artefacts should be explained when this is discussed.
+\end{enumerate}
+
+\appendix
+\section{Reproduction}
+\begin{itemize}[leftmargin=12pt]
+\item Set \texttt{PERIFIT\_SRC} to the unpacked perifit package and run from the repository root.
+\item Cantilever:
+\begin{itemize}[leftmargin=12pt]
+\item \texttt{python surface\_compare.py 4} gives set-up A, and \texttt{[3 5]} the other horizon ratios;
+\item add \texttt{--layer} for B, \texttt{--trap} for C, and both for D;
+\item results go to \texttt{results/surface/cantilever*.csv}.
+\end{itemize}
+\item Diagnostics:
+\begin{itemize}[leftmargin=12pt]
+\item \texttt{surface\_attrib.py 50}: Table~\ref{tab:attrib};
+\item \texttt{surface\_free.py 25 50 100}: Table~\ref{tab:free};
+\item \texttt{surface\_patch.py}: patch tests.
+\end{itemize}
+\item Strip: \texttt{python surface\_strip.py check|conv|thick|profile|nu}.
+\item 1D bar: \texttt{python bar1d.py 4 3} (Table~\ref{tab:bar1d}, \texttt{results/bar1d.txt}).
+\item Figures: \texttt{python plot\_surface.py}; \texttt{python plot\_bar1d.py} (Fig.~\ref{fig:bar1d}).
+\end{itemize}
+\end{document}

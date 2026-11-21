@@ -1,0 +1,2 @@
+  [osb_nu0.43_lam3_prescribed_m3] step 500/2186 t=17.8 us  a=53.6 mm  D=6.909e+00  off-plane=0  wall=180s
+osb_nu0.43_lam3_prescribed_m3: s0=1.7960e-03 eps=9.576e-04 (eps/s0=0.53)  G_meas/G0=1.176  per tip advance 1.176  v=2557 m/s  off-plane share=0.000  K rate/G=0.83

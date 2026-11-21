@@ -1,0 +1,2 @@
+  [osb_nu0.43_lam2_prescribed_m4] step 500/1660 t=17.6 us  a=47.2 mm  D=5.899e+00  off-plane=0  wall=409s
+osb_nu0.43_lam2_prescribed_m4: s0=1.7960e-03 eps=9.028e-04 (eps/s0=0.50)  G_meas/G0=1.092  per tip advance 1.094  v=2344 m/s  off-plane share=0.000  K rate/G=0.48

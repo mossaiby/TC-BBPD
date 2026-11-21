@@ -1,0 +1,5 @@
+  [tc:LPS+r0.1+t90+x5+p16] step 500/2119 t=14.2 us broken=1142 wall=661s
+  [tc:LPS+r0.1+t90+x5+p16] step 1000/2119 t=28.3 us broken=1142 wall=1363s
+  [tc:LPS+r0.1+t90+x5+p16] step 1500/2119 t=42.5 us broken=1142 wall=2069s
+  [tc:LPS+r0.1+t90+x5+p16] step 2000/2119 t=56.6 us broken=1142 wall=2799s
+t90_r0.1_x5_p16: eps=3.520e-04  s0(min)=2.112e-03  crack angle +nan deg (near tip +nan), fibre angle 90 deg, damaged nodes 0

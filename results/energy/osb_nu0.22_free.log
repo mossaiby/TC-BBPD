@@ -1,0 +1,3 @@
+  [osb_nu0.22_lam2_free_m3] step 500/2225 t=17.5 us  a=46.2 mm  D=8.959e+00  off-plane=3898  wall=186s
+  [osb_nu0.22_lam2_free_m3] step 1000/2225 t=35.1 us  a=84.4 mm  D=1.892e+01  off-plane=8398  wall=393s
+osb_nu0.22_lam2_free_m3: s0=1.7996e-03 eps=8.448e-04 (eps/s0=0.47)  G_meas/G0=1.923  per tip advance 1.900  v=2204 m/s  off-plane share=0.530  K rate/G=0.07

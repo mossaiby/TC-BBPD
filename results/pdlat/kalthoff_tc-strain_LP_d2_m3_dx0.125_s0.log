@@ -1,0 +1,36 @@
+{'variant': 'tc-strain:LP', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.000125, 'seed': 0, 'model': 0, 'prof': 1, 'surf': 0, 'c': np.float64(3.018260831223978e+22), 'zeta': np.float64(0.16977166609336766), 's0': 0.021737132814713993, 'lam': 109615384615.38461, 'mu': 73076923076.92307, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+d 2 case 0 model 0 prof 1 surf 0 m 3 dx 0.125 mm nz 1 jitter -: nodes 1270400, bonds 15196854 (pre-cut 0), offsets 24, per-node Q 12784, threads 16, setup 0.1 s
+power iteration: omega_max 5.491532e+07, dt 1.493208e-08 (5.2 s)
+  step 200/6028  t=3.0 us  broken=0  wall=17s
+  step 400/6028  t=6.0 us  broken=0  wall=34s
+  step 600/6028  t=9.0 us  broken=0  wall=51s
+  step 800/6028  t=11.9 us  broken=0  wall=65s
+  step 1000/6028  t=14.9 us  broken=0  wall=78s
+  step 1200/6028  t=17.9 us  broken=0  wall=91s
+  step 1400/6028  t=20.9 us  broken=0  wall=105s
+  step 1600/6028  t=23.9 us  broken=16  wall=118s
+  step 1800/6028  t=26.9 us  broken=644  wall=136s
+  step 2000/6028  t=29.9 us  broken=2044  wall=153s
+  step 2200/6028  t=32.9 us  broken=3576  wall=171s
+  step 2400/6028  t=35.8 us  broken=5118  wall=188s
+  step 2600/6028  t=38.8 us  broken=6716  wall=206s
+  step 2800/6028  t=41.8 us  broken=8224  wall=223s
+  step 3000/6028  t=44.8 us  broken=9720  wall=241s
+  step 3200/6028  t=47.8 us  broken=11188  wall=258s
+  step 3400/6028  t=50.8 us  broken=12578  wall=275s
+  step 3600/6028  t=53.8 us  broken=14090  wall=293s
+  step 3800/6028  t=56.7 us  broken=15606  wall=310s
+  step 4000/6028  t=59.7 us  broken=16886  wall=327s
+  step 4200/6028  t=62.7 us  broken=18156  wall=340s
+  step 4400/6028  t=65.7 us  broken=19178  wall=353s
+  step 4600/6028  t=68.7 us  broken=19970  wall=366s
+  step 4800/6028  t=71.7 us  broken=20732  wall=383s
+  step 5000/6028  t=74.7 us  broken=21320  wall=401s
+  step 5200/6028  t=77.6 us  broken=21920  wall=417s
+  step 5400/6028  t=80.6 us  broken=22562  wall=433s
+  step 5600/6028  t=83.6 us  broken=22588  wall=448s
+  step 5800/6028  t=86.6 us  broken=22588  wall=464s
+  step 6000/6028  t=89.6 us  broken=22588  wall=479s
+  step 6028/6028  t=90.0 us  broken=22588  wall=481s
+wrote results/pdlat/kalthoff_tc-strain_LP_d2_m3_dx0.125_s0.bin, total 486 s
+wrote results/pdlat/kalthoff_tc-strain_LP_d2_m3_dx0.125_s0.npz

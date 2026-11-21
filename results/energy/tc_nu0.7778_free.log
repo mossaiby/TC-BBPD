@@ -1,0 +1,6 @@
+  [tc_nu0.7778_lam1.5_free_m3] step 500/2635 t=14.8 us  a=13.8 mm  D=1.928e+00  off-plane=1478  wall=176s
+  [tc_nu0.7778_lam1.5_free_m3] step 1000/2635 t=29.6 us  a=13.8 mm  D=1.992e+00  off-plane=1544  wall=356s
+  [tc_nu0.7778_lam1.5_free_m3] step 1500/2635 t=44.4 us  a=13.8 mm  D=2.113e+00  off-plane=1684  wall=630s
+  [tc_nu0.7778_lam1.5_free_m3] step 2000/2635 t=59.2 us  a=13.8 mm  D=2.145e+00  off-plane=1718  wall=868s
+  [tc_nu0.7778_lam1.5_free_m3] step 2500/2635 t=74.0 us  a=13.8 mm  D=2.206e+00  off-plane=1788  wall=1052s
+tc_nu0.7778_lam1.5_free_m3: s0=1.3358e-03 eps=4.714e-04 (eps/s0=0.35)  G_meas/G0=nan  per tip advance nan  v=nan m/s  off-plane share=nan  K rate/G=nan

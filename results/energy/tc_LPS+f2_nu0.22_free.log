@@ -1,0 +1,4 @@
+  [tc_LPS+f2_nu0.22_lam2_free_m3] step 500/3012 t=13.0 us  a=33.7 mm  D=5.389e+00  off-plane=1088  wall=194s
+  [tc_LPS+f2_nu0.22_lam2_free_m3] step 1000/3012 t=25.9 us  a=59.8 mm  D=1.116e+01  off-plane=2174  wall=444s
+  [tc_LPS+f2_nu0.22_lam2_free_m3] step 1500/3012 t=38.9 us  a=85.3 mm  D=1.700e+01  off-plane=3400  wall=736s
+tc_LPS+f2_nu0.22_lam2_free_m3: s0=2.1424e-03 eps=8.448e-04 (eps/s0=0.39)  G_meas/G0=1.677  per tip advance 1.676  v=2010 m/s  off-plane share=0.306  K rate/G=0.12

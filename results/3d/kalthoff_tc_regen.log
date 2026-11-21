@@ -1,0 +1,4 @@
+{'case': 'kalthoff3d', 'variant': 'tc', 'zeta': 0.23809523809523808, 'c': 9.045986081718837e+21, 'nu': 0.3, 's0': np.float64(0.0054713065248280564), 'profile': 'constant', 'surface': False, 'm': 3.0, 'dx': 0.001, 'thick': 0.009000000000000001, 'delta': 0.003, 'dt': np.float64(1.5089900930723138e-07), 'nodes': 178200, 'bonds': 13254678}
+  [kalthoff3d/tc] step 200/597  t=30.2 us  broken=23005  wall=794s
+  [kalthoff3d/tc] step 400/597  t=60.4 us  broken=217250  wall=1673s
+wrote results/3d/kalthoff_tc_m3_dx1.npz

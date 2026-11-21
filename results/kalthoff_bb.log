@@ -1,0 +1,7 @@
+{'case': 'kalthoff', 'variant': 'bb', 'zeta': 0.0, 'nu2D': 0.3333333333333333, 'c': 1.612770089997873e+20, 's0': np.float64(0.01042183261881693), 'delta': 0.0015, 'dx': 0.0005, 'm': 3, 'dt': np.float64(8.084072059049211e-08), 'nodes': 79600, 'bonds': 1412686}
+  [kalthoff/bb] step 200/1114  t=16.2 us  broken=602  wall=64s
+  [kalthoff/bb] step 400/1114  t=32.3 us  broken=1983  wall=130s
+  [kalthoff/bb] step 600/1114  t=48.5 us  broken=5901  wall=198s
+  [kalthoff/bb] step 800/1114  t=64.7 us  broken=9382  wall=264s
+  [kalthoff/bb] step 1000/1114  t=80.8 us  broken=11218  wall=335s
+wrote results/kalthoff_bb.npz

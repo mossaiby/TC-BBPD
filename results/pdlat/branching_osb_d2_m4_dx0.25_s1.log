@@ -1,0 +1,10 @@
+{'variant': 'osb', 'd': 2, 'case': 'branching', 'm': 4.0, 'dx': 0.00025, 'seed': 1, 'model': 1, 'prof': 0, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.0015471080659616699, 'lam': 16645649432.534678, 'mu': 29508196721.311478, 'K': 46153846153.84615, 'G': 29508196721.311478, 'rho': 2440.0}
+d 2 case 1 model 1 prof 0 surf 0 m 4 dx 0.25 mm nz 1 jitter results/pdlat/branching_osb_d2_m4_dx0.25_s1_jit.bin: nodes 64000, bonds 2138040 (pre-cut 13541), offsets 68, per-node Q 64000, threads 16, setup 0.0 s
+power iteration: omega_max 1.778108e+07, dt 4.611642e-08 (0.7 s)
+  step 200/998  t=9.2 us  broken=540  wall=2s
+  step 400/998  t=18.4 us  broken=2873  wall=4s
+  step 600/998  t=27.7 us  broken=8909  wall=6s
+  step 800/998  t=36.9 us  broken=14823  wall=9s
+  step 998/998  t=46.0 us  broken=18413  wall=11s
+wrote results/pdlat/branching_osb_d2_m4_dx0.25_s1.bin, total 11 s
+wrote results/pdlat/branching_osb_d2_m4_dx0.25_s1.npz

@@ -1,0 +1,25 @@
+branching_osb_P_d3_m3_dx0.25_t4_s0               tip 20/28/36/46 us  67.4/ 78.9/ 89.9/ 99.9 mm  branch  68.9 mm  broken 305350
+branching_osb_P_d3_m3_dx0.5_t4_s0                tip 20/28/36/46 us  68.2/ 78.2/ 90.2/ 99.8 mm  branch  72.8 mm  broken 71748
+branching_osb_d3_m3_dx0.25_t4_s0                 tip 20/28/36/46 us  67.4/ 78.9/ 90.4/ 99.9 mm  branch  68.9 mm  broken 340742
+branching_osb_d3_m3_dx0.5_t4_s0                  tip 20/28/36/46 us  68.2/ 78.8/ 90.8/ 99.8 mm  branch  72.2 mm  broken 79972
+branching_tc_LPS_d3_m3_dx0.25_t4_s0              tip 20/28/36/46 us  67.1/ 78.6/ 88.9/ 99.9 mm  branch  68.6 mm  broken 309864
+branching_tc_LPS_d3_m3_dx0.5_t4_s0               tip 20/28/36/46 us  67.2/ 79.2/ 90.2/ 99.8 mm  branch  72.2 mm  broken 72854
+branching_tc_LP_d3_m3_dx0.25_t4_s0               tip 20/28/36/46 us  66.9/ 79.4/ 89.6/ 99.9 mm  branch  69.4 mm  broken 304074
+branching_tc_LP_d3_m3_dx0.5_t4_s0                tip 20/28/36/46 us  68.8/ 80.8/ 90.8/ 99.8 mm  branch  73.8 mm  broken 69966
+branching_tc_d3_m3_dx0.25_t4_s0                  tip 20/28/36/46 us  66.9/ 78.6/ 89.9/ 99.9 mm  branch  69.1 mm  broken 334390
+branching_tc_d3_m3_dx0.5_t4_s0                   tip 20/28/36/46 us  68.8/ 80.8/ 89.8/ 99.8 mm  branch  73.2 mm  broken 77550
+kalthoff_osb_P_d3_m3_dx0.5_t9_s0                 up 67.8/66.5/67.2  lo 67.8/66.5/67.2  dmg  1129.0 mm3  back    0.0  width  1.06 mm  broken 342752
+kalthoff_osb_P_d3_m3_dx0.5_t9_s1                 up 68.1/66.3/66.8  lo 68.0/66.5/67.2  dmg  1715.6 mm3  back  184.0  width  0.72 mm  broken 526102
+kalthoff_osb_P_d3_m3_dx0.5_t9_s2                 up 68.5/66.2/66.8  lo 68.3/66.5/67.1  dmg  1684.4 mm3  back  183.5  width  0.73 mm  broken 523017
+kalthoff_osb_d3_m3_dx0.5_t9_s0                   up 67.4/65.7/66.4  lo 67.4/65.7/66.4  dmg  2078.0 mm3  back  257.0  width  1.27 mm  broken 630914
+kalthoff_osb_d3_m3_dx0.5_t9_s1                   up 67.4/65.4/66.0  lo 67.7/65.4/65.8  dmg  2279.9 mm3  back  512.2  width  0.89 mm  broken 702070
+kalthoff_osb_d3_m3_dx0.5_t9_s2                   up 67.2/65.0/65.6  lo 66.8/65.1/65.6  dmg  2226.4 mm3  back  402.9  width  0.89 mm  broken 684524
+kalthoff_tc_LPS_d3_m3_dx0.5_t9_s0                up 68.6/66.6/66.9  lo 68.6/66.6/66.9  dmg  1647.0 mm3  back  200.0  width  1.05 mm  broken 489880
+kalthoff_tc_LPS_d3_m3_dx0.5_t9_s1                up 68.3/66.2/66.8  lo 68.4/66.2/66.9  dmg  1688.6 mm3  back  192.8  width  0.71 mm  broken 517725
+kalthoff_tc_LPS_d3_m3_dx0.5_t9_s2                up 68.3/66.2/66.9  lo 68.6/66.3/66.9  dmg  1656.0 mm3  back  200.1  width  0.71 mm  broken 515583
+kalthoff_tc_LP_d3_m3_dx0.5_t9_s0                 up 68.1/66.0/66.6  lo 68.1/66.0/66.6  dmg  1697.0 mm3  back  203.0  width  1.06 mm  broken 501438
+kalthoff_tc_LP_d3_m3_dx0.5_t9_s1                 up 67.9/65.9/66.4  lo 68.4/66.2/66.7  dmg  1668.0 mm3  back  194.0  width  0.72 mm  broken 508647
+kalthoff_tc_LP_d3_m3_dx0.5_t9_s2                 up 67.8/65.8/66.4  lo 68.2/66.1/66.7  dmg  1658.1 mm3  back  167.8  width  0.72 mm  broken 507799
+kalthoff_tc_d3_m3_dx0.5_t9_s0                    up 67.8/66.0/66.7  lo 67.8/66.0/66.7  dmg  2108.5 mm3  back  394.5  width  1.24 mm  broken 626196
+kalthoff_tc_d3_m3_dx0.5_t9_s1                    up 67.2/65.3/66.0  lo 67.4/65.5/66.0  dmg  2070.9 mm3  back  377.0  width  0.85 mm  broken 629311
+kalthoff_tc_d3_m3_dx0.5_t9_s2                    up 67.5/65.5/66.0  lo 67.7/65.5/66.1  dmg  2104.2 mm3  back  382.4  width  0.84 mm  broken 645943

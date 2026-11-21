@@ -1,0 +1,13 @@
+{'variant': 'tc:LP', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 1, 'model': 0, 'prof': 1, 'surf': 0, 'c': np.float64(4.469820863283501e+23), 'zeta': np.float64(0.26860784935666093), 's0': 0.008712849783896364, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+d 3 case 0 model 0 prof 1 surf 0 m 3 dx 0.5 mm nz 18 jitter results/pdlat/kalthoff_tc_LP_d3_m3_dx0.5_t9_s1_jit.bin: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 1425600, threads 16, setup 1.2 s
+power iteration: omega_max 1.322697e+07, dt 6.199456e-08 (66.3 s)
+  step 200/1452  t=12.4 us  broken=0  wall=217s
+  step 400/1452  t=24.8 us  broken=1985  wall=434s
+  step 600/1452  t=37.2 us  broken=71576  wall=652s
+  step 800/1452  t=49.6 us  broken=171651  wall=869s
+  step 1000/1452  t=62.0 us  broken=278203  wall=1085s
+  step 1200/1452  t=74.4 us  broken=417940  wall=1301s
+  step 1400/1452  t=86.8 us  broken=496111  wall=1516s
+  step 1452/1452  t=90.0 us  broken=508647  wall=1572s
+wrote results/pdlat/kalthoff_tc_LP_d3_m3_dx0.5_t9_s1.bin, total 1639 s
+wrote results/pdlat/kalthoff_tc_LP_d3_m3_dx0.5_t9_s1.npz

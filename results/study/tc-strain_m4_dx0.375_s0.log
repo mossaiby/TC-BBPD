@@ -1,0 +1,8 @@
+{'case': 'kalthoff', 'variant': 'tc-strain', 'zeta': 0.15384615384615388, 'nu2D': 0.4285714285714286, 'c': 1.791966766664303e+20, 's0': np.float64(0.009663583640649578), 'delta': 0.0015, 'dx': 0.000375, 'm': 4.0, 'dt': np.float64(7.419808836215325e-08), 'nodes': 141247, 'bonds': 4730270}
+  [kalthoff/tc-strain] step 200/1213  t=14.8 us  broken=21  wall=272s
+  [kalthoff/tc-strain] step 400/1213  t=29.7 us  broken=3603  wall=544s
+  [kalthoff/tc-strain] step 600/1213  t=44.5 us  broken=16581  wall=829s
+  [kalthoff/tc-strain] step 800/1213  t=59.4 us  broken=29058  wall=1113s
+  [kalthoff/tc-strain] step 1000/1213  t=74.2 us  broken=36933  wall=1391s
+  [kalthoff/tc-strain] step 1200/1213  t=89.0 us  broken=38956  wall=1616s
+wrote results/kalthoff_tc-strain_m4_dx0.375_s0.npz

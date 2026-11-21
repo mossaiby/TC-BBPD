@@ -1,0 +1,6 @@
+{'case': 'branching', 'variant': 'bb', 'zeta': 0.0, 'nu2D': 0.3333333333333333, 'c': 2.0626480624709635e+20, 's0': np.float64(0.001618021593796416), 'delta': 0.001, 'dx': 0.00025, 'm': 4, 'dt': np.float64(4.677789496971105e-08), 'nodes': 64000, 'bonds': 2138040}
+  [branching/bb] step 200/984  t=9.4 us  broken=14334  wall=98s
+  [branching/bb] step 400/984  t=18.7 us  broken=18086  wall=181s
+  [branching/bb] step 600/984  t=28.1 us  broken=27459  wall=240s
+  [branching/bb] step 800/984  t=37.4 us  broken=36417  wall=292s
+wrote results/branching_bb.npz

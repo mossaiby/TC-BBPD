@@ -1,0 +1,59 @@
+% Example 5: plate with a circular hole, Kirsch displacement on the outer layer.
+% Build: pdflatex Example5-Geometry   (in Figures/)   Include: \includegraphics{Figures/Example5-Geometry}
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[lcgreekalpha]{stix2}    % same fonts as the manuscript
+\usepackage{amsmath}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\beps}{\mathbf{\varepsilon}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\usetikzlibrary{arrows.meta,patterns,positioning,calc,decorations.pathmorphing,shapes.geometric,fit}
+
+% House style: thin black geometry, colors as in the gnuplot figures
+% (red: proposed method/model, notches and cracks; blue: second variant; gray: loads, background).
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  body/.style={draw=black, line width=0.6pt, fill=gray!12},
+  crack/.style={draw=red!80!black, line width=1.2pt},
+  load/.style={->, draw=gray!60!black, line width=0.4pt},
+  loadline/.style={draw=gray!60!black, line width=0.4pt},   % joins the tips of a distributed load
+  dim/.style={<->, >={Latex[length=1.6mm]}, line width=0.4pt},
+  ext/.style={line width=0.3pt, gray},
+  support/.style={pattern=north east lines, draw=none},
+  % pipeline / workflow
+  block/.style={draw=black, line width=0.6pt, rounded corners=2pt, align=center,
+                minimum height=8mm, inner sep=4pt, font=\small},
+  method/.style={block, fill=red!8, draw=red!70!black},
+  data/.style={block, fill=gray!10},
+  model/.style={block, fill=blue!8, draw=blue!70!black},
+  decision/.style={draw=black, line width=0.6pt, diamond, aspect=2, align=center,
+                   inner sep=1pt, font=\small},
+  flow/.style={->, line width=0.6pt},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \fill[support] (-4,-4) rectangle (4,4);
+  \fill[gray!12] (-3.6,-3.6) rectangle (3.6,3.6);
+  \draw (-4,-4) rectangle (4,4) (-3.6,-3.6) rectangle (3.6,3.6);
+  \fill[white] (0,0) circle (1);
+  \draw (0,0) circle (1);
+  \draw[->,gray] (-4.6,0) -- (4.9,0) node[right,black] {$x$};
+  \draw[->,gray] (0,-4.6) -- (0,4.9) node[above,black] {$y$};
+  \draw[line width=1.6pt,blue!70!black] (0,1) -- (0,3.6);
+  \fill[blue!70!black] (0,1) circle (0.13);
+  \node[anchor=west] at (0.15,2.5) {\small ligament};
+  \node[anchor=west] at (0.2,1.3) {\small $\sigma_\theta$};
+  \draw[->] (0,0) -- (-40:1);   % radius; label just outside the hole, on the same line
+  \node at (-40:1.4) {$a$};
+  \draw[ext] (-4,-4.1) -- (-4,-4.75) (4,-4.1) -- (4,-4.75);
+  \draw[dim] (-4,-4.5) -- node[below] {$8a$} (4,-4.5);
+  % layer width 2 delta: extension lines, arrows from outside pointing in
+  \draw[ext] (3.6,4.1) -- (3.6,4.75) (4,4.1) -- (4,4.75);
+  \draw[->, >={Latex[length=1.6mm]}, line width=0.4pt] (2.9,4.5) -- (3.6,4.5);
+  \draw[->, >={Latex[length=1.6mm]}, line width=0.4pt] (4.7,4.5) -- (4,4.5) node[pos=0, anchor=west] {$2\delta$};
+  \foreach \y in {-3,-1.5,1.5,3} {\draw[load] (4.6,\y) -- (5.6,\y); \draw[load] (-4.6,\y) -- (-5.6,\y);}
+  \node[anchor=west] at (5.7,0.75) {$\sigma_0$};
+  \node[anchor=east] at (-5.7,0.75) {$\sigma_0$};
+\end{tikzpicture}
+\end{document}

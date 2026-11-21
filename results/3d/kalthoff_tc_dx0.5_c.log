@@ -1,0 +1,13 @@
+{'variant': 'tc', 'dx': 0.0005, 'c': 1.447357773075014e+23, 'zeta': 0.23809523809523808, 's0': np.float64(0.007737595891312245), 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 0.0, 'G': 0.0}
+
+libgomp: Affinity not supported on this configuration
+model 0 m 3 dx 0.5 mm nz 18: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, surface-Q nodes 532224, threads 16, setup 0.4 s
+power iteration: omega_max 1.089616e+07, dt 7.525590e-08 (30.9 s)
+  step 200/1196  t=15.1 us  broken=0  wall=101s
+  step 400/1196  t=30.1 us  broken=64372  wall=203s
+  step 600/1196  t=45.2 us  broken=349918  wall=304s
+  step 800/1196  t=60.2 us  broken=719956  wall=405s
+  step 1000/1196  t=75.3 us  broken=1118730  wall=507s
+  step 1196/1196  t=90.0 us  broken=1305344  wall=606s
+wrote results/3d/kalthoff_tc_m3_dx0.5_c.bin, total 637 s
+wrote results/3d/kalthoff_tc_m3_dx0.5_c.npz

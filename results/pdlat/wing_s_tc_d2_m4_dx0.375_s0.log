@@ -1,0 +1,72 @@
+{'variant': 'tc', 'd': 2, 'case': 'wing_s', 'm': 4.0, 'dx': 0.000375, 'seed': 0, 'model': 0, 'prof': 0, 'surf': 0, 'c': 5.105768235355015e+18, 'zeta': -0.13084112149532712, 's0': 0.001966698321410864, 'lam': 1517826825.1273344, 'mu': 2403225806.451613, 'K': 0.0, 'G': 0.0, 'rho': 1500.0}
+d 2 case 2 model 0 prof 0 surf 0 m 4 dx 0.375 mm nz 1 jitter -: nodes 82418, bonds 2760920 (pre-cut 4595), offsets 68, per-node Q 4808, threads 16, setup 0.0 s
+power iteration: omega_max 4.224243e+06, dt 1.941176e-07 (1.1 s)
+compression: 812 top, 812 bottom platen nodes, vload 0.4 m/s, tramp 100 us, damp 20545.3 1/s, contact 1 (cc 5.10577e+18)
+  step 200/13137  t=38.8 us  broken=0  wall=4s
+  step 400/13137  t=77.6 us  broken=0  wall=9s
+  step 600/13137  t=116.5 us  broken=0  wall=13s
+  step 800/13137  t=155.3 us  broken=0  wall=18s
+  step 1000/13137  t=194.1 us  broken=0  wall=22s
+  step 1200/13137  t=232.9 us  broken=0  wall=27s
+  step 1400/13137  t=271.8 us  broken=1  wall=31s
+  step 1600/13137  t=310.6 us  broken=3  wall=36s
+  step 1800/13137  t=349.4 us  broken=7  wall=40s
+  step 2000/13137  t=388.2 us  broken=11  wall=45s
+  step 2200/13137  t=427.1 us  broken=27  wall=50s
+  step 2400/13137  t=465.9 us  broken=43  wall=54s
+  step 2600/13137  t=504.7 us  broken=84  wall=59s
+  step 2800/13137  t=543.5 us  broken=123  wall=63s
+  step 3000/13137  t=582.4 us  broken=291  wall=68s
+  step 3200/13137  t=621.2 us  broken=401  wall=73s
+  step 3400/13137  t=660.0 us  broken=498  wall=77s
+  step 3600/13137  t=698.8 us  broken=576  wall=82s
+  step 3800/13137  t=737.6 us  broken=775  wall=86s
+  step 4000/13137  t=776.5 us  broken=1013  wall=91s
+  step 4200/13137  t=815.3 us  broken=1199  wall=95s
+  step 4400/13137  t=854.1 us  broken=1326  wall=101s
+  step 4600/13137  t=892.9 us  broken=1531  wall=106s
+  step 4800/13137  t=931.8 us  broken=1699  wall=110s
+  step 5000/13137  t=970.6 us  broken=1757  wall=115s
+  step 5200/13137  t=1009.4 us  broken=2144  wall=119s
+  step 5400/13137  t=1048.2 us  broken=2664  wall=124s
+  step 5600/13137  t=1087.1 us  broken=3224  wall=128s
+  step 5800/13137  t=1125.9 us  broken=4229  wall=133s
+  step 6000/13137  t=1164.7 us  broken=6210  wall=138s
+  step 6200/13137  t=1203.5 us  broken=9602  wall=143s
+  step 6400/13137  t=1242.4 us  broken=14119  wall=148s
+  step 6600/13137  t=1281.2 us  broken=21802  wall=152s
+  step 6800/13137  t=1320.0 us  broken=30649  wall=157s
+  step 7000/13137  t=1358.8 us  broken=40473  wall=162s
+  step 7200/13137  t=1397.6 us  broken=51365  wall=167s
+  step 7400/13137  t=1436.5 us  broken=61526  wall=171s
+  step 7600/13137  t=1475.3 us  broken=71776  wall=176s
+  step 7800/13137  t=1514.1 us  broken=80538  wall=180s
+  step 8000/13137  t=1552.9 us  broken=87513  wall=185s
+  step 8200/13137  t=1591.8 us  broken=95003  wall=190s
+  step 8400/13137  t=1630.6 us  broken=103730  wall=195s
+  step 8600/13137  t=1669.4 us  broken=114024  wall=200s
+  step 8800/13137  t=1708.2 us  broken=124506  wall=205s
+  step 9000/13137  t=1747.1 us  broken=146406  wall=209s
+  step 9200/13137  t=1785.9 us  broken=176093  wall=214s
+  step 9400/13137  t=1824.7 us  broken=195455  wall=218s
+  step 9600/13137  t=1863.5 us  broken=205106  wall=223s
+  step 9800/13137  t=1902.4 us  broken=213150  wall=227s
+  step 10000/13137  t=1941.2 us  broken=235390  wall=231s
+  step 10200/13137  t=1980.0 us  broken=260841  wall=236s
+  step 10400/13137  t=2018.8 us  broken=278591  wall=241s
+  step 10600/13137  t=2057.6 us  broken=291990  wall=245s
+  step 10800/13137  t=2096.5 us  broken=305873  wall=250s
+  step 11000/13137  t=2135.3 us  broken=319109  wall=257s
+  step 11200/13137  t=2174.1 us  broken=333373  wall=262s
+  step 11400/13137  t=2212.9 us  broken=349860  wall=270s
+  step 11600/13137  t=2251.8 us  broken=365976  wall=276s
+  step 11800/13137  t=2290.6 us  broken=380063  wall=280s
+  step 12000/13137  t=2329.4 us  broken=395221  wall=285s
+  step 12200/13137  t=2368.2 us  broken=412288  wall=291s
+  step 12400/13137  t=2407.1 us  broken=426926  wall=295s
+  step 12600/13137  t=2445.9 us  broken=439069  wall=300s
+  step 12800/13137  t=2484.7 us  broken=450693  wall=304s
+  step 13000/13137  t=2523.5 us  broken=459566  wall=309s
+  step 13137/13137  t=2550.1 us  broken=463697  wall=312s
+wrote results/pdlat/wing_s_tc_d2_m4_dx0.375_s0.bin, total 313 s
+wrote results/pdlat/wing_s_tc_d2_m4_dx0.375_s0.npz

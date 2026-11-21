@@ -1,0 +1,22 @@
+{'variant': 'tc:LP', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 0, 'prof': 1, 'surf': 0, 'c': np.float64(7.151713381253602e+24), 'zeta': np.float64(0.26860784935666093), 's0': 0.012321830331305728, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+
+libgomp: Affinity not supported on this configuration
+d 3 case 0 model 0 prof 1 surf 0 m 3 dx 0.25 mm nz 36 jitter -: nodes 11433600, bonds 508382852 (pre-cut 0), offsets 92, per-node Q 1474688, threads 16, setup 2.1 s
+power iteration: omega_max 2.629311e+07, dt 3.118688e-08 (167.6 s)
+  step 200/2886  t=6.2 us  broken=0  wall=532s
+  step 400/2886  t=12.5 us  broken=0  wall=1074s
+  step 600/2886  t=18.7 us  broken=188  wall=1640s
+  step 800/2886  t=24.9 us  broken=10988  wall=2203s
+  step 1000/2886  t=31.2 us  broken=122132  wall=2757s
+  step 1200/2886  t=37.4 us  broken=312448  wall=3305s
+  step 1400/2886  t=43.7 us  broken=516828  wall=3865s
+  step 1600/2886  t=49.9 us  broken=715314  wall=4411s
+  step 1800/2886  t=56.1 us  broken=907390  wall=4970s
+  step 2000/2886  t=62.4 us  broken=1056374  wall=5510s
+  step 2200/2886  t=68.6 us  broken=1182190  wall=6045s
+  step 2400/2886  t=74.8 us  broken=1267874  wall=6565s
+  step 2600/2886  t=81.1 us  broken=1333330  wall=7082s
+  step 2800/2886  t=87.3 us  broken=1361904  wall=7602s
+  step 2886/2886  t=90.0 us  broken=1362168  wall=7825s
+wrote results/pdlat/kalthoff_tc_LP_d3_m3_dx0.25_t9_s0.bin, total 7995 s
+wrote results/pdlat/kalthoff_tc_LP_d3_m3_dx0.25_t9_s0.npz

@@ -1,0 +1,88 @@
+nu=0.333 tension  n=  25 BB      stiffness  -4.8279%  contraction  +1.287%  TC nodes   0.0%
+nu=0.333 tension  n=  25 nodal   stiffness  +0.9519%  contraction  +1.276%  TC nodes   0.0%
+nu=0.333 tension  n=  25 bond    stiffness  -0.7928%  contraction  +5.126%  TC nodes   0.0%
+nu=0.333 tension  n=  25 BB:L    stiffness  -3.8120%  contraction  +5.221%  TC nodes   0.0%
+nu=0.333 tension  n=  25 TC|BB   stiffness  -0.1590%  contraction  +1.881%  TC nodes  32.0%
+nu=0.333 tension  n=  25 OSB     stiffness  +6.2351%  contraction  +7.658%  TC nodes   0.0%
+nu=0.333 tension  n=  25 TC|OSB  stiffness  +0.1200%  contraction  +2.118%  TC nodes  32.0%
+nu=0.333 tension  n=  25 TC:S    stiffness  -0.1573%  contraction  +2.700%  TC nodes 100.0%
+nu=0.333 bending  n=  25 BB      stiffness -10.8719%  TC nodes   0.0%
+nu=0.333 bending  n=  25 nodal   stiffness  -4.6772%  TC nodes   0.0%
+nu=0.333 bending  n=  25 bond    stiffness  -2.2229%  TC nodes   0.0%
+nu=0.333 bending  n=  25 BB:L    stiffness -10.7907%  TC nodes   0.0%
+nu=0.333 bending  n=  25 TC|BB   stiffness  -1.8163%  TC nodes  32.0%
+nu=0.333 bending  n=  25 OSB     stiffness +11.6415%  TC nodes   0.0%
+nu=0.333 bending  n=  25 TC|OSB  stiffness  -1.5969%  TC nodes  32.0%
+nu=0.333 bending  n=  25 TC:S    stiffness  -1.8132%  TC nodes 100.0%
+nu=0.333 tension  n=  50 BB      stiffness  -3.1173%  contraction  -1.867%  TC nodes   0.0%
+nu=0.333 tension  n=  50 nodal   stiffness  +2.4170%  contraction  -1.872%  TC nodes   0.0%
+nu=0.333 tension  n=  50 bond    stiffness  -0.3837%  contraction  +2.384%  TC nodes   0.0%
+nu=0.333 tension  n=  50 BB:L    stiffness  -1.9051%  contraction  +1.949%  TC nodes   0.0%
+nu=0.333 tension  n=  50 TC|BB   stiffness  -0.0786%  contraction  +0.313%  TC nodes  16.0%
+nu=0.333 tension  n=  50 OSB     stiffness  +3.3159%  contraction  +3.346%  TC nodes   0.0%
+nu=0.333 tension  n=  50 TC|OSB  stiffness  +0.2583%  contraction  +0.632%  TC nodes  16.0%
+nu=0.333 tension  n=  50 TC:S    stiffness  -0.0787%  contraction  +1.322%  TC nodes 100.0%
+nu=0.333 bending  n=  50 BB      stiffness  -6.2805%  TC nodes   0.0%
+nu=0.333 bending  n=  50 nodal   stiffness  -0.4550%  TC nodes   0.0%
+nu=0.333 bending  n=  50 bond    stiffness  -1.0947%  TC nodes   0.0%
+nu=0.333 bending  n=  50 BB:L    stiffness  -5.5543%  TC nodes   0.0%
+nu=0.333 bending  n=  50 TC|BB   stiffness  -0.5874%  TC nodes  16.0%
+nu=0.333 bending  n=  50 OSB     stiffness  +7.5082%  TC nodes   0.0%
+nu=0.333 bending  n=  50 TC|OSB  stiffness  -0.3176%  TC nodes  16.0%
+nu=0.333 bending  n=  50 TC:S    stiffness  -0.5855%  TC nodes 100.0%
+nu=0.333 tension  n= 100 BB      stiffness  -2.2613%  contraction  -3.396%  TC nodes   0.0%
+nu=0.333 tension  n= 100 nodal   stiffness  +3.1496%  contraction  -3.398%  TC nodes   0.0%
+nu=0.333 tension  n= 100 bond    stiffness  -0.1919%  contraction  +1.180%  TC nodes   0.0%
+nu=0.333 tension  n= 100 BB:L    stiffness  -0.9517%  contraction  +0.363%  TC nodes   0.0%
+nu=0.333 tension  n= 100 TC|BB   stiffness  -0.0384%  contraction  -0.446%  TC nodes   8.0%
+nu=0.333 tension  n= 100 OSB     stiffness  +1.8563%  contraction  +1.256%  TC nodes   0.0%
+nu=0.333 tension  n= 100 TC|OSB  stiffness  +0.3275%  contraction  -0.088%  TC nodes   8.0%
+nu=0.333 tension  n= 100 TC:S    stiffness  -0.0393%  contraction  +0.655%  TC nodes 100.0%
+nu=0.333 bending  n= 100 BB      stiffness  -3.8790%  TC nodes   0.0%
+nu=0.333 bending  n= 100 nodal   stiffness  +1.6991%  TC nodes   0.0%
+nu=0.333 bending  n= 100 bond    stiffness  -0.5575%  TC nodes   0.0%
+nu=0.333 bending  n= 100 BB:L    stiffness  -2.8171%  TC nodes   0.0%
+nu=0.333 bending  n= 100 TC|BB   stiffness  -0.2076%  TC nodes   8.0%
+nu=0.333 bending  n= 100 OSB     stiffness  +4.3542%  TC nodes   0.0%
+nu=0.333 bending  n= 100 TC|OSB  stiffness  +0.1133%  TC nodes   8.0%
+nu=0.333 bending  n= 100 TC:S    stiffness  -0.2072%  TC nodes 100.0%
+nu=0.333 tension  n= 200 BB      stiffness  -1.8331%  contraction  -4.149%  TC nodes   0.0%
+nu=0.333 tension  n= 200 nodal   stiffness  +3.5158%  contraction  -4.150%  TC nodes   0.0%
+nu=0.333 tension  n= 200 bond    stiffness  -0.0960%  contraction  +0.587%  TC nodes   0.0%
+nu=0.333 tension  n= 200 BB:L    stiffness  -0.4750%  contraction  -0.418%  TC nodes   0.0%
+nu=0.333 tension  n= 200 TC|BB   stiffness  -0.0183%  contraction  -0.821%  TC nodes   4.0%
+nu=0.333 tension  n= 200 OSB     stiffness  +1.1265%  contraction  +0.226%  TC nodes   0.0%
+nu=0.333 tension  n= 200 TC|OSB  stiffness  +0.3621%  contraction  -0.442%  TC nodes   4.0%
+nu=0.333 tension  n= 200 TC:S    stiffness  -0.0197%  contraction  +0.326%  TC nodes 100.0%
+nu=0.333 bending  n= 200 BB      stiffness  -2.6511%  TC nodes   0.0%
+nu=0.333 bending  n= 200 nodal   stiffness  +2.7870%  TC nodes   0.0%
+nu=0.333 bending  n= 200 bond    stiffness  -0.2828%  TC nodes   0.0%
+nu=0.333 bending  n= 200 BB:L    stiffness  -1.4180%  TC nodes   0.0%
+nu=0.333 bending  n= 200 TC|BB   stiffness  -0.0809%  TC nodes   4.0%
+nu=0.333 bending  n= 200 OSB     stiffness  +2.4795%  TC nodes   0.0%
+nu=0.333 bending  n= 200 TC|OSB  stiffness  +0.2738%  TC nodes   4.0%
+nu=0.333 bending  n= 200 TC:S    stiffness  -0.0815%  TC nodes 100.0%
+nu=0.300 tension  n=  25 OSB     stiffness  +6.0355%  contraction  +7.794%  TC nodes   0.0%
+nu=0.300 tension  n=  25 TC|OSB  stiffness  +0.1117%  contraction  +2.383%  TC nodes  32.0%
+nu=0.300 tension  n=  25 TC:S    stiffness  -0.1593%  contraction  +3.053%  TC nodes 100.0%
+nu=0.300 bending  n=  25 OSB     stiffness +11.2554%  TC nodes   0.0%
+nu=0.300 bending  n=  25 TC|OSB  stiffness  -1.5721%  TC nodes  32.0%
+nu=0.300 bending  n=  25 TC:S    stiffness  -1.7969%  TC nodes 100.0%
+nu=0.300 tension  n=  50 OSB     stiffness  +3.2111%  contraction  +3.357%  TC nodes   0.0%
+nu=0.300 tension  n=  50 TC|OSB  stiffness  +0.2492%  contraction  +0.707%  TC nodes  16.0%
+nu=0.300 tension  n=  50 TC:S    stiffness  -0.0797%  contraction  +1.495%  TC nodes 100.0%
+nu=0.300 bending  n=  50 OSB     stiffness  +7.2644%  TC nodes   0.0%
+nu=0.300 bending  n=  50 TC|OSB  stiffness  -0.3165%  TC nodes  16.0%
+nu=0.300 bending  n=  50 TC:S    stiffness  -0.5824%  TC nodes 100.0%
+nu=0.300 tension  n= 100 OSB     stiffness  +1.7989%  contraction  +1.206%  TC nodes   0.0%
+nu=0.300 tension  n= 100 TC|OSB  stiffness  +0.3180%  contraction  -0.106%  TC nodes   8.0%
+nu=0.300 tension  n= 100 TC:S    stiffness  -0.0398%  contraction  +0.740%  TC nodes 100.0%
+nu=0.300 bending  n= 100 OSB     stiffness  +4.2149%  TC nodes   0.0%
+nu=0.300 bending  n= 100 TC|OSB  stiffness  +0.1069%  TC nodes   8.0%
+nu=0.300 bending  n= 100 TC:S    stiffness  -0.2070%  TC nodes 100.0%
+nu=0.300 tension  n= 200 OSB     stiffness  +1.0928%  contraction  +0.146%  TC nodes   0.0%
+nu=0.300 tension  n= 200 TC|OSB  stiffness  +0.3524%  contraction  -0.506%  TC nodes   4.0%
+nu=0.300 tension  n= 200 TC:S    stiffness  -0.0199%  contraction  +0.368%  TC nodes 100.0%
+nu=0.300 bending  n= 200 OSB     stiffness  +2.4017%  TC nodes   0.0%
+nu=0.300 bending  n= 200 TC|OSB  stiffness  +0.2651%  TC nodes   4.0%
+nu=0.300 bending  n= 200 TC:S    stiffness  -0.0818%  TC nodes 100.0%

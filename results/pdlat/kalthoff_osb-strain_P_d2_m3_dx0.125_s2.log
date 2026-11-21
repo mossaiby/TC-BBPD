@@ -1,0 +1,37 @@
+{'variant': 'osb-strain:P', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.000125, 'seed': 2, 'model': 1, 'prof': 1, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.021174746406611163, 'lam': 109615384615.38461, 'mu': 73076923076.92307, 'K': 182692307692.30768, 'G': 73076923076.92307, 'rho': 8000.0}
+d 2 case 0 model 1 prof 1 surf 0 m 3 dx 0.125 mm nz 1 jitter results/pdlat/kalthoff_osb-strain_P_d2_m3_dx0.125_s2_jit.bin: nodes 1270400, bonds 22784090 (pre-cut 0), offsets 36, per-node Q 1270400, threads 16, setup 0.1 s
+power iteration: omega_max 5.675916e+07, dt 1.444701e-08 (8.0 s)
+  step 200/6230  t=2.9 us  broken=0  wall=25s
+  step 400/6230  t=5.8 us  broken=0  wall=50s
+  step 600/6230  t=8.7 us  broken=0  wall=76s
+  step 800/6230  t=11.6 us  broken=0  wall=101s
+  step 1000/6230  t=14.4 us  broken=0  wall=126s
+  step 1200/6230  t=17.3 us  broken=0  wall=151s
+  step 1400/6230  t=20.2 us  broken=0  wall=177s
+  step 1600/6230  t=23.1 us  broken=0  wall=203s
+  step 1800/6230  t=26.0 us  broken=426  wall=228s
+  step 2000/6230  t=28.9 us  broken=1668  wall=253s
+  step 2200/6230  t=31.8 us  broken=3198  wall=279s
+  step 2400/6230  t=34.7 us  broken=4778  wall=304s
+  step 2600/6230  t=37.6 us  broken=6362  wall=329s
+  step 2800/6230  t=40.5 us  broken=8004  wall=356s
+  step 3000/6230  t=43.3 us  broken=9577  wall=383s
+  step 3200/6230  t=46.2 us  broken=11152  wall=409s
+  step 3400/6230  t=49.1 us  broken=12642  wall=436s
+  step 3600/6230  t=52.0 us  broken=14116  wall=462s
+  step 3800/6230  t=54.9 us  broken=15673  wall=488s
+  step 4000/6230  t=57.8 us  broken=17195  wall=514s
+  step 4200/6230  t=60.7 us  broken=18523  wall=540s
+  step 4400/6230  t=63.6 us  broken=19747  wall=565s
+  step 4600/6230  t=66.5 us  broken=20749  wall=591s
+  step 4800/6230  t=69.3 us  broken=21678  wall=616s
+  step 5000/6230  t=72.2 us  broken=22463  wall=642s
+  step 5200/6230  t=75.1 us  broken=23112  wall=667s
+  step 5400/6230  t=78.0 us  broken=23779  wall=693s
+  step 5600/6230  t=80.9 us  broken=24421  wall=719s
+  step 5800/6230  t=83.8 us  broken=24485  wall=745s
+  step 6000/6230  t=86.7 us  broken=24488  wall=771s
+  step 6200/6230  t=89.6 us  broken=24490  wall=796s
+  step 6230/6230  t=90.0 us  broken=24490  wall=800s
+wrote results/pdlat/kalthoff_osb-strain_P_d2_m3_dx0.125_s2.bin, total 808 s
+wrote results/pdlat/kalthoff_osb-strain_P_d2_m3_dx0.125_s2.npz

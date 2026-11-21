@@ -1,0 +1,7 @@
+{'case': 'kalthoff', 'variant': 'tc', 'zeta': -0.0487804878048781, 'nu2D': 0.3, 'c': 1.6147392842469543e+20, 's0': np.float64(0.010493586065033436), 'delta': 0.0015, 'dx': 0.0005, 'm': 3, 'dt': np.float64(8.079141243061925e-08), 'nodes': 79600, 'bonds': 1412686}
+  [kalthoff/tc] step 200/1114  t=16.2 us  broken=602  wall=138s
+  [kalthoff/tc] step 400/1114  t=32.3 us  broken=1984  wall=280s
+  [kalthoff/tc] step 600/1114  t=48.5 us  broken=5918  wall=422s
+  [kalthoff/tc] step 800/1114  t=64.6 us  broken=9288  wall=536s
+  [kalthoff/tc] step 1000/1114  t=80.8 us  broken=11125  wall=668s
+wrote results/kalthoff_tc.npz

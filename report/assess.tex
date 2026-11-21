@@ -1,0 +1,41 @@
+\paragraph{What is established.}
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{Elasticity.} Under uniform strain TC-BBPD is exactly isotropic linear elasticity for every admissible $\nu$,
+and it is stable for every admissible $\nu$ (\S\ref{sec:stab}). With the S correction every node, surfaces and corners
+included, has the exact moduli; in the free-surface strip this makes TC more accurate than perifit's bond-weight
+correction by 2--9$\times$, provided the grid volumes are consistent (\S\ref{sec:perifit}).
+\item \textbf{Fracture.} With the lattice-calibrated critical stretch, TC:LPS dissipates $G_0$ to within 1.4--5\%
+(\S\ref{sec:damage}). In Kalthoff--Winkler, crack branching and wing cracks, all variants give the experimental
+behaviour: crack angles converge to $67$--$68^\circ$ in 2D and 3D (\S\ref{sec:kw}, \S\ref{sec:3d}), branching occurs at
+about 70~mm with the same crack speed in 2D and 3D (\S\ref{sec:branch}), and the wing-crack peak loads match the
+experiment (\S\ref{sec:wing}). Negative coupling ($\nu<1/4$, $\zeta<0$) causes no problem in any of these tests.
+\item \textbf{TC against OSB.} On the same lattice and with the same profile, TC and OSB give the same crack paths to
+within the seed spread. With the constant profile TC breaks 15--40\% fewer bonds than OSB in the 2D Kalthoff runs and keeps the far edge of
+the Kalthoff plate intact on coarse 2D grids where constant-profile OSB does not. With the parabolic profile the two are
+equivalent; in 3D OSB:P damages 9\% less than TC:LPS.
+\end{itemize}
+
+\paragraph{What the variants change.} The micromodulus profile (P) is the option that matters for fracture: narrower damage
+bands and fewer broken bonds in every test (15--20\% in Kalthoff--Winkler, 2D and 3D; 4--9\% in branching), and the
+smallest lattice sensitivity of the branch point. L and S move crack angles by less than $0.5^\circ$; S is what makes surfaces, corners and the strip
+benchmark exact. TC:LPS is the recommended variant.
+
+\paragraph{Limits found.}
+\begin{itemize}[leftmargin=12pt]
+\item \textbf{Near incompressibility} TC's short-wave shear stiffness grows like $\sqrt{K/G}$ (\S\ref{sec:incomp}). At
+$\nu=0.45$ this has no visible effect on fracture; at $\nu=0.49$ every model fails because the critical stretch falls
+below the impact strains, and TC in addition spreads damage over the whole plate where OSB keeps it local
+(\S\ref{sec:nu}). For $\nu$ close to $\frac12$, OSB is the safer choice.
+\item \textbf{Failure criterion.} Bonds break only in tension. There is no shear failure mode (unlike Li et al.), and the
+mixed-mode parameter is empirical.
+\item \textbf{Surfaces created during a run} (crack faces) get no surface correction; $\vQ_i$ stays at its reference value.
+\item \textbf{Bending of thin members} ($H\lesssim3\delta$) is not improved by the S correction, which corrects homogeneous
+strain only (\S\ref{sec:perifit}).
+\item \textbf{Cost.} TC needs two passes over the bonds, like OSB, but more arithmetic per bond: 1.13--1.30$\times$ OSB on a
+GPU and 1.3--2.4$\times$ on CPUs, depending on dimension and thread count.
+\end{itemize}
+
+\paragraph{Verdict.} For brittle fracture of materials with $\nu$ up to about 0.45, TC-BBPD is a central-force,
+variational alternative to OSB with the same crack predictions, an exact and cheap surface correction, and a fracture
+calibration that hits $G_0$. It does not beat OSB on crack paths; its advantages are the exact moduli at every node and
+the central-force structure. Near $\nu=\frac12$ it is worse than OSB.

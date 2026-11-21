@@ -1,0 +1,8 @@
+branching bb        zeta=+0.000 nu2D=0.333 s0=1.618e-03  initiation t=7.5 us  mean tip speed=1331 m/s  branch at x=68.4 mm (t~22.0 us)  damaged area=92 mm2
+branching tc        zeta=-0.157 nu2D=0.220 s0=1.647e-03  initiation t=7.4 us  mean tip speed=1339 m/s  branch at x=68.9 mm (t~21.8 us)  damaged area=91 mm2
+branching osb       zeta=+nan nu2D=0.220 s0=1.559e-03  initiation t=7.8 us  mean tip speed=1371 m/s  branch at x=69.4 mm (t~21.5 us)  damaged area=99 mm2
+kalthoff  bb        zeta=+0.000 nu2D=0.333 s0=0.0104  initiation t~27.5 us  crack angle=68.8 deg (experiment ~70)  damaged area=195 mm2
+kalthoff  tc        zeta=-0.049 nu2D=0.300 s0=0.0105  initiation t~26.7 us  crack angle=68.1 deg (experiment ~70)  damaged area=194 mm2
+kalthoff  tc-strain zeta=+0.154 nu2D=0.429 s0=0.0097  initiation t~26.1 us  crack angle=67.0 deg (experiment ~70)  damaged area=206 mm2
+kalthoff  osb       zeta=+nan nu2D=0.300 s0=0.0101  initiation t~26.1 us  crack angle=67.9 deg (experiment ~70)  damaged area=217 mm2
+kalthoff  osb-strain zeta=+nan nu2D=0.429 s0=0.0096  initiation t~25.8 us  crack angle=62.5 deg (experiment ~70)  damaged area=236 mm2

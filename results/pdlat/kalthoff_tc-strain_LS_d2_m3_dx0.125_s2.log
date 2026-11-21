@@ -1,0 +1,31 @@
+{'variant': 'tc-strain:LS', 'd': 2, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.000125, 'seed': 2, 'model': 0, 'prof': 0, 'surf': 1, 'c': np.float64(1.102005761637209e+22), 'zeta': np.float64(0.1771105272021555), 's0': 0.019341331143889667, 'lam': 109615384615.38461, 'mu': 73076923076.92307, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
+d 2 case 0 model 0 prof 0 surf 1 m 3 dx 0.125 mm nz 1 jitter results/pdlat/kalthoff_tc-strain_LS_d2_m3_dx0.125_s2_jit.bin: nodes 1270400, bonds 22784090 (pre-cut 0), offsets 36, per-node Q 1270400, threads 16, setup 0.2 s
+power iteration: omega_max 4.611544e+07, dt 1.778146e-08 (9.1 s)
+  step 200/5062  t=3.6 us  broken=0  wall=28s
+  step 400/5062  t=7.1 us  broken=0  wall=54s
+  step 600/5062  t=10.7 us  broken=0  wall=81s
+  step 800/5062  t=14.2 us  broken=0  wall=108s
+  step 1000/5062  t=17.8 us  broken=0  wall=135s
+  step 1200/5062  t=21.3 us  broken=0  wall=162s
+  step 1400/5062  t=24.9 us  broken=263  wall=189s
+  step 1600/5062  t=28.5 us  broken=1703  wall=216s
+  step 1800/5062  t=32.0 us  broken=3886  wall=242s
+  step 2000/5062  t=35.6 us  broken=6176  wall=269s
+  step 2200/5062  t=39.1 us  broken=8508  wall=295s
+  step 2400/5062  t=42.7 us  broken=10788  wall=322s
+  step 2600/5062  t=46.2 us  broken=13071  wall=349s
+  step 2800/5062  t=49.8 us  broken=15174  wall=376s
+  step 3000/5062  t=53.3 us  broken=17362  wall=404s
+  step 3200/5062  t=56.9 us  broken=19568  wall=432s
+  step 3400/5062  t=60.5 us  broken=21493  wall=459s
+  step 3600/5062  t=64.0 us  broken=23165  wall=487s
+  step 3800/5062  t=67.6 us  broken=24462  wall=513s
+  step 4000/5062  t=71.1 us  broken=25543  wall=540s
+  step 4200/5062  t=74.7 us  broken=26363  wall=566s
+  step 4400/5062  t=78.2 us  broken=27194  wall=593s
+  step 4600/5062  t=81.8 us  broken=27725  wall=620s
+  step 4800/5062  t=85.4 us  broken=27729  wall=647s
+  step 5000/5062  t=88.9 us  broken=27730  wall=675s
+  step 5062/5062  t=90.0 us  broken=27730  wall=683s
+wrote results/pdlat/kalthoff_tc-strain_LS_d2_m3_dx0.125_s2.bin, total 692 s
+wrote results/pdlat/kalthoff_tc-strain_LS_d2_m3_dx0.125_s2.npz
