@@ -1,0 +1,6 @@
+tc:LS 3 kalthoff 3 0.25 0 9
+tc:LPS 3 kalthoff 3 0.25 0 9
+osb 3 kalthoff 3 0.25 0 9
+osb:P 3 kalthoff 3 0.25 0 9
+tc:LS|osb 3 kalthoff 3 0.25 0 9
+tc:LS|bb 3 kalthoff 3 0.25 0 9
