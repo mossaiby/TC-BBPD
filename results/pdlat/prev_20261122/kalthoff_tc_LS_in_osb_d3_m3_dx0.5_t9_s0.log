@@ -1,0 +1,15 @@
+{'variant': 'tc:LS|osb', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 0, 'model': 0, 'prof': 0, 'surf': 1, 'c': np.float64(1.3453240297475314e+23), 'zeta': np.float64(0.25399789167867376), 's0': 0.007619043537962795, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 158333333333.33334, 'G': 73076923076.92308, 'rho': 8000.0, 'hyb': 2}
+
+libgomp: Affinity not supported on this configuration
+hybrid 2: TC:S layer nodes 532224 (37.33% of 1425600)
+d 3 case 0 model 0 prof 0 surf 1 m 3 dx 0.5 mm nz 18 jitter -: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 532224, threads 16, setup 1.6 s
+power iteration: omega_max 1.197930e+07, dt 6.845144e-08 (86.5 s)
+  step 200/1315  t=13.7 us  broken=0  wall=271s
+  step 400/1315  t=27.4 us  broken=14792  wall=550s
+  step 600/1315  t=41.1 us  broken=137458  wall=861s
+  step 800/1315  t=54.8 us  broken=280052  wall=1188s
+  step 1000/1315  t=68.5 us  broken=527628  wall=1484s
+  step 1200/1315  t=82.1 us  broken=629746  wall=1776s
+  step 1315/1315  t=90.0 us  broken=658498  wall=1949s
+wrote results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.5_t9_s0.bin, total 2037 s
+wrote results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.5_t9_s0.npz

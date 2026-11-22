@@ -1,0 +1,242 @@
+# OpenMP scaling, Sun Nov 22 03:33:50 IST 2026, AMD Ryzen 7 5800U with Radeon Graphics         
+## 2D L=1000 m=3 serial (no OpenMP)  03:36
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 93.5  OSB 170.0  TC(stored nn) 220.1  TC(on the fly) 224.7 ms | OSB/BB 1.82  TC/BB 2.40  TC/OSB 1.29 (stored) 1.32 (fly) | check 2.7e-16 | TC folded-q 198.3 ms, TC/folded 1.11, check 2.7e-16
+   store-once: BB 55.6  OSB 111.8  TC 158.3 ms | speed-up vs CSR: BB 1.68  OSB 1.52  TC 1.25 | TC/OSB 1.42  TC/BB 2.84 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 205.8  folded-float-nn 197.0  store-once-fly 151.5 ms | vs folded CSR 0.96 1.01 1.31 | best TC/best OSB 1.35 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 93.4  OSB 170.7  TC(stored nn) 218.8  TC(on the fly) 228.1 ms | OSB/BB 1.83  TC/BB 2.44  TC/OSB 1.28 (stored) 1.34 (fly) | check 2.7e-16 | TC folded-q 198.8 ms, TC/folded 1.10, check 2.7e-16
+   store-once: BB 57.4  OSB 114.5  TC 152.4 ms | speed-up vs CSR: BB 1.63  OSB 1.49  TC 1.30 | TC/OSB 1.33  TC/BB 2.66 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 208.9  folded-float-nn 201.7  store-once-fly 153.6 ms | vs folded CSR 0.95 0.99 1.29 | best TC/best OSB 1.33 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 92.8  OSB 171.9  TC(stored nn) 223.5  TC(on the fly) 228.9 ms | OSB/BB 1.85  TC/BB 2.47  TC/OSB 1.30 (stored) 1.33 (fly) | check 2.7e-16 | TC folded-q 199.5 ms, TC/folded 1.12, check 2.7e-16
+   store-once: BB 55.4  OSB 112.0  TC 151.3 ms | speed-up vs CSR: BB 1.68  OSB 1.53  TC 1.32 | TC/OSB 1.35  TC/BB 2.73 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 209.7  folded-float-nn 203.9  store-once-fly 157.3 ms | vs folded CSR 0.95 0.98 1.27 | best TC/best OSB 1.35 | check 2.7e-16 3.5e-10 6.2e-11
+## 2D L=1000 m=3 threads=1  03:41
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 93.7  OSB 169.5  TC(stored nn) 217.7  TC(on the fly) 225.1 ms | OSB/BB 1.81  TC/BB 2.40  TC/OSB 1.28 (stored) 1.33 (fly) | check 2.7e-16 | TC folded-q 194.9 ms, TC/folded 1.12, check 2.7e-16
+   store-once: BB 137.5  OSB 248.5  TC 367.0 ms | speed-up vs CSR: BB 0.68  OSB 0.68  TC 0.53 | TC/OSB 1.48  TC/BB 2.67 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 205.3  folded-float-nn 199.9  store-once-fly 348.9 ms | vs folded CSR 0.95 0.98 0.56 | best TC/best OSB 1.15 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 93.2  OSB 168.0  TC(stored nn) 217.3  TC(on the fly) 222.9 ms | OSB/BB 1.80  TC/BB 2.39  TC/OSB 1.29 (stored) 1.33 (fly) | check 2.7e-16 | TC folded-q 197.7 ms, TC/folded 1.10, check 2.7e-16
+   store-once: BB 135.0  OSB 248.1  TC 360.4 ms | speed-up vs CSR: BB 0.69  OSB 0.68  TC 0.55 | TC/OSB 1.45  TC/BB 2.67 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 208.8  folded-float-nn 200.9  store-once-fly 350.1 ms | vs folded CSR 0.95 0.98 0.56 | best TC/best OSB 1.18 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 94.4  OSB 170.5  TC(stored nn) 220.9  TC(on the fly) 223.1 ms | OSB/BB 1.81  TC/BB 2.36  TC/OSB 1.30 (stored) 1.31 (fly) | check 2.7e-16 | TC folded-q 196.2 ms, TC/folded 1.13, check 2.7e-16
+   store-once: BB 135.1  OSB 245.6  TC 360.4 ms | speed-up vs CSR: BB 0.70  OSB 0.69  TC 0.54 | TC/OSB 1.47  TC/BB 2.67 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 211.4  folded-float-nn 206.4  store-once-fly 352.0 ms | vs folded CSR 0.93 0.95 0.56 | best TC/best OSB 1.15 | check 2.7e-16 3.5e-10 6.2e-11
+## 2D L=1000 m=3 threads=2  03:45
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 47.8  OSB 86.4  TC(stored nn) 112.9  TC(on the fly) 115.2 ms | OSB/BB 1.81  TC/BB 2.41  TC/OSB 1.31 (stored) 1.33 (fly) | check 2.7e-16 | TC folded-q 102.2 ms, TC/folded 1.10, check 2.7e-16
+   store-once: BB 71.1  OSB 129.3  TC 189.6 ms | speed-up vs CSR: BB 0.67  OSB 0.67  TC 0.54 | TC/OSB 1.47  TC/BB 2.67 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 108.9  folded-float-nn 104.6  store-once-fly 182.5 ms | vs folded CSR 0.94 0.98 0.56 | best TC/best OSB 1.18 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 49.0  OSB 88.5  TC(stored nn) 115.5  TC(on the fly) 117.2 ms | OSB/BB 1.81  TC/BB 2.39  TC/OSB 1.30 (stored) 1.32 (fly) | check 2.7e-16 | TC folded-q 103.9 ms, TC/folded 1.11, check 2.7e-16
+   store-once: BB 70.3  OSB 128.0  TC 189.7 ms | speed-up vs CSR: BB 0.70  OSB 0.69  TC 0.55 | TC/OSB 1.48  TC/BB 2.70 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 108.9  folded-float-nn 105.1  store-once-fly 182.2 ms | vs folded CSR 0.95 0.99 0.57 | best TC/best OSB 1.17 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 49.2  OSB 88.6  TC(stored nn) 115.5  TC(on the fly) 117.5 ms | OSB/BB 1.80  TC/BB 2.39  TC/OSB 1.30 (stored) 1.33 (fly) | check 2.7e-16 | TC folded-q 104.2 ms, TC/folded 1.11, check 2.7e-16
+   store-once: BB 71.4  OSB 128.9  TC 190.4 ms | speed-up vs CSR: BB 0.69  OSB 0.69  TC 0.55 | TC/OSB 1.48  TC/BB 2.67 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 109.9  folded-float-nn 106.2  store-once-fly 183.0 ms | vs folded CSR 0.95 0.98 0.57 | best TC/best OSB 1.18 | check 2.7e-16 3.5e-10 6.2e-11
+## 2D L=1000 m=3 threads=4  03:47
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 25.0  OSB 45.3  TC(stored nn) 68.0  TC(on the fly) 60.6 ms | OSB/BB 1.81  TC/BB 2.42  TC/OSB 1.50 (stored) 1.34 (fly) | check 2.7e-16 | TC folded-q 67.0 ms, TC/folded 1.02, check 2.7e-16
+   store-once: BB 36.6  OSB 67.7  TC 100.4 ms | speed-up vs CSR: BB 0.68  OSB 0.67  TC 0.67 | TC/OSB 1.48  TC/BB 2.74 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 57.7  folded-float-nn 57.2  store-once-fly 96.4 ms | vs folded CSR 1.16 1.17 0.70 | best TC/best OSB 1.26 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 25.5  OSB 46.2  TC(stored nn) 68.6  TC(on the fly) 62.0 ms | OSB/BB 1.81  TC/BB 2.43  TC/OSB 1.49 (stored) 1.34 (fly) | check 2.7e-16 | TC folded-q 67.6 ms, TC/folded 1.01, check 2.7e-16
+   store-once: BB 36.9  OSB 68.1  TC 101.7 ms | speed-up vs CSR: BB 0.69  OSB 0.68  TC 0.66 | TC/OSB 1.49  TC/BB 2.76 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 58.4  folded-float-nn 57.4  store-once-fly 97.8 ms | vs folded CSR 1.16 1.18 0.69 | best TC/best OSB 1.24 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 25.4  OSB 46.3  TC(stored nn) 69.0  TC(on the fly) 61.4 ms | OSB/BB 1.82  TC/BB 2.41  TC/OSB 1.49 (stored) 1.33 (fly) | check 2.7e-16 | TC folded-q 67.1 ms, TC/folded 1.03, check 2.7e-16
+   store-once: BB 37.3  OSB 68.6  TC 102.9 ms | speed-up vs CSR: BB 0.68  OSB 0.67  TC 0.65 | TC/OSB 1.50  TC/BB 2.76 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 58.4  folded-float-nn 57.8  store-once-fly 98.7 ms | vs folded CSR 1.15 1.16 0.68 | best TC/best OSB 1.25 | check 2.7e-16 3.5e-10 6.2e-11
+## 2D L=1000 m=3 threads=8  03:49
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 19.3  OSB 27.4  TC(stored nn) 75.6  TC(on the fly) 42.1 ms | OSB/BB 1.41  TC/BB 2.18  TC/OSB 2.77 (stored) 1.54 (fly) | check 2.7e-16 | TC folded-q 75.8 ms, TC/folded 1.00, check 2.7e-16
+   store-once: BB 20.9  OSB 38.6  TC 57.7 ms | speed-up vs CSR: BB 0.93  OSB 0.71  TC 1.31 | TC/OSB 1.50  TC/BB 2.76 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 43.6  folded-float-nn 59.2  store-once-fly 56.6 ms | vs folded CSR 1.74 1.28 1.34 | best TC/best OSB 1.54 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 19.3  OSB 27.3  TC(stored nn) 76.2  TC(on the fly) 42.8 ms | OSB/BB 1.41  TC/BB 2.22  TC/OSB 2.79 (stored) 1.57 (fly) | check 2.7e-16 | TC folded-q 75.8 ms, TC/folded 1.01, check 2.7e-16
+   store-once: BB 21.2  OSB 38.9  TC 59.6 ms | speed-up vs CSR: BB 0.91  OSB 0.70  TC 1.27 | TC/OSB 1.53  TC/BB 2.81 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 44.7  folded-float-nn 58.9  store-once-fly 58.7 ms | vs folded CSR 1.70 1.29 1.29 | best TC/best OSB 1.57 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 19.3  OSB 27.8  TC(stored nn) 75.3  TC(on the fly) 43.1 ms | OSB/BB 1.44  TC/BB 2.23  TC/OSB 2.71 (stored) 1.55 (fly) | check 2.7e-16 | TC folded-q 75.0 ms, TC/folded 1.00, check 2.7e-16
+   store-once: BB 21.6  OSB 40.9  TC 61.0 ms | speed-up vs CSR: BB 0.89  OSB 0.68  TC 1.23 | TC/OSB 1.49  TC/BB 2.82 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 43.9  folded-float-nn 58.2  store-once-fly 58.5 ms | vs folded CSR 1.71 1.29 1.28 | best TC/best OSB 1.55 | check 2.7e-16 3.5e-10 6.2e-11
+## 2D L=1000 m=3 threads=16  03:52
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 21.3  OSB 29.5  TC(stored nn) 89.1  TC(on the fly) 47.2 ms | OSB/BB 1.39  TC/BB 2.21  TC/OSB 3.01 (stored) 1.60 (fly) | check 2.7e-16 | TC folded-q 88.4 ms, TC/folded 1.01, check 2.7e-16
+   store-once: BB 18.2  OSB 35.1  TC 61.3 ms | speed-up vs CSR: BB 1.17  OSB 0.84  TC 1.44 | TC/OSB 1.75  TC/BB 3.36 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 51.5  folded-float-nn 60.2  store-once-fly 49.8 ms | vs folded CSR 1.72 1.47 1.77 | best TC/best OSB 1.60 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 21.3  OSB 29.2  TC(stored nn) 88.9  TC(on the fly) 46.8 ms | OSB/BB 1.37  TC/BB 2.20  TC/OSB 3.05 (stored) 1.60 (fly) | check 2.7e-16 | TC folded-q 88.5 ms, TC/folded 1.00, check 2.7e-16
+   store-once: BB 18.1  OSB 32.7  TC 53.5 ms | speed-up vs CSR: BB 1.18  OSB 0.89  TC 1.65 | TC/OSB 1.64  TC/BB 2.96 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 49.9  folded-float-nn 67.4  store-once-fly 52.1 ms | vs folded CSR 1.77 1.31 1.70 | best TC/best OSB 1.60 | check 2.7e-16 3.5e-10 6.2e-11
+2D L=1000 m=3 nodes=1000000 bonds=27928036 | BB 20.9  OSB 29.5  TC(stored nn) 89.6  TC(on the fly) 47.6 ms | OSB/BB 1.41  TC/BB 2.27  TC/OSB 3.04 (stored) 1.61 (fly) | check 2.7e-16 | TC folded-q 88.2 ms, TC/folded 1.02, check 2.7e-16
+   store-once: BB 18.3  OSB 33.6  TC 54.7 ms | speed-up vs CSR: BB 1.14  OSB 0.88  TC 1.61 | TC/OSB 1.63  TC/BB 2.99 | check 6.2e-11 6.8e-11 6.2e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 49.5  folded-float-nn 67.7  store-once-fly 52.6 ms | vs folded CSR 1.78 1.30 1.68 | best TC/best OSB 1.61 | check 2.7e-16 3.5e-10 6.2e-11
+## 2D L=1000 m=4 serial (no OpenMP)  03:54
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 161.2  OSB 287.2  TC(stored nn) 369.6  TC(on the fly) 382.8 ms | OSB/BB 1.78  TC/BB 2.37  TC/OSB 1.29 (stored) 1.33 (fly) | check 2.2e-16 | TC folded-q 340.5 ms, TC/folded 1.09, check 2.2e-16
+   store-once: BB 98.6  OSB 192.8  TC 253.9 ms | speed-up vs CSR: BB 1.64  OSB 1.49  TC 1.34 | TC/OSB 1.32  TC/BB 2.58 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 356.0  folded-float-nn 346.5  store-once-fly 260.1 ms | vs folded CSR 0.96 0.98 1.31 | best TC/best OSB 1.32 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 163.9  OSB 288.5  TC(stored nn) 377.5  TC(on the fly) 390.8 ms | OSB/BB 1.76  TC/BB 2.38  TC/OSB 1.31 (stored) 1.35 (fly) | check 2.2e-16 | TC folded-q 335.1 ms, TC/folded 1.13, check 2.2e-16
+   store-once: BB 94.8  OSB 191.4  TC 252.8 ms | speed-up vs CSR: BB 1.73  OSB 1.51  TC 1.33 | TC/OSB 1.32  TC/BB 2.67 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 355.9  folded-float-nn 335.1  store-once-fly 259.8 ms | vs folded CSR 0.94 1.00 1.29 | best TC/best OSB 1.32 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 160.7  OSB 286.0  TC(stored nn) 371.5  TC(on the fly) 382.7 ms | OSB/BB 1.78  TC/BB 2.38  TC/OSB 1.30 (stored) 1.34 (fly) | check 2.2e-16 | TC folded-q 337.8 ms, TC/folded 1.10, check 2.2e-16
+   store-once: BB 96.2  OSB 192.3  TC 255.3 ms | speed-up vs CSR: BB 1.67  OSB 1.49  TC 1.32 | TC/OSB 1.33  TC/BB 2.65 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 353.2  folded-float-nn 339.3  store-once-fly 259.8 ms | vs folded CSR 0.96 1.00 1.30 | best TC/best OSB 1.33 | check 2.2e-16 3.9e-10 6.3e-11
+## 2D L=1000 m=4 threads=1  03:58
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 160.5  OSB 282.1  TC(stored nn) 364.7  TC(on the fly) 376.4 ms | OSB/BB 1.76  TC/BB 2.35  TC/OSB 1.29 (stored) 1.33 (fly) | check 2.2e-16 | TC folded-q 335.2 ms, TC/folded 1.09, check 2.2e-16
+   store-once: BB 231.0  OSB 415.0  TC 609.1 ms | speed-up vs CSR: BB 0.69  OSB 0.68  TC 0.55 | TC/OSB 1.47  TC/BB 2.64 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 356.0  folded-float-nn 342.0  store-once-fly 596.0 ms | vs folded CSR 0.94 0.98 0.56 | best TC/best OSB 1.19 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 161.3  OSB 293.6  TC(stored nn) 371.1  TC(on the fly) 383.7 ms | OSB/BB 1.82  TC/BB 2.38  TC/OSB 1.26 (stored) 1.31 (fly) | check 2.2e-16 | TC folded-q 336.2 ms, TC/folded 1.10, check 2.2e-16
+   store-once: BB 254.1  OSB 442.3  TC 628.4 ms | speed-up vs CSR: BB 0.63  OSB 0.66  TC 0.53 | TC/OSB 1.42  TC/BB 2.47 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 362.6  folded-float-nn 343.8  store-once-fly 620.4 ms | vs folded CSR 0.93 0.98 0.54 | best TC/best OSB 1.14 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 169.2  OSB 301.6  TC(stored nn) 376.6  TC(on the fly) 383.8 ms | OSB/BB 1.78  TC/BB 2.27  TC/OSB 1.25 (stored) 1.27 (fly) | check 2.2e-16 | TC folded-q 337.6 ms, TC/folded 1.12, check 2.2e-16
+   store-once: BB 253.7  OSB 441.0  TC 625.7 ms | speed-up vs CSR: BB 0.67  OSB 0.68  TC 0.54 | TC/OSB 1.42  TC/BB 2.47 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 354.0  folded-float-nn 334.1  store-once-fly 609.8 ms | vs folded CSR 0.95 1.01 0.55 | best TC/best OSB 1.11 | check 2.2e-16 3.9e-10 6.3e-11
+## 2D L=1000 m=4 threads=2  04:03
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 81.4  OSB 146.0  TC(stored nn) 192.5  TC(on the fly) 195.2 ms | OSB/BB 1.79  TC/BB 2.40  TC/OSB 1.32 (stored) 1.34 (fly) | check 2.2e-16 | TC folded-q 173.5 ms, TC/folded 1.11, check 2.2e-16
+   store-once: BB 117.0  OSB 216.0  TC 315.1 ms | speed-up vs CSR: BB 0.70  OSB 0.68  TC 0.55 | TC/OSB 1.46  TC/BB 2.69 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 182.4  folded-float-nn 175.8  store-once-fly 305.8 ms | vs folded CSR 0.95 0.99 0.57 | best TC/best OSB 1.19 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 82.9  OSB 149.0  TC(stored nn) 193.0  TC(on the fly) 197.1 ms | OSB/BB 1.80  TC/BB 2.38  TC/OSB 1.30 (stored) 1.32 (fly) | check 2.2e-16 | TC folded-q 174.0 ms, TC/folded 1.11, check 2.2e-16
+   store-once: BB 118.6  OSB 218.1  TC 315.9 ms | speed-up vs CSR: BB 0.70  OSB 0.68  TC 0.55 | TC/OSB 1.45  TC/BB 2.66 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 184.7  folded-float-nn 176.3  store-once-fly 308.4 ms | vs folded CSR 0.94 0.99 0.56 | best TC/best OSB 1.17 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 83.0  OSB 147.8  TC(stored nn) 193.4  TC(on the fly) 198.9 ms | OSB/BB 1.78  TC/BB 2.40  TC/OSB 1.31 (stored) 1.35 (fly) | check 2.2e-16 | TC folded-q 175.7 ms, TC/folded 1.10, check 2.2e-16
+   store-once: BB 120.3  OSB 219.0  TC 321.5 ms | speed-up vs CSR: BB 0.69  OSB 0.67  TC 0.55 | TC/OSB 1.47  TC/BB 2.67 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 184.1  folded-float-nn 177.7  store-once-fly 309.0 ms | vs folded CSR 0.95 0.99 0.57 | best TC/best OSB 1.19 | check 2.2e-16 3.9e-10 6.3e-11
+## 2D L=1000 m=4 threads=4  04:06
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 42.6  OSB 75.8  TC(stored nn) 113.2  TC(on the fly) 102.4 ms | OSB/BB 1.78  TC/BB 2.40  TC/OSB 1.49 (stored) 1.35 (fly) | check 2.2e-16 | TC folded-q 110.5 ms, TC/folded 1.02, check 2.2e-16
+   store-once: BB 61.6  OSB 114.0  TC 167.2 ms | speed-up vs CSR: BB 0.69  OSB 0.66  TC 0.66 | TC/OSB 1.47  TC/BB 2.71 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 97.6  folded-float-nn 95.2  store-once-fly 162.3 ms | vs folded CSR 1.13 1.16 0.68 | best TC/best OSB 1.26 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 43.4  OSB 77.3  TC(stored nn) 114.1  TC(on the fly) 104.0 ms | OSB/BB 1.78  TC/BB 2.39  TC/OSB 1.48 (stored) 1.35 (fly) | check 2.2e-16 | TC folded-q 111.4 ms, TC/folded 1.02, check 2.2e-16
+   store-once: BB 63.9  OSB 118.1  TC 172.1 ms | speed-up vs CSR: BB 0.68  OSB 0.65  TC 0.65 | TC/OSB 1.46  TC/BB 2.69 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 97.9  folded-float-nn 95.4  store-once-fly 167.1 ms | vs folded CSR 1.14 1.17 0.67 | best TC/best OSB 1.24 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 43.5  OSB 77.3  TC(stored nn) 115.5  TC(on the fly) 104.3 ms | OSB/BB 1.78  TC/BB 2.40  TC/OSB 1.49 (stored) 1.35 (fly) | check 2.2e-16 | TC folded-q 111.7 ms, TC/folded 1.03, check 2.2e-16
+   store-once: BB 62.3  OSB 117.1  TC 171.8 ms | speed-up vs CSR: BB 0.70  OSB 0.66  TC 0.65 | TC/OSB 1.47  TC/BB 2.76 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 97.6  folded-float-nn 95.7  store-once-fly 168.1 ms | vs folded CSR 1.14 1.17 0.66 | best TC/best OSB 1.24 | check 2.2e-16 3.9e-10 6.3e-11
+## 2D L=1000 m=4 threads=8  04:08
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 30.6  OSB 43.7  TC(stored nn) 128.1  TC(on the fly) 69.3 ms | OSB/BB 1.43  TC/BB 2.27  TC/OSB 2.93 (stored) 1.59 (fly) | check 2.2e-16 | TC folded-q 126.0 ms, TC/folded 1.02, check 2.2e-16
+   store-once: BB 34.6  OSB 63.3  TC 99.4 ms | speed-up vs CSR: BB 0.88  OSB 0.69  TC 1.27 | TC/OSB 1.57  TC/BB 2.87 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 69.0  folded-float-nn 96.7  store-once-fly 96.2 ms | vs folded CSR 1.83 1.30 1.31 | best TC/best OSB 1.58 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 31.0  OSB 44.2  TC(stored nn) 126.6  TC(on the fly) 71.8 ms | OSB/BB 1.43  TC/BB 2.31  TC/OSB 2.86 (stored) 1.62 (fly) | check 2.2e-16 | TC folded-q 131.9 ms, TC/folded 0.96, check 2.2e-16
+   store-once: BB 36.8  OSB 68.8  TC 106.6 ms | speed-up vs CSR: BB 0.84  OSB 0.64  TC 1.24 | TC/OSB 1.55  TC/BB 2.89 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 72.5  folded-float-nn 95.5  store-once-fly 99.2 ms | vs folded CSR 1.82 1.38 1.33 | best TC/best OSB 1.62 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 31.0  OSB 45.4  TC(stored nn) 128.7  TC(on the fly) 72.2 ms | OSB/BB 1.47  TC/BB 2.33  TC/OSB 2.83 (stored) 1.59 (fly) | check 2.2e-16 | TC folded-q 126.9 ms, TC/folded 1.01, check 2.2e-16
+   store-once: BB 36.0  OSB 66.2  TC 102.1 ms | speed-up vs CSR: BB 0.86  OSB 0.69  TC 1.24 | TC/OSB 1.54  TC/BB 2.84 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 69.8  folded-float-nn 93.7  store-once-fly 101.9 ms | vs folded CSR 1.82 1.35 1.25 | best TC/best OSB 1.54 | check 2.2e-16 3.9e-10 6.3e-11
+## 2D L=1000 m=4 threads=16  04:10
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 36.2  OSB 49.7  TC(stored nn) 144.4  TC(on the fly) 82.3 ms | OSB/BB 1.37  TC/BB 2.28  TC/OSB 2.91 (stored) 1.66 (fly) | check 2.2e-16 | TC folded-q 144.6 ms, TC/folded 1.00, check 2.2e-16
+   store-once: BB 30.1  OSB 52.4  TC 94.6 ms | speed-up vs CSR: BB 1.20  OSB 0.95  TC 1.53 | TC/OSB 1.80  TC/BB 3.14 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 84.6  folded-float-nn 109.6  store-once-fly 86.0 ms | vs folded CSR 1.71 1.32 1.68 | best TC/best OSB 1.66 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 36.2  OSB 49.9  TC(stored nn) 145.1  TC(on the fly) 83.3 ms | OSB/BB 1.38  TC/BB 2.30  TC/OSB 2.91 (stored) 1.67 (fly) | check 2.2e-16 | TC folded-q 143.8 ms, TC/folded 1.01, check 2.2e-16
+   store-once: BB 31.8  OSB 55.5  TC 96.0 ms | speed-up vs CSR: BB 1.14  OSB 0.90  TC 1.50 | TC/OSB 1.73  TC/BB 3.02 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 83.7  folded-float-nn 109.4  store-once-fly 86.6 ms | vs folded CSR 1.72 1.31 1.66 | best TC/best OSB 1.67 | check 2.2e-16 3.9e-10 6.3e-11
+2D L=1000 m=4 nodes=1000000 bonds=47840108 | BB 36.4  OSB 50.5  TC(stored nn) 145.1  TC(on the fly) 83.4 ms | OSB/BB 1.39  TC/BB 2.29  TC/OSB 2.87 (stored) 1.65 (fly) | check 2.2e-16 | TC folded-q 143.8 ms, TC/folded 1.01, check 2.2e-16
+   store-once: BB 32.5  OSB 55.5  TC 95.7 ms | speed-up vs CSR: BB 1.12  OSB 0.91  TC 1.50 | TC/OSB 1.72  TC/BB 2.95 | check 6.3e-11 6.5e-11 6.3e-11 | memory per bond 88 -> 48 bytes
+   no nn table: TC folded-fly 84.5  folded-float-nn 110.3  store-once-fly 88.4 ms | vs folded CSR 1.70 1.30 1.63 | best TC/best OSB 1.65 | check 2.2e-16 3.9e-10 6.3e-11
+## 3D L=60 m=3 serial (no OpenMP)  04:12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 92.1  OSB 167.5  TC(stored nn) 302.7  TC(on the fly) 359.5 ms | OSB/BB 1.82  TC/BB 3.90  TC/OSB 1.81 (stored) 2.15 (fly) | check 2.6e-16 | TC folded-q 276.1 ms, TC/folded 1.10, check 2.6e-16
+   store-once: BB 66.4  OSB 120.5  TC 213.4 ms | speed-up vs CSR: BB 1.39  OSB 1.39  TC 1.29 | TC/OSB 1.77  TC/BB 3.22 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 341.7  folded-float-nn 277.8  store-once-fly 214.0 ms | vs folded CSR 0.81 0.99 1.29 | best TC/best OSB 1.77 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 93.5  OSB 163.3  TC(stored nn) 303.8  TC(on the fly) 348.9 ms | OSB/BB 1.75  TC/BB 3.73  TC/OSB 1.86 (stored) 2.14 (fly) | check 2.6e-16 | TC folded-q 271.3 ms, TC/folded 1.12, check 2.6e-16
+   store-once: BB 66.6  OSB 119.3  TC 210.7 ms | speed-up vs CSR: BB 1.40  OSB 1.37  TC 1.29 | TC/OSB 1.77  TC/BB 3.16 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 334.3  folded-float-nn 285.1  store-once-fly 223.2 ms | vs folded CSR 0.81 0.95 1.22 | best TC/best OSB 1.77 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 94.7  OSB 162.3  TC(stored nn) 300.1  TC(on the fly) 348.5 ms | OSB/BB 1.71  TC/BB 3.68  TC/OSB 1.85 (stored) 2.15 (fly) | check 2.6e-16 | TC folded-q 281.0 ms, TC/folded 1.07, check 2.6e-16
+   store-once: BB 68.4  OSB 122.3  TC 211.0 ms | speed-up vs CSR: BB 1.38  OSB 1.33  TC 1.33 | TC/OSB 1.73  TC/BB 3.08 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 338.4  folded-float-nn 278.7  store-once-fly 217.8 ms | vs folded CSR 0.83 1.01 1.29 | best TC/best OSB 1.73 | check 1.3e-16 1.3e-09 3.8e-12
+## 3D L=60 m=3 threads=1  04:15
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 92.7  OSB 162.0  TC(stored nn) 299.5  TC(on the fly) 347.9 ms | OSB/BB 1.75  TC/BB 3.75  TC/OSB 1.85 (stored) 2.15 (fly) | check 2.6e-16 | TC folded-q 275.7 ms, TC/folded 1.09, check 2.6e-16
+   store-once: BB 174.2  OSB 263.6  TC 554.8 ms | speed-up vs CSR: BB 0.53  OSB 0.61  TC 0.50 | TC/OSB 2.10  TC/BB 3.18 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 332.2  folded-float-nn 276.2  store-once-fly 509.4 ms | vs folded CSR 0.83 1.00 0.54 | best TC/best OSB 1.70 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 93.4  OSB 164.6  TC(stored nn) 306.7  TC(on the fly) 350.6 ms | OSB/BB 1.76  TC/BB 3.76  TC/OSB 1.86 (stored) 2.13 (fly) | check 2.6e-16 | TC folded-q 275.7 ms, TC/folded 1.11, check 2.6e-16
+   store-once: BB 183.0  OSB 278.2  TC 562.3 ms | speed-up vs CSR: BB 0.51  OSB 0.59  TC 0.49 | TC/OSB 2.02  TC/BB 3.07 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 338.7  folded-float-nn 286.4  store-once-fly 516.4 ms | vs folded CSR 0.81 0.96 0.53 | best TC/best OSB 1.67 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 95.6  OSB 164.7  TC(stored nn) 314.9  TC(on the fly) 360.5 ms | OSB/BB 1.72  TC/BB 3.77  TC/OSB 1.91 (stored) 2.19 (fly) | check 2.6e-16 | TC folded-q 281.2 ms, TC/folded 1.12, check 2.6e-16
+   store-once: BB 177.7  OSB 270.0  TC 566.4 ms | speed-up vs CSR: BB 0.54  OSB 0.61  TC 0.50 | TC/OSB 2.10  TC/BB 3.19 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 360.1  folded-float-nn 286.7  store-once-fly 510.0 ms | vs folded CSR 0.78 0.98 0.55 | best TC/best OSB 1.71 | check 1.3e-16 1.3e-09 3.8e-12
+## 3D L=60 m=3 threads=2  04:17
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 47.8  OSB 84.1  TC(stored nn) 165.2  TC(on the fly) 184.3 ms | OSB/BB 1.76  TC/BB 3.86  TC/OSB 1.96 (stored) 2.19 (fly) | check 2.6e-16 | TC folded-q 149.1 ms, TC/folded 1.11, check 2.6e-16
+   store-once: BB 89.2  OSB 137.1  TC 288.0 ms | speed-up vs CSR: BB 0.54  OSB 0.61  TC 0.52 | TC/OSB 2.10  TC/BB 3.23 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 183.1  folded-float-nn 148.9  store-once-fly 256.7 ms | vs folded CSR 0.81 1.00 0.58 | best TC/best OSB 1.77 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 47.5  OSB 84.0  TC(stored nn) 168.2  TC(on the fly) 185.3 ms | OSB/BB 1.77  TC/BB 3.90  TC/OSB 2.00 (stored) 2.21 (fly) | check 2.6e-16 | TC folded-q 150.7 ms, TC/folded 1.12, check 2.6e-16
+   store-once: BB 89.3  OSB 136.8  TC 287.0 ms | speed-up vs CSR: BB 0.53  OSB 0.61  TC 0.53 | TC/OSB 2.10  TC/BB 3.21 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 179.5  folded-float-nn 152.1  store-once-fly 260.6 ms | vs folded CSR 0.84 0.99 0.58 | best TC/best OSB 1.79 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 48.4  OSB 85.4  TC(stored nn) 168.8  TC(on the fly) 188.3 ms | OSB/BB 1.76  TC/BB 3.89  TC/OSB 1.98 (stored) 2.21 (fly) | check 2.6e-16 | TC folded-q 151.0 ms, TC/folded 1.12, check 2.6e-16
+   store-once: BB 96.5  OSB 145.8  TC 295.5 ms | speed-up vs CSR: BB 0.50  OSB 0.59  TC 0.51 | TC/OSB 2.03  TC/BB 3.06 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 184.1  folded-float-nn 152.0  store-once-fly 269.8 ms | vs folded CSR 0.82 0.99 0.56 | best TC/best OSB 1.77 | check 1.3e-16 1.3e-09 3.8e-12
+## 3D L=60 m=3 threads=4  04:19
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 25.5  OSB 45.2  TC(stored nn) 109.1  TC(on the fly) 103.8 ms | OSB/BB 1.77  TC/BB 4.07  TC/OSB 2.41 (stored) 2.30 (fly) | check 2.6e-16 | TC folded-q 108.1 ms, TC/folded 1.01, check 2.6e-16
+   store-once: BB 46.4  OSB 70.2  TC 149.7 ms | speed-up vs CSR: BB 0.55  OSB 0.64  TC 0.72 | TC/OSB 2.13  TC/BB 3.23 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 102.1  folded-float-nn 86.4  store-once-fly 134.2 ms | vs folded CSR 1.06 1.25 0.81 | best TC/best OSB 1.91 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 25.6  OSB 44.8  TC(stored nn) 107.8  TC(on the fly) 102.8 ms | OSB/BB 1.75  TC/BB 4.01  TC/OSB 2.40 (stored) 2.29 (fly) | check 2.6e-16 | TC folded-q 105.0 ms, TC/folded 1.03, check 2.6e-16
+   store-once: BB 46.4  OSB 71.1  TC 150.4 ms | speed-up vs CSR: BB 0.55  OSB 0.63  TC 0.70 | TC/OSB 2.12  TC/BB 3.24 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 99.9  folded-float-nn 85.2  store-once-fly 135.7 ms | vs folded CSR 1.05 1.23 0.77 | best TC/best OSB 1.90 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 25.5  OSB 44.7  TC(stored nn) 109.6  TC(on the fly) 102.1 ms | OSB/BB 1.76  TC/BB 4.01  TC/OSB 2.45 (stored) 2.28 (fly) | check 2.6e-16 | TC folded-q 108.7 ms, TC/folded 1.01, check 2.6e-16
+   store-once: BB 49.6  OSB 75.5  TC 153.4 ms | speed-up vs CSR: BB 0.51  OSB 0.59  TC 0.71 | TC/OSB 2.03  TC/BB 3.09 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 105.8  folded-float-nn 88.4  store-once-fly 140.9 ms | vs folded CSR 1.03 1.23 0.77 | best TC/best OSB 1.98 | check 1.3e-16 1.3e-09 3.8e-12
+## 3D L=60 m=3 threads=8  04:21
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 22.9  OSB 35.3  TC(stored nn) 107.1  TC(on the fly) 80.4 ms | OSB/BB 1.54  TC/BB 3.51  TC/OSB 3.03 (stored) 2.28 (fly) | check 2.6e-16 | TC folded-q 110.1 ms, TC/folded 0.97, check 2.6e-16
+   store-once: BB 31.8  OSB 51.2  TC 105.4 ms | speed-up vs CSR: BB 0.72  OSB 0.69  TC 1.05 | TC/OSB 2.06  TC/BB 3.32 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 68.2  folded-float-nn 76.0  store-once-fly 95.8 ms | vs folded CSR 1.61 1.45 1.15 | best TC/best OSB 1.93 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 20.2  OSB 37.4  TC(stored nn) 106.6  TC(on the fly) 74.1 ms | OSB/BB 1.85  TC/BB 3.67  TC/OSB 2.85 (stored) 1.98 (fly) | check 2.6e-16 | TC folded-q 107.4 ms, TC/folded 0.99, check 2.6e-16
+   store-once: BB 35.4  OSB 50.8  TC 105.4 ms | speed-up vs CSR: BB 0.57  OSB 0.74  TC 1.02 | TC/OSB 2.07  TC/BB 2.98 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 69.3  folded-float-nn 76.2  store-once-fly 100.7 ms | vs folded CSR 1.55 1.41 1.07 | best TC/best OSB 1.85 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 21.6  OSB 44.5  TC(stored nn) 116.0  TC(on the fly) 84.3 ms | OSB/BB 2.06  TC/BB 3.91  TC/OSB 2.60 (stored) 1.89 (fly) | check 2.6e-16 | TC folded-q 113.8 ms, TC/folded 1.02, check 2.6e-16
+   store-once: BB 42.3  OSB 64.1  TC 106.7 ms | speed-up vs CSR: BB 0.51  OSB 0.70  TC 1.07 | TC/OSB 1.67  TC/BB 2.52 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 59.5  folded-float-nn 73.1  store-once-fly 83.4 ms | vs folded CSR 1.91 1.56 1.36 | best TC/best OSB 1.34 | check 1.3e-16 1.3e-09 3.8e-12
+## 3D L=60 m=3 threads=16  04:22
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 18.2  OSB 26.9  TC(stored nn) 108.8  TC(on the fly) 51.1 ms | OSB/BB 1.47  TC/BB 2.80  TC/OSB 4.05 (stored) 1.90 (fly) | check 2.6e-16 | TC folded-q 111.3 ms, TC/folded 0.98, check 2.6e-16
+   store-once: BB 22.0  OSB 37.8  TC 84.7 ms | speed-up vs CSR: BB 0.83  OSB 0.71  TC 1.31 | TC/OSB 2.24  TC/BB 3.84 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 50.3  folded-float-nn 73.3  store-once-fly 78.4 ms | vs folded CSR 2.21 1.52 1.42 | best TC/best OSB 1.87 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 19.3  OSB 28.8  TC(stored nn) 112.0  TC(on the fly) 60.5 ms | OSB/BB 1.49  TC/BB 3.14  TC/OSB 3.88 (stored) 2.10 (fly) | check 2.6e-16 | TC folded-q 110.4 ms, TC/folded 1.01, check 2.6e-16
+   store-once: BB 26.3  OSB 40.6  TC 80.8 ms | speed-up vs CSR: BB 0.73  OSB 0.71  TC 1.37 | TC/OSB 1.99  TC/BB 3.07 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 60.1  folded-float-nn 74.9  store-once-fly 74.5 ms | vs folded CSR 1.84 1.47 1.48 | best TC/best OSB 2.08 | check 1.3e-16 1.3e-09 3.8e-12
+3D L=60 m=3 nodes=216000 bonds=24866488 | BB 19.0  OSB 31.2  TC(stored nn) 111.1  TC(on the fly) 51.4 ms | OSB/BB 1.64  TC/BB 2.70  TC/OSB 3.56 (stored) 1.64 (fly) | check 2.6e-16 | TC folded-q 109.0 ms, TC/folded 1.02, check 2.6e-16
+   store-once: BB 23.2  OSB 38.6  TC 79.6 ms | speed-up vs CSR: BB 0.82  OSB 0.81  TC 1.37 | TC/OSB 2.06  TC/BB 3.44 | check 3.8e-12 5.5e-12 3.8e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 51.4  folded-float-nn 74.7  store-once-fly 72.1 ms | vs folded CSR 2.12 1.46 1.51 | best TC/best OSB 1.64 | check 1.3e-16 1.3e-09 3.8e-12
+## 3D L=40 m=4 serial (no OpenMP)  04:24
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 56.2  OSB 99.4  TC(stored nn) 178.7  TC(on the fly) 211.9 ms | OSB/BB 1.77  TC/BB 3.77  TC/OSB 1.80 (stored) 2.13 (fly) | check 1.8e-16 | TC folded-q 167.6 ms, TC/folded 1.07, check 1.8e-16
+   store-once: BB 39.4  OSB 70.6  TC 115.5 ms | speed-up vs CSR: BB 1.43  OSB 1.41  TC 1.45 | TC/OSB 1.64  TC/BB 2.93 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 198.7  folded-float-nn 170.7  store-once-fly 129.9 ms | vs folded CSR 0.84 0.98 1.29 | best TC/best OSB 1.64 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 55.8  OSB 99.1  TC(stored nn) 179.9  TC(on the fly) 211.6 ms | OSB/BB 1.78  TC/BB 3.79  TC/OSB 1.81 (stored) 2.13 (fly) | check 1.8e-16 | TC folded-q 167.7 ms, TC/folded 1.07, check 1.8e-16
+   store-once: BB 40.3  OSB 71.7  TC 116.6 ms | speed-up vs CSR: BB 1.39  OSB 1.38  TC 1.44 | TC/OSB 1.63  TC/BB 2.89 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 205.8  folded-float-nn 167.6  store-once-fly 129.0 ms | vs folded CSR 0.81 1.00 1.30 | best TC/best OSB 1.63 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 59.5  OSB 109.9  TC(stored nn) 183.8  TC(on the fly) 205.5 ms | OSB/BB 1.85  TC/BB 3.45  TC/OSB 1.67 (stored) 1.87 (fly) | check 1.8e-16 | TC folded-q 166.1 ms, TC/folded 1.11, check 1.8e-16
+   store-once: BB 39.2  OSB 71.5  TC 117.4 ms | speed-up vs CSR: BB 1.52  OSB 1.54  TC 1.41 | TC/OSB 1.64  TC/BB 3.00 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 199.2  folded-float-nn 166.5  store-once-fly 127.9 ms | vs folded CSR 0.83 1.00 1.30 | best TC/best OSB 1.64 | check 1.8e-16 9.1e-10 3.7e-12
+## 3D L=40 m=4 threads=1  04:26
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 56.6  OSB 99.0  TC(stored nn) 182.8  TC(on the fly) 205.4 ms | OSB/BB 1.75  TC/BB 3.63  TC/OSB 1.85 (stored) 2.07 (fly) | check 1.8e-16 | TC folded-q 164.9 ms, TC/folded 1.11, check 1.8e-16
+   store-once: BB 112.0  OSB 174.7  TC 343.9 ms | speed-up vs CSR: BB 0.51  OSB 0.57  TC 0.48 | TC/OSB 1.97  TC/BB 3.07 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 196.9  folded-float-nn 165.1  store-once-fly 312.2 ms | vs folded CSR 0.84 1.00 0.53 | best TC/best OSB 1.67 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 59.2  OSB 107.3  TC(stored nn) 182.3  TC(on the fly) 206.2 ms | OSB/BB 1.81  TC/BB 3.49  TC/OSB 1.70 (stored) 1.92 (fly) | check 1.8e-16 | TC folded-q 163.6 ms, TC/folded 1.11, check 1.8e-16
+   store-once: BB 106.4  OSB 166.8  TC 338.2 ms | speed-up vs CSR: BB 0.56  OSB 0.64  TC 0.48 | TC/OSB 2.03  TC/BB 3.18 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 204.0  folded-float-nn 167.5  store-once-fly 301.4 ms | vs folded CSR 0.80 0.98 0.54 | best TC/best OSB 1.52 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 56.3  OSB 99.8  TC(stored nn) 181.4  TC(on the fly) 207.7 ms | OSB/BB 1.77  TC/BB 3.69  TC/OSB 1.82 (stored) 2.08 (fly) | check 1.8e-16 | TC folded-q 164.1 ms, TC/folded 1.11, check 1.8e-16
+   store-once: BB 104.3  OSB 163.6  TC 332.4 ms | speed-up vs CSR: BB 0.54  OSB 0.61  TC 0.49 | TC/OSB 2.03  TC/BB 3.19 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 197.6  folded-float-nn 167.6  store-once-fly 307.8 ms | vs folded CSR 0.83 0.98 0.53 | best TC/best OSB 1.64 | check 1.8e-16 9.1e-10 3.7e-12
+## 3D L=40 m=4 threads=2  04:28
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 28.3  OSB 50.4  TC(stored nn) 96.4  TC(on the fly) 107.2 ms | OSB/BB 1.78  TC/BB 3.79  TC/OSB 1.91 (stored) 2.13 (fly) | check 1.8e-16 | TC folded-q 86.6 ms, TC/folded 1.11, check 1.8e-16
+   store-once: BB 53.9  OSB 83.8  TC 175.0 ms | speed-up vs CSR: BB 0.52  OSB 0.60  TC 0.49 | TC/OSB 2.09  TC/BB 3.25 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 100.8  folded-float-nn 87.5  store-once-fly 154.6 ms | vs folded CSR 0.86 0.99 0.56 | best TC/best OSB 1.72 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 29.2  OSB 50.8  TC(stored nn) 98.3  TC(on the fly) 109.4 ms | OSB/BB 1.74  TC/BB 3.74  TC/OSB 1.94 (stored) 2.15 (fly) | check 1.8e-16 | TC folded-q 86.5 ms, TC/folded 1.14, check 1.8e-16
+   store-once: BB 53.8  OSB 84.5  TC 174.7 ms | speed-up vs CSR: BB 0.54  OSB 0.60  TC 0.50 | TC/OSB 2.07  TC/BB 3.25 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 104.1  folded-float-nn 87.0  store-once-fly 156.1 ms | vs folded CSR 0.83 0.99 0.55 | best TC/best OSB 1.70 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 28.8  OSB 50.9  TC(stored nn) 97.8  TC(on the fly) 108.5 ms | OSB/BB 1.77  TC/BB 3.77  TC/OSB 1.92 (stored) 2.13 (fly) | check 1.8e-16 | TC folded-q 87.1 ms, TC/folded 1.12, check 1.8e-16
+   store-once: BB 54.7  OSB 85.3  TC 175.8 ms | speed-up vs CSR: BB 0.53  OSB 0.60  TC 0.50 | TC/OSB 2.06  TC/BB 3.22 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 103.4  folded-float-nn 87.6  store-once-fly 157.5 ms | vs folded CSR 0.84 0.99 0.55 | best TC/best OSB 1.71 | check 1.8e-16 9.1e-10 3.7e-12
+## 3D L=40 m=4 threads=4  04:30
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 15.6  OSB 27.2  TC(stored nn) 59.3  TC(on the fly) 57.6 ms | OSB/BB 1.75  TC/BB 3.70  TC/OSB 2.18 (stored) 2.12 (fly) | check 1.8e-16 | TC folded-q 58.1 ms, TC/folded 1.02, check 1.8e-16
+   store-once: BB 27.5  OSB 43.0  TC 90.0 ms | speed-up vs CSR: BB 0.57  OSB 0.63  TC 0.65 | TC/OSB 2.09  TC/BB 3.28 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 55.1  folded-float-nn 46.9  store-once-fly 80.3 ms | vs folded CSR 1.06 1.24 0.72 | best TC/best OSB 1.73 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 15.7  OSB 27.4  TC(stored nn) 59.7  TC(on the fly) 57.8 ms | OSB/BB 1.75  TC/BB 3.68  TC/OSB 2.18 (stored) 2.11 (fly) | check 1.8e-16 | TC folded-q 57.2 ms, TC/folded 1.04, check 1.8e-16
+   store-once: BB 27.5  OSB 43.1  TC 90.7 ms | speed-up vs CSR: BB 0.57  OSB 0.64  TC 0.63 | TC/OSB 2.10  TC/BB 3.30 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 56.5  folded-float-nn 47.6  store-once-fly 80.9 ms | vs folded CSR 1.01 1.20 0.71 | best TC/best OSB 1.74 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 15.6  OSB 27.3  TC(stored nn) 58.6  TC(on the fly) 58.1 ms | OSB/BB 1.76  TC/BB 3.73  TC/OSB 2.14 (stored) 2.13 (fly) | check 1.8e-16 | TC folded-q 57.5 ms, TC/folded 1.02, check 1.8e-16
+   store-once: BB 27.7  OSB 43.8  TC 91.0 ms | speed-up vs CSR: BB 0.56  OSB 0.62  TC 0.63 | TC/OSB 2.08  TC/BB 3.28 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 55.5  folded-float-nn 46.8  store-once-fly 80.9 ms | vs folded CSR 1.04 1.23 0.71 | best TC/best OSB 1.71 | check 1.8e-16 9.1e-10 3.7e-12
+## 3D L=40 m=4 threads=8  04:31
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 8.6  OSB 15.3  TC(stored nn) 53.7  TC(on the fly) 30.1 ms | OSB/BB 1.79  TC/BB 3.51  TC/OSB 3.50 (stored) 1.96 (fly) | check 1.8e-16 | TC folded-q 52.7 ms, TC/folded 1.02, check 1.8e-16
+   store-once: BB 15.5  OSB 23.9  TC 50.1 ms | speed-up vs CSR: BB 0.55  OSB 0.64  TC 1.05 | TC/OSB 2.09  TC/BB 3.23 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 30.0  folded-float-nn 34.2  store-once-fly 44.9 ms | vs folded CSR 1.75 1.54 1.18 | best TC/best OSB 1.96 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 8.5  OSB 15.4  TC(stored nn) 53.2  TC(on the fly) 30.4 ms | OSB/BB 1.81  TC/BB 3.58  TC/OSB 3.45 (stored) 1.97 (fly) | check 1.8e-16 | TC folded-q 53.5 ms, TC/folded 0.99, check 1.8e-16
+   store-once: BB 15.3  OSB 25.0  TC 52.1 ms | speed-up vs CSR: BB 0.55  OSB 0.62  TC 1.03 | TC/OSB 2.09  TC/BB 3.40 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 29.7  folded-float-nn 35.1  store-once-fly 46.4 ms | vs folded CSR 1.80 1.52 1.15 | best TC/best OSB 1.93 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 8.8  OSB 15.0  TC(stored nn) 53.2  TC(on the fly) 29.7 ms | OSB/BB 1.71  TC/BB 3.39  TC/OSB 3.54 (stored) 1.98 (fly) | check 1.8e-16 | TC folded-q 53.3 ms, TC/folded 1.00, check 1.8e-16
+   store-once: BB 15.8  OSB 24.0  TC 53.6 ms | speed-up vs CSR: BB 0.55  OSB 0.63  TC 0.99 | TC/OSB 2.24  TC/BB 3.39 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 30.6  folded-float-nn 34.2  store-once-fly 47.3 ms | vs folded CSR 1.74 1.56 1.13 | best TC/best OSB 1.98 | check 1.8e-16 9.1e-10 3.7e-12
+## 3D L=40 m=4 threads=16  04:33
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 8.8  OSB 16.5  TC(stored nn) 56.4  TC(on the fly) 27.6 ms | OSB/BB 1.87  TC/BB 3.13  TC/OSB 3.43 (stored) 1.67 (fly) | check 1.8e-16 | TC folded-q 55.6 ms, TC/folded 1.01, check 1.8e-16
+   store-once: BB 12.1  OSB 20.3  TC 40.7 ms | speed-up vs CSR: BB 0.73  OSB 0.81  TC 1.37 | TC/OSB 2.00  TC/BB 3.36 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 26.0  folded-float-nn 35.5  store-once-fly 38.6 ms | vs folded CSR 2.14 1.57 1.44 | best TC/best OSB 1.58 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 8.8  OSB 16.8  TC(stored nn) 56.5  TC(on the fly) 27.2 ms | OSB/BB 1.90  TC/BB 3.09  TC/OSB 3.37 (stored) 1.62 (fly) | check 1.8e-16 | TC folded-q 56.5 ms, TC/folded 1.00, check 1.8e-16
+   store-once: BB 12.6  OSB 20.8  TC 40.5 ms | speed-up vs CSR: BB 0.70  OSB 0.81  TC 1.39 | TC/OSB 1.95  TC/BB 3.23 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 26.5  folded-float-nn 35.9  store-once-fly 40.1 ms | vs folded CSR 2.13 1.57 1.41 | best TC/best OSB 1.58 | check 1.8e-16 9.1e-10 3.7e-12
+3D L=40 m=4 nodes=64000 bonds=14655904 | BB 9.0  OSB 16.5  TC(stored nn) 56.8  TC(on the fly) 28.9 ms | OSB/BB 1.83  TC/BB 3.20  TC/OSB 3.44 (stored) 1.75 (fly) | check 1.8e-16 | TC folded-q 56.2 ms, TC/folded 1.01, check 1.8e-16
+   store-once: BB 12.9  OSB 21.3  TC 42.1 ms | speed-up vs CSR: BB 0.70  OSB 0.77  TC 1.34 | TC/OSB 1.97  TC/BB 3.28 | check 3.7e-12 4.6e-12 3.7e-12 | memory per bond 136 -> 72 bytes
+   no nn table: TC folded-fly 28.3  folded-float-nn 35.7  store-once-fly 40.5 ms | vs folded CSR 1.99 1.57 1.39 | best TC/best OSB 1.72 | check 1.8e-16 9.1e-10 3.7e-12
+# done Sun Nov 22 04:33:34 IST 2026

@@ -1,0 +1,36 @@
+2026-11-22 03:06:29  === run_all_paper.sh from stage 1, 16 cores ===
+2026-11-22 03:06:29  start ex1_figdata: python -u paper_figdata.py ex1
+2026-11-22 03:06:31  end   ex1_figdata: exit 0, 2 s
+2026-11-22 03:06:31  start strip_conv: python -u surface_strip.py conv
+2026-11-22 03:07:19  end   strip_conv: exit 0, 48 s
+2026-11-22 03:07:19  start strip_nu: python -u surface_strip.py nu
+2026-11-22 03:07:44  end   strip_nu: exit 0, 25 s
+2026-11-22 03:07:44  start bar1d: python -u bar1d.py 3 4
+2026-11-22 03:07:46  end   bar1d: exit 0, 1 s
+2026-11-22 03:07:46  start cantilever: python -u surface_compare.py 3 4 5
+2026-11-22 03:15:44  end   cantilever: exit 0, 478 s
+2026-11-22 03:15:44  start cant_layer: python -u surface_compare.py --layer 4
+2026-11-22 03:18:01  end   cant_layer: exit 0, 137 s
+2026-11-22 03:18:01  start cant_trap: python -u surface_compare.py --trap 4
+2026-11-22 03:20:18  end   cant_trap: exit 0, 137 s
+2026-11-22 03:20:18  start cant_lt: python -u surface_compare.py --layer --trap 4
+2026-11-22 03:22:28  end   cant_lt: exit 0, 130 s
+2026-11-22 03:22:28  start surface_patch: python -u surface_patch.py
+2026-11-22 03:24:12  end   surface_patch: exit 0, 104 s
+2026-11-22 03:24:12  start hyb_patch: python -u hybrid.py patch
+2026-11-22 03:24:14  end   hyb_patch: exit 0, 2 s
+2026-11-22 03:24:14  start hyb_strip: python -u hybrid.py strip
+2026-11-22 03:24:35  end   hyb_strip: exit 0, 21 s
+2026-11-22 03:24:35  start hyb_hole: python -u hybrid.py hole
+2026-11-22 03:33:49  end   hyb_hole: exit 0, 554 s
+2026-11-22 03:33:49  start hyb_kirsch: python -u hybrid.py kirsch_check
+2026-11-22 03:33:50  end   hyb_kirsch: exit 0, 1 s
+2026-11-22 03:33:50  start omp_scaling: env OUT=results/omp_scaling3.txt sh run_omp_scaling.sh
+2026-11-22 04:33:34  end   omp_scaling: exit 0, 3584 s
+2026-11-22 04:38:11  GPU benchmark written to results/gpu_bench3.txt
+2026-11-22 04:38:16  old Example 6 outputs moved to results/pdlat/prev_20261122
+2026-11-22 04:38:16  start tables: sh run_pdlat.sh results/pdlat/jobs_paper_tables.txt
+2026-11-22 13:59:00  end   tables: exit 0, 33644 s
+2026-11-22 13:59:00  start ana_hybrid: python -u ana_hybrid.py
+2026-11-22 14:01:06  end   ana_hybrid: exit 0, 126 s
+2026-11-22 14:01:06  start fig12: sh run_pdlat.sh results/pdlat/jobs_paper_fig12.txt

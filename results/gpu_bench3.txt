@@ -1,0 +1,61 @@
+# GPU benchmark, Sun Nov 22 04:33:34 IST 2026, GPU 0: NVIDIA GeForce RTX 3050 Ti Laptop GPU (UUID: GPU-d85f0fc7-5212-bf75-bdf4-0969dc157c35)
+2D L=1000 m=3 nodes=1000000 bonds=27928036 (ELL width 28) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.22  OSB    3.71  TC    4.23 ms | OSB/BB 3.04  TC/BB 3.47  TC/OSB 1.14 | bonds/s (TC) 6.63e+09 | check vs host double 3.0e-07 3.0e-07 2.8e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 2.12 (0.30)  0.25: 2.64 (0.47)  0.50: 3.31 (0.70)  0.75: 4.14 (0.97)  1.00: 4.26 (1.01)  | check at 1: 2.8e-07
+   GPU double: BB   22.78  OSB   41.65  TC   56.82 ms | OSB/BB 1.83  TC/BB 2.49  TC/OSB 1.36 | bonds/s (TC) 4.93e+08 | check vs host double 2.9e-13 3.7e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 26.53 (0.11)  0.25: 34.01 (0.33)  0.50: 41.63 (0.55)  0.75: 49.26 (0.78)  1.00: 56.82 (1.00)  | check at 1: 2.9e-13
+2D L=1000 m=3 nodes=1000000 bonds=27928036 (ELL width 28) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.22  OSB    3.77  TC    4.26 ms | OSB/BB 3.10  TC/BB 3.50  TC/OSB 1.13 | bonds/s (TC) 6.57e+09 | check vs host double 3.0e-07 3.0e-07 2.8e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 2.16 (0.31)  0.25: 2.66 (0.48)  0.50: 3.37 (0.71)  0.75: 4.18 (0.97)  1.00: 4.30 (1.01)  | check at 1: 2.8e-07
+   GPU double: BB   22.45  OSB   41.66  TC   56.82 ms | OSB/BB 1.86  TC/BB 2.53  TC/OSB 1.36 | bonds/s (TC) 4.93e+08 | check vs host double 2.9e-13 3.7e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 26.58 (0.12)  0.25: 34.06 (0.34)  0.50: 41.69 (0.56)  0.75: 49.32 (0.78)  1.00: 56.90 (1.00)  | check at 1: 2.9e-13
+2D L=1000 m=3 nodes=1000000 bonds=27928036 (ELL width 28) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.22  OSB    3.77  TC    4.34 ms | OSB/BB 3.09  TC/BB 3.56  TC/OSB 1.15 | bonds/s (TC) 6.45e+09 | check vs host double 3.0e-07 3.0e-07 2.8e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 2.16 (0.30)  0.25: 2.71 (0.48)  0.50: 3.37 (0.69)  0.75: 4.23 (0.96)  1.00: 4.42 (1.02)  | check at 1: 2.8e-07
+   GPU double: BB   22.45  OSB   41.65  TC   56.83 ms | OSB/BB 1.86  TC/BB 2.53  TC/OSB 1.36 | bonds/s (TC) 4.93e+08 | check vs host double 2.9e-13 3.7e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 26.52 (0.12)  0.25: 34.01 (0.34)  0.50: 41.62 (0.56)  0.75: 49.46 (0.79)  1.00: 57.06 (1.01)  | check at 1: 2.9e-13
+2D L=1000 m=4 nodes=1000000 bonds=47840108 (ELL width 48) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    2.09  OSB    6.74  TC    7.40 ms | OSB/BB 3.23  TC/BB 3.54  TC/OSB 1.10 | bonds/s (TC) 6.49e+09 | check vs host double 3.8e-07 3.4e-07 3.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 3.72 (0.31)  0.25: 4.67 (0.49)  0.50: 5.83 (0.71)  0.75: 7.30 (0.98)  1.00: 7.62 (1.04)  | check at 1: 3.5e-07
+   GPU double: BB   38.54  OSB   71.05  TC   97.37 ms | OSB/BB 1.84  TC/BB 2.53  TC/OSB 1.37 | bonds/s (TC) 4.93e+08 | check vs host double 3.3e-13 3.5e-13 3.3e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 45.40 (0.12)  0.25: 58.30 (0.34)  0.50: 71.37 (0.56)  0.75: 84.41 (0.78)  1.00: 97.37 (1.00)  | check at 1: 3.3e-13
+2D L=1000 m=4 nodes=1000000 bonds=47840108 (ELL width 48) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    2.08  OSB    6.81  TC    7.46 ms | OSB/BB 3.27  TC/BB 3.58  TC/OSB 1.10 | bonds/s (TC) 6.43e+09 | check vs host double 3.8e-07 3.4e-07 3.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 3.80 (0.32)  0.25: 4.76 (0.50)  0.50: 5.96 (0.72)  0.75: 7.45 (1.00)  1.00: 7.68 (1.04)  | check at 1: 3.5e-07
+   GPU double: BB   38.64  OSB   71.24  TC   97.67 ms | OSB/BB 1.84  TC/BB 2.53  TC/OSB 1.37 | bonds/s (TC) 4.91e+08 | check vs host double 3.3e-13 3.5e-13 3.3e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 45.52 (0.12)  0.25: 58.49 (0.34)  0.50: 71.55 (0.56)  0.75: 84.67 (0.78)  1.00: 97.66 (1.00)  | check at 1: 3.3e-13
+2D L=1000 m=4 nodes=1000000 bonds=47840108 (ELL width 48) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    2.08  OSB    6.82  TC    7.55 ms | OSB/BB 3.27  TC/BB 3.62  TC/OSB 1.11 | bonds/s (TC) 6.36e+09 | check vs host double 3.8e-07 3.4e-07 3.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 3.79 (0.31)  0.25: 4.76 (0.49)  0.50: 5.91 (0.70)  0.75: 7.37 (0.97)  1.00: 7.69 (1.02)  | check at 1: 3.5e-07
+   GPU double: BB   38.63  OSB   71.24  TC   97.67 ms | OSB/BB 1.84  TC/BB 2.53  TC/OSB 1.37 | bonds/s (TC) 4.91e+08 | check vs host double 3.3e-13 3.5e-13 3.3e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 45.53 (0.12)  0.25: 58.48 (0.34)  0.50: 71.56 (0.56)  0.75: 84.66 (0.78)  1.00: 97.67 (1.00)  | check at 1: 3.3e-13
+3D L=60 m=3 nodes=216000 bonds=24866488 (ELL width 122) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.59  OSB    4.78  TC    6.25 ms | OSB/BB 3.01  TC/BB 3.94  TC/OSB 1.31 | bonds/s (TC) 4.21e+09 | check vs host double 6.2e-07 5.5e-07 7.4e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 2.41 (0.18)  0.25: 3.43 (0.39)  0.50: 4.42 (0.61)  0.75: 5.39 (0.82)  1.00: 6.16 (0.98)  | check at 1: 7.4e-07
+   GPU double: BB   23.43  OSB   42.73  TC   62.22 ms | OSB/BB 1.82  TC/BB 2.66  TC/OSB 1.46 | bonds/s (TC) 4.24e+08 | check vs host double 2.6e-13 3.6e-13 2.6e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 27.11 (0.09)  0.25: 35.91 (0.32)  0.50: 44.83 (0.55)  0.75: 53.74 (0.78)  1.00: 62.23 (1.00)  | check at 1: 2.6e-13
+3D L=60 m=3 nodes=216000 bonds=24866488 (ELL width 122) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.58  OSB    4.82  TC    6.14 ms | OSB/BB 3.05  TC/BB 3.88  TC/OSB 1.27 | bonds/s (TC) 4.29e+09 | check vs host double 6.2e-07 5.5e-07 7.4e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 2.43 (0.19)  0.25: 3.48 (0.42)  0.50: 4.39 (0.61)  0.75: 5.38 (0.83)  1.00: 6.09 (0.99)  | check at 1: 7.4e-07
+   GPU double: BB   23.43  OSB   42.68  TC   62.20 ms | OSB/BB 1.82  TC/BB 2.65  TC/OSB 1.46 | bonds/s (TC) 4.24e+08 | check vs host double 2.6e-13 3.6e-13 2.6e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 27.11 (0.09)  0.25: 35.92 (0.32)  0.50: 44.82 (0.55)  0.75: 53.77 (0.78)  1.00: 62.16 (1.00)  | check at 1: 2.6e-13
+3D L=60 m=3 nodes=216000 bonds=24866488 (ELL width 122) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.59  OSB    4.85  TC    6.25 ms | OSB/BB 3.05  TC/BB 3.93  TC/OSB 1.29 | bonds/s (TC) 4.22e+09 | check vs host double 6.2e-07 5.5e-07 7.4e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 2.43 (0.18)  0.25: 3.47 (0.40)  0.50: 4.45 (0.61)  0.75: 5.44 (0.83)  1.00: 6.20 (0.99)  | check at 1: 7.4e-07
+   GPU double: BB   23.37  OSB   42.61  TC   61.99 ms | OSB/BB 1.82  TC/BB 2.65  TC/OSB 1.45 | bonds/s (TC) 4.25e+08 | check vs host double 2.6e-13 3.6e-13 2.6e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 27.03 (0.09)  0.25: 35.81 (0.32)  0.50: 44.64 (0.55)  0.75: 53.53 (0.78)  1.00: 62.00 (1.00)  | check at 1: 2.6e-13
+3D L=40 m=4 nodes=64000 bonds=14655904 (ELL width 256) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.07  OSB    2.83  TC    3.56 ms | OSB/BB 2.64  TC/BB 3.32  TC/OSB 1.26 | bonds/s (TC) 4.61e+09 | check vs host double 8.5e-07 6.1e-07 8.7e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 1.40 (0.13)  0.25: 1.94 (0.35)  0.50: 2.52 (0.58)  0.75: 2.92 (0.74)  1.00: 3.75 (1.08)  | check at 1: 8.7e-07
+   GPU double: BB   14.22  OSB   25.84  TC   37.71 ms | OSB/BB 1.82  TC/BB 2.65  TC/OSB 1.46 | bonds/s (TC) 4.34e+08 | check vs host double 2.9e-13 3.3e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 16.46 (0.10)  0.25: 22.52 (0.35)  0.50: 27.45 (0.56)  0.75: 32.79 (0.79)  1.00: 37.71 (1.00)  | check at 1: 2.9e-13
+3D L=40 m=4 nodes=64000 bonds=14655904 (ELL width 256) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.06  OSB    2.80  TC    3.53 ms | OSB/BB 2.64  TC/BB 3.33  TC/OSB 1.26 | bonds/s (TC) 4.64e+09 | check vs host double 8.5e-07 6.1e-07 8.7e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 1.40 (0.14)  0.25: 1.92 (0.35)  0.50: 2.50 (0.58)  0.75: 2.91 (0.75)  1.00: 3.82 (1.12)  | check at 1: 8.7e-07
+   GPU double: BB   14.22  OSB   25.89  TC   37.68 ms | OSB/BB 1.82  TC/BB 2.65  TC/OSB 1.45 | bonds/s (TC) 4.35e+08 | check vs host double 2.9e-13 3.3e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 16.44 (0.09)  0.25: 22.53 (0.35)  0.50: 27.45 (0.56)  0.75: 32.78 (0.79)  1.00: 37.74 (1.00)  | check at 1: 2.9e-13
+3D L=40 m=4 nodes=64000 bonds=14655904 (ELL width 256) on NVIDIA GeForce RTX 3050 Ti Laptop GPU
+   GPU float : BB    1.06  OSB    2.84  TC    3.59 ms | OSB/BB 2.68  TC/BB 3.39  TC/OSB 1.27 | bonds/s (TC) 4.56e+09 | check vs host double 8.5e-07 6.1e-07 8.7e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 1.41 (0.14)  0.25: 1.96 (0.35)  0.50: 2.52 (0.57)  0.75: 2.91 (0.73)  1.00: 3.79 (1.08)  | check at 1: 8.7e-07
+   GPU double: BB   14.23  OSB   25.85  TC   37.70 ms | OSB/BB 1.82  TC/BB 2.65  TC/OSB 1.46 | bonds/s (TC) 4.35e+08 | check vs host double 2.9e-13 3.3e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 16.42 (0.09)  0.25: 22.54 (0.35)  0.50: 27.45 (0.56)  0.75: 32.78 (0.79)  1.00: 37.64 (1.00)  | check at 1: 2.9e-13

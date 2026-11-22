@@ -1,0 +1,6 @@
+BB:L@0.33    max residual force density 2.855e+00   beyond 3 delta 3.8e-14
+TC:S@0.33    max residual force density 3.278e+00   beyond 3 delta 3.7e-14
+TC|BB@0.33   max residual force density 3.272e+00   beyond 3 delta 3.8e-14
+OSB@0.30     max residual force density 4.896e+00   beyond 3 delta 3.1e-14
+TC:S@0.30    max residual force density 3.278e+00   beyond 3 delta 2.4e-14
+TC|OSB@0.30  max residual force density 3.140e+00   beyond 3 delta 3.1e-14

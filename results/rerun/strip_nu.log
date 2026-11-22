@@ -1,0 +1,42 @@
+C:\Users\Farshid Mossaiby\source\repos\SPD\surface_strip.py:210: RuntimeWarning: divide by zero encountered in scalar divide
+  contr = (u[top, 1].mean() - u[bot, 1].mean()) / (-nu * (y.max() - y.min()))
+nu=0.00 tension  dx=1/25   TC:S  -0.146%  TC:PS  -0.098%   contraction   +inf%   +inf%
+nu=0.00 bending  dx=1/25   TC:S  -1.057%  TC:PS  -0.865%
+nu=0.00 tension  dx=1/50   TC:S  -0.073%  TC:PS  -0.049%   contraction   +inf%   +inf%
+nu=0.00 bending  dx=1/50   TC:S  -0.376%  TC:PS  -0.292%
+nu=0.00 tension  dx=1/100  TC:S  -0.036%  TC:PS  -0.025%   contraction   +inf%   +inf%
+nu=0.00 bending  dx=1/100  TC:S  -0.149%  TC:PS  -0.110%
+nu=0.00 tension  dx=1/200  TC:S  -0.018%  TC:PS  -0.012%   contraction   +inf%   +inf%
+nu=0.00 bending  dx=1/200  TC:S  -0.065%  TC:PS  -0.046%
+nu=0.20 tension  dx=1/25   TC:S  -0.141%  TC:PS  -0.096%   contraction  +4.11%  +2.13%
+nu=0.20 bending  dx=1/25   TC:S  -1.469%  TC:PS  -1.163%
+nu=0.20 tension  dx=1/50   TC:S  -0.070%  TC:PS  -0.048%   contraction  +2.01%  +1.04%
+nu=0.20 bending  dx=1/50   TC:S  -0.483%  TC:PS  -0.369%
+nu=0.20 tension  dx=1/100  TC:S  -0.035%  TC:PS  -0.024%   contraction  +1.00%  +0.52%
+nu=0.20 bending  dx=1/100  TC:S  -0.175%  TC:PS  -0.129%
+nu=0.20 tension  dx=1/200  TC:S  -0.018%  TC:PS  -0.012%   contraction  +0.50%  +0.26%
+nu=0.20 bending  dx=1/200  TC:S  -0.070%  TC:PS  -0.050%
+nu=0.30 tension  dx=1/25   TC:S  -0.137%  TC:PS  -0.093%   contraction  +2.62%  +1.36%
+nu=0.30 bending  dx=1/25   TC:S  -1.559%  TC:PS  -1.231%
+nu=0.30 tension  dx=1/50   TC:S  -0.068%  TC:PS  -0.047%   contraction  +1.28%  +0.66%
+nu=0.30 bending  dx=1/50   TC:S  -0.504%  TC:PS  -0.385%
+nu=0.30 tension  dx=1/100  TC:S  -0.034%  TC:PS  -0.023%   contraction  +0.63%  +0.33%
+nu=0.30 bending  dx=1/100  TC:S  -0.179%  TC:PS  -0.132%
+nu=0.30 tension  dx=1/200  TC:S  -0.017%  TC:PS  -0.012%   contraction  +0.32%  +0.16%
+nu=0.30 bending  dx=1/200  TC:S  -0.071%  TC:PS  -0.051%
+nu=0.40 tension  dx=1/25   TC:S  -0.131%  TC:PS  -0.090%   contraction  +1.85%  +0.97%
+nu=0.40 bending  dx=1/25   TC:S  -1.571%  TC:PS  -1.247%
+nu=0.40 tension  dx=1/50   TC:S  -0.066%  TC:PS  -0.045%   contraction  +0.91%  +0.47%
+nu=0.40 bending  dx=1/50   TC:S  -0.504%  TC:PS  -0.387%
+nu=0.40 tension  dx=1/100  TC:S  -0.033%  TC:PS  -0.022%   contraction  +0.45%  +0.23%
+nu=0.40 bending  dx=1/100  TC:S  -0.177%  TC:PS  -0.131%
+nu=0.40 tension  dx=1/200  TC:S  -0.016%  TC:PS  -0.011%   contraction  +0.22%  +0.12%
+nu=0.40 bending  dx=1/200  TC:S  -0.069%  TC:PS  -0.050%
+nu=0.45 tension  dx=1/25   TC:S  -0.128%  TC:PS  -0.087%   contraction  +1.59%  +0.83%
+nu=0.45 bending  dx=1/25   TC:S  -1.548%  TC:PS  -1.234%
+nu=0.45 tension  dx=1/50   TC:S  -0.064%  TC:PS  -0.044%   contraction  +0.78%  +0.41%
+nu=0.45 bending  dx=1/50   TC:S  -0.496%  TC:PS  -0.382%
+nu=0.45 tension  dx=1/100  TC:S  -0.032%  TC:PS  -0.022%   contraction  +0.38%  +0.20%
+nu=0.45 bending  dx=1/100  TC:S  -0.174%  TC:PS  -0.129%
+nu=0.45 tension  dx=1/200  TC:S  -0.016%  TC:PS  -0.011%   contraction  +0.19%  +0.10%
+nu=0.45 bending  dx=1/200  TC:S  -0.068%  TC:PS  -0.049%

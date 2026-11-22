@@ -1,15 +1,13 @@
 {'variant': 'tc:LS|osb', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 2, 'model': 0, 'prof': 0, 'surf': 1, 'c': np.float64(1.3453240297475314e+23), 'zeta': np.float64(0.25399789167867376), 's0': 0.007619043537962795, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 158333333333.33334, 'G': 73076923076.92308, 'rho': 8000.0, 'hyb': 2}
-
-libgomp: Affinity not supported on this configuration
 hybrid 2: TC:S layer nodes 532224 (37.33% of 1425600)
-d 3 case 0 model 0 prof 0 surf 1 m 3 dx 0.5 mm nz 18 jitter results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.5_t9_s2_jit.bin: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 532224, threads 16, setup 2.2 s
-power iteration: omega_max 1.222573e+07, dt 6.707164e-08 (98.0 s)
-  step 200/1342  t=13.4 us  broken=1  wall=276s
-  step 400/1342  t=26.8 us  broken=12285  wall=529s
-  step 600/1342  t=40.2 us  broken=127073  wall=770s
-  step 800/1342  t=53.7 us  broken=271304  wall=1010s
-  step 1000/1342  t=67.1 us  broken=542696  wall=1213s
-  step 1200/1342  t=80.5 us  broken=652952  wall=1413s
-  step 1342/1342  t=90.0 us  broken=698963  wall=1553s
-wrote results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.5_t9_s2.bin, total 1652 s
+d 3 case 0 model 0 prof 0 surf 1 m 3 dx 0.5 mm nz 18 jitter results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.5_t9_s2_jit.bin: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 532224, threads 16, setup 0.8 s
+power iteration: omega_max 1.222573e+07, dt 6.707164e-08 (60.6 s)
+  step 200/1342  t=13.4 us  broken=1  wall=197s
+  step 400/1342  t=26.8 us  broken=12285  wall=396s
+  step 600/1342  t=40.2 us  broken=127073  wall=597s
+  step 800/1342  t=53.7 us  broken=271304  wall=796s
+  step 1000/1342  t=67.1 us  broken=542696  wall=994s
+  step 1200/1342  t=80.5 us  broken=652952  wall=1191s
+  step 1342/1342  t=90.0 us  broken=698963  wall=1331s
+wrote results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.5_t9_s2.bin, total 1393 s
 wrote results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.5_t9_s2.npz

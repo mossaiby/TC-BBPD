@@ -1,10 +1,10 @@
 {'variant': 'tc:LS', 'd': 2, 'case': 'branching', 'm': 4.0, 'dx': 0.00025, 'seed': 1, 'model': 0, 'prof': 0, 'surf': 1, 'c': np.float64(2.050022002046984e+20), 'zeta': np.float64(-0.15088089667157778), 's0': 0.0016436701486307107, 'lam': 16645649432.534678, 'mu': 29508196721.311478, 'K': 0.0, 'G': 0.0, 'rho': 2440.0}
 d 2 case 1 model 0 prof 0 surf 1 m 4 dx 0.25 mm nz 1 jitter results/pdlat/branching_tc_LS_d2_m4_dx0.25_s1_jit.bin: nodes 64000, bonds 2138040 (pre-cut 13541), offsets 68, per-node Q 64000, threads 16, setup 0.0 s
-power iteration: omega_max 1.738969e+07, dt 4.715438e-08 (0.8 s)
-  step 200/976  t=9.4 us  broken=515  wall=3s
+power iteration: omega_max 1.738969e+07, dt 4.715438e-08 (0.7 s)
+  step 200/976  t=9.4 us  broken=515  wall=2s
   step 400/976  t=18.9 us  broken=2746  wall=5s
-  step 600/976  t=28.3 us  broken=8303  wall=8s
-  step 800/976  t=37.7 us  broken=13504  wall=10s
-  step 976/976  t=46.0 us  broken=15065  wall=13s
-wrote results/pdlat/branching_tc_LS_d2_m4_dx0.25_s1.bin, total 14 s
+  step 600/976  t=28.3 us  broken=8303  wall=7s
+  step 800/976  t=37.7 us  broken=13504  wall=9s
+  step 976/976  t=46.0 us  broken=15065  wall=11s
+wrote results/pdlat/branching_tc_LS_d2_m4_dx0.25_s1.bin, total 12 s
 wrote results/pdlat/branching_tc_LS_d2_m4_dx0.25_s1.npz

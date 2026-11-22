@@ -6,5 +6,5 @@ power iteration: omega_max 1.781411e+07, dt 4.603092e-08 (0.6 s)
   step 600/1000  t=27.6 us  broken=9439  wall=6s
   step 800/1000  t=36.8 us  broken=14885  wall=8s
   step 1000/1000  t=46.0 us  broken=17894  wall=10s
-wrote results/pdlat/branching_osb_d2_m4_dx0.25_s2.bin, total 11 s
+wrote results/pdlat/branching_osb_d2_m4_dx0.25_s2.bin, total 10 s
 wrote results/pdlat/branching_osb_d2_m4_dx0.25_s2.npz

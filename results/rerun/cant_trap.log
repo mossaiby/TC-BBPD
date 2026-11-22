@@ -1,0 +1,4 @@
+trap m=4 dx=1/25   N=   676  BB 8.089e-01  nodal 5.358e-01  bond 2.174e-01  tc 8.089e-01  tc:S 3.045e-01  tc:PS 1.564e-01
+trap m=4 dx=1/50   N=  2601  BB 4.150e-01  nodal 2.718e-01  bond 1.122e-01  tc 4.150e-01  tc:S 1.460e-01  tc:PS 7.485e-02
+trap m=4 dx=1/100  N= 10201  BB 2.262e-01  nodal 1.339e-01  bond 5.747e-02  tc 2.262e-01  tc:S 7.123e-02  tc:PS 3.651e-02
+trap m=4 dx=1/200  N= 40401  BB 1.343e-01  nodal 6.330e-02  bond 2.910e-02  tc 1.343e-01  tc:S 3.513e-02  tc:PS 1.801e-02

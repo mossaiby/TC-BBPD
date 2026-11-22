@@ -1,0 +1,8 @@
+ex1 bb   uniaxial corner  -63.6  mid-edge  -48.4  range -63.57 +3.28
+ex1 osb  uniaxial corner   +8.7  mid-edge  -10.7  range -23.60 +28.93
+ex1 tc   uniaxial corner  -63.1  mid-edge  -48.1  range -63.12 +3.38
+ex1 tcs  uniaxial corner   -0.0  mid-edge   +0.0  range -0.00 +0.02
+ex1 bb   shear    corner  -75.4  mid-edge  -50.9  range -75.44 -1.75
+ex1 osb  shear    corner  -27.7  mid-edge  -15.6  range -27.76 +7.06
+ex1 tc   shear    corner  -76.2  mid-edge  -51.1  range -76.19 -1.84
+ex1 tcs  shear    corner   -0.0  mid-edge   -0.0  range -0.05 +0.05

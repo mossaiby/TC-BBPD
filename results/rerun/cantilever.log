@@ -1,0 +1,12 @@
+m=3 dx=1/25   N=   676  BB 3.350e-02  nodal 3.140e-02  bond 5.853e-02  tc 3.350e-02  tc:S 8.431e-02  tc:PS 1.001e-01
+m=3 dx=1/50   N=  2601  BB 1.726e-02  nodal 1.886e-02  bond 3.017e-02  tc 1.726e-02  tc:S 4.496e-02  tc:PS 5.275e-02
+m=3 dx=1/100  N= 10201  BB 2.410e-02  nodal 1.211e-02  bond 1.518e-02  tc 2.410e-02  tc:S 2.327e-02  tc:PS 2.715e-02
+m=3 dx=1/200  N= 40401  BB 3.052e-02  nodal 1.080e-02  bond 7.590e-03  tc 3.052e-02  tc:S 1.185e-02  tc:PS 1.379e-02
+m=4 dx=1/25   N=   676  BB 2.340e-01  nodal 1.136e-01  bond 3.395e-02  tc 2.340e-01  tc:S 4.345e-02  tc:PS 8.289e-02
+m=4 dx=1/50   N=  2601  BB 1.426e-01  nodal 6.182e-02  bond 1.604e-02  tc 1.426e-01  tc:S 2.402e-02  tc:PS 4.432e-02
+m=4 dx=1/100  N= 10201  BB 9.436e-02  nodal 3.043e-02  bond 7.429e-03  tc 9.436e-02  tc:S 1.270e-02  tc:PS 2.298e-02
+m=4 dx=1/200  N= 40401  BB 6.980e-02  nodal 1.463e-02  bond 3.531e-03  tc 6.980e-02  tc:S 6.538e-03  tc:PS 1.172e-02
+m=5 dx=1/25   N=   676  BB 3.183e-01  nodal 2.897e-01  bond 2.864e-02  tc 3.183e-01  tc:S 5.326e-02  tc:PS 5.018e-02
+m=5 dx=1/50   N=  2601  BB 1.407e-01  nodal 1.708e-01  bond 1.757e-02  tc 1.407e-01  tc:S 2.260e-02  tc:PS 2.766e-02
+m=5 dx=1/100  N= 10201  BB 5.062e-02  nodal 1.007e-01  bond 1.022e-02  tc 5.062e-02  tc:S 1.012e-02  tc:PS 1.460e-02
+m=5 dx=1/200  N= 40401  BB 2.010e-02  nodal 6.229e-02  bond 5.612e-03  tc 2.010e-02  tc:S 4.731e-03  tc:PS 7.506e-03

@@ -1,0 +1,4 @@
+layer trap m=4 dx=1/25   N=   676  BB 1.012e-01  nodal 4.876e-02  bond 3.707e-02  tc 1.012e-01  tc:S 1.790e-02  tc:PS 7.140e-03
+layer trap m=4 dx=1/50   N=  2601  BB 7.601e-02  nodal 2.316e-02  bond 2.147e-02  tc 7.601e-02  tc:S 9.028e-03  tc:PS 2.822e-03
+layer trap m=4 dx=1/100  N= 10201  BB 6.145e-02  nodal 9.745e-03  bond 1.193e-02  tc 6.145e-02  tc:S 4.690e-03  tc:PS 1.280e-03
+layer trap m=4 dx=1/200  N= 40401  BB 5.357e-02  nodal 8.018e-03  bond 6.310e-03  tc 5.357e-02  tc:S 2.421e-03  tc:PS 6.282e-04

@@ -23,5 +23,6 @@ sig 12000000.0
 nsnap 2
 out results/pdlat/kalthoff_osb_d3_m3_dx0.5_t9_s0.bin
 jitfile -
+hyb 0
 snap0 3e-05
 snap1 6e-05

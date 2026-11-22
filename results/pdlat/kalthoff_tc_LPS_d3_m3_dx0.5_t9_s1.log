@@ -1,14 +1,14 @@
 {'variant': 'tc:LPS', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 1, 'model': 0, 'prof': 1, 'surf': 1, 'c': np.float64(4.469820863283501e+23), 'zeta': np.float64(0.26860784935666093), 's0': 0.008712849783896364, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
-d 3 case 0 model 0 prof 1 surf 1 m 3 dx 0.5 mm nz 18 jitter results/pdlat/kalthoff_tc_LPS_d3_m3_dx0.5_t9_s1_jit.bin: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 1425600, threads 16, setup 1.3 s
-power iteration: omega_max 1.621423e+07, dt 5.057287e-08 (66.6 s)
-  step 200/1780  t=10.1 us  broken=0  wall=216s
-  step 400/1780  t=20.2 us  broken=175  wall=433s
-  step 600/1780  t=30.3 us  broken=26584  wall=650s
-  step 800/1780  t=40.5 us  broken=103853  wall=867s
-  step 1000/1780  t=50.6 us  broken=185066  wall=1084s
-  step 1200/1780  t=60.7 us  broken=277147  wall=1300s
-  step 1400/1780  t=70.8 us  broken=397260  wall=1516s
-  step 1600/1780  t=80.9 us  broken=467848  wall=1732s
-  step 1780/1780  t=90.0 us  broken=517725  wall=1925s
-wrote results/pdlat/kalthoff_tc_LPS_d3_m3_dx0.5_t9_s1.bin, total 1993 s
+d 3 case 0 model 0 prof 1 surf 1 m 3 dx 0.5 mm nz 18 jitter results/pdlat/kalthoff_tc_LPS_d3_m3_dx0.5_t9_s1_jit.bin: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 1425600, threads 16, setup 1.4 s
+power iteration: omega_max 1.621423e+07, dt 5.057287e-08 (68.7 s)
+  step 200/1780  t=10.1 us  broken=0  wall=218s
+  step 400/1780  t=20.2 us  broken=175  wall=437s
+  step 600/1780  t=30.3 us  broken=26584  wall=657s
+  step 800/1780  t=40.5 us  broken=103853  wall=876s
+  step 1000/1780  t=50.6 us  broken=185066  wall=1095s
+  step 1200/1780  t=60.7 us  broken=277147  wall=1313s
+  step 1400/1780  t=70.8 us  broken=397260  wall=1531s
+  step 1600/1780  t=80.9 us  broken=467848  wall=1749s
+  step 1780/1780  t=90.0 us  broken=517725  wall=1944s
+wrote results/pdlat/kalthoff_tc_LPS_d3_m3_dx0.5_t9_s1.bin, total 2014 s
 wrote results/pdlat/kalthoff_tc_LPS_d3_m3_dx0.5_t9_s1.npz

@@ -1,11 +1,11 @@
 {'variant': 'tc', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 2, 'model': 0, 'prof': 0, 'surf': 0, 'c': 1.447357773075014e+23, 'zeta': 0.23809523809523808, 's0': 0.007737595891312245, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 0.0, 'G': 0.0, 'rho': 8000.0}
 d 3 case 0 model 0 prof 0 surf 0 m 3 dx 0.5 mm nz 18 jitter results/pdlat/kalthoff_tc_d3_m3_dx0.5_t9_s2_jit.bin: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 1425600, threads 16, setup 1.2 s
-power iteration: omega_max 1.090058e+07, dt 7.522536e-08 (62.6 s)
+power iteration: omega_max 1.090058e+07, dt 7.522536e-08 (62.7 s)
   step 200/1197  t=15.0 us  broken=0  wall=202s
   step 400/1197  t=30.1 us  broken=29185  wall=406s
   step 600/1197  t=45.1 us  broken=168947  wall=610s
   step 800/1197  t=60.2 us  broken=360877  wall=813s
-  step 1000/1197  t=75.2 us  broken=545371  wall=1015s
+  step 1000/1197  t=75.2 us  broken=545371  wall=1016s
   step 1197/1197  t=90.0 us  broken=645943  wall=1214s
-wrote results/pdlat/kalthoff_tc_d3_m3_dx0.5_t9_s2.bin, total 1277 s
+wrote results/pdlat/kalthoff_tc_d3_m3_dx0.5_t9_s2.bin, total 1278 s
 wrote results/pdlat/kalthoff_tc_d3_m3_dx0.5_t9_s2.npz

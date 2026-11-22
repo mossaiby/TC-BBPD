@@ -1,15 +1,13 @@
 {'variant': 'tc:LS|bb', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.0005, 'seed': 2, 'model': 0, 'prof': 0, 'surf': 1, 'c': np.float64(1.3306926877054247e+23), 'zeta': np.float64(0.014228762216822217), 's0': 0.008057559534581007, 'lam': 76000000000.0, 'mu': 76000000000.0, 'K': 0.0, 'G': 0.0, 'rho': 8000.0, 'hyb': 1}
-
-libgomp: Affinity not supported on this configuration
 hybrid 1: TC:S layer nodes 532224 (37.33% of 1425600)
 d 3 case 0 model 0 prof 0 surf 1 m 3 dx 0.5 mm nz 18 jitter results/pdlat/kalthoff_tc_LS_in_bb_d3_m3_dx0.5_t9_s2_jit.bin: nodes 1425600, bonds 116318588 (pre-cut 0), offsets 178, per-node Q 532224, threads 16, setup 0.8 s
-power iteration: omega_max 1.143054e+07, dt 7.173762e-08 (53.5 s)
-  step 200/1255  t=14.3 us  broken=0  wall=176s
-  step 400/1255  t=28.7 us  broken=20521  wall=351s
-  step 600/1255  t=43.0 us  broken=144154  wall=527s
-  step 800/1255  t=57.4 us  broken=291630  wall=702s
-  step 1000/1255  t=71.7 us  broken=520348  wall=876s
-  step 1200/1255  t=86.1 us  broken=598993  wall=1047s
-  step 1255/1255  t=90.0 us  broken=609558  wall=1095s
-wrote results/pdlat/kalthoff_tc_LS_in_bb_d3_m3_dx0.5_t9_s2.bin, total 1149 s
+power iteration: omega_max 1.143054e+07, dt 7.173762e-08 (51.5 s)
+  step 200/1255  t=14.3 us  broken=0  wall=167s
+  step 400/1255  t=28.7 us  broken=20521  wall=336s
+  step 600/1255  t=43.0 us  broken=144154  wall=504s
+  step 800/1255  t=57.4 us  broken=291630  wall=673s
+  step 1000/1255  t=71.7 us  broken=520348  wall=840s
+  step 1200/1255  t=86.1 us  broken=598993  wall=1007s
+  step 1255/1255  t=90.0 us  broken=609558  wall=1053s
+wrote results/pdlat/kalthoff_tc_LS_in_bb_d3_m3_dx0.5_t9_s2.bin, total 1105 s
 wrote results/pdlat/kalthoff_tc_LS_in_bb_d3_m3_dx0.5_t9_s2.npz

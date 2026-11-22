@@ -1,0 +1,12 @@
+patch tests (relative L2 displacement error)
+  tension  dx=1/25   BB 1.756e-01  nodal 1.006e-01  bond 3.527e-02  TC:S 4.477e-02
+  tension  dx=1/50   BB 9.341e-02  nodal 4.270e-02  bond 1.471e-02  TC:S 1.969e-02
+  tension  dx=1/100  BB 5.332e-02  nodal 2.291e-02  bond 6.683e-03  TC:S 9.015e-03
+  shear    dx=1/25   BB 1.589e-01  nodal 8.533e-02  bond 2.086e-02  TC:S 3.413e-02
+  shear    dx=1/50   BB 1.153e-01  nodal 5.342e-02  bond 7.809e-03  TC:S 1.493e-02
+  shear    dx=1/100  BB 9.617e-02  nodal 3.828e-02  bond 3.038e-03  TC:S 6.711e-03
+spurious forces under a uniform strain, max |f| / max |f| (interior > 2 delta ; layer delta..2 delta)
+  BB     xx: 1.98e-14 ; 2.47e-14  xy: 2.94e-14 ; 3.12e-14
+  nodal  xx: 5.98e-04 ; 5.38e-03  xy: 7.50e-04 ; 3.86e-03
+  bond   xx: 5.97e-02 ; 1.49e-01  xy: 5.53e-03 ; 1.39e-01
+  TC:S   xx: 1.46e-14 ; 8.33e-02  xy: 1.61e-14 ; 7.58e-03

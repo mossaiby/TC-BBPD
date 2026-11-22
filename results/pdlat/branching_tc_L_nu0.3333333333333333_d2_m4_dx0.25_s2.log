@@ -1,12 +1,10 @@
 {'variant': 'tc:L@0.3333333333333333', 'd': 2, 'case': 'branching', 'm': 4.0, 'dx': 0.00025, 'seed': 2, 'model': 0, 'prof': 0, 'surf': 0, 'c': np.float64(2.0246119485409057e+20), 'zeta': np.float64(0.005937967105407229), 's0': 0.0016148042749973333, 'lam': 27000000000.0, 'mu': 27000000000.0, 'K': 0.0, 'G': 0.0, 'rho': 2440.0}
-
-libgomp: Affinity not supported on this configuration
-d 2 case 1 model 0 prof 0 surf 0 m 4 dx 0.25 mm nz 1 jitter results/pdlat/branching_tc_L_nu0.3333333333333333_d2_m4_dx0.25_s2_jit.bin: nodes 64000, bonds 2138040 (pre-cut 13548), offsets 68, per-node Q 64000, threads 16, setup 0.4 s
-power iteration: omega_max 1.706382e+07, dt 4.805488e-08 (4.5 s)
-  step 200/958  t=9.6 us  broken=518  wall=13s
-  step 400/958  t=19.2 us  broken=2916  wall=26s
-  step 600/958  t=28.8 us  broken=8132  wall=39s
-  step 800/958  t=38.4 us  broken=13523  wall=51s
-  step 958/958  t=46.0 us  broken=15533  wall=61s
-wrote results/pdlat/branching_tc_L_nu0.3333333333333333_d2_m4_dx0.25_s2.bin, total 65 s
+d 2 case 1 model 0 prof 0 surf 0 m 4 dx 0.25 mm nz 1 jitter results/pdlat/branching_tc_L_nu0.3333333333333333_d2_m4_dx0.25_s2_jit.bin: nodes 64000, bonds 2138040 (pre-cut 13548), offsets 68, per-node Q 64000, threads 16, setup 0.0 s
+power iteration: omega_max 1.706382e+07, dt 4.805488e-08 (0.7 s)
+  step 200/958  t=9.6 us  broken=518  wall=2s
+  step 400/958  t=19.2 us  broken=2916  wall=5s
+  step 600/958  t=28.8 us  broken=8132  wall=7s
+  step 800/958  t=38.4 us  broken=13523  wall=9s
+  step 958/958  t=46.0 us  broken=15533  wall=11s
+wrote results/pdlat/branching_tc_L_nu0.3333333333333333_d2_m4_dx0.25_s2.bin, total 12 s
 wrote results/pdlat/branching_tc_L_nu0.3333333333333333_d2_m4_dx0.25_s2.npz

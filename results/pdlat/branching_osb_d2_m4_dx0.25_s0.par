@@ -23,6 +23,7 @@ sig 12000000.0
 nsnap 3
 out results/pdlat/branching_osb_d2_m4_dx0.25_s0.bin
 jitfile -
+hyb 0
 snap0 2e-05
 snap1 2.8e-05
 snap2 3.6e-05
