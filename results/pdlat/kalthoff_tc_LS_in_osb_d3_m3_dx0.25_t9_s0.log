@@ -1,0 +1,20 @@
+{'variant': 'tc:LS|osb', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 0, 'prof': 0, 'surf': 1, 'c': np.float64(2.1525184475960503e+24), 'zeta': np.float64(0.2539978916786739), 's0': 0.010774954703698074, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 158333333333.33334, 'G': 73076923076.92308, 'rho': 8000.0, 'hyb': 2}
+hybrid 2: TC:S layer nodes 2192160 (19.17% of 11433600)
+d 3 case 0 model 0 prof 0 surf 1 m 3 dx 0.25 mm nz 36 jitter -: nodes 11433600, bonds 975039208 (pre-cut 0), offsets 178, per-node Q 2192160, threads 5, setup 28.0 s
+power iteration: omega_max 2.395858e+07, dt 3.422573e-08 (1643.8 s)
+  step 200/2630  t=6.8 us  broken=0  wall=5263s
+  step 400/2630  t=13.7 us  broken=0  wall=10655s
+  step 600/2630  t=20.5 us  broken=680  wall=16232s
+  step 800/2630  t=27.4 us  broken=60128  wall=21832s
+  step 1000/2630  t=34.2 us  broken=278034  wall=27446s
+  step 1200/2630  t=41.1 us  broken=561566  wall=33057s
+  step 1400/2630  t=47.9 us  broken=845664  wall=38642s
+  step 1600/2630  t=54.8 us  broken=1127054  wall=44114s
+  step 1800/2630  t=61.6 us  broken=1333250  wall=49487s
+  step 2000/2630  t=68.5 us  broken=1494970  wall=54882s
+  step 2200/2630  t=75.3 us  broken=1592618  wall=60304s
+  step 2400/2630  t=82.1 us  broken=1670808  wall=65678s
+  step 2600/2630  t=89.0 us  broken=1676810  wall=71026s
+  step 2630/2630  t=90.0 us  broken=1676932  wall=71827s
+wrote results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.25_t9_s0.bin, total 73498 s
+wrote results/pdlat/kalthoff_tc_LS_in_osb_d3_m3_dx0.25_t9_s0.npz

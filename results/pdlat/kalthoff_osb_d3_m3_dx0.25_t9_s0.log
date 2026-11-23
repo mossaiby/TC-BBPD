@@ -1,0 +1,19 @@
+{'variant': 'osb', 'd': 3, 'case': 'kalthoff', 'm': 3.0, 'dx': 0.00025, 'seed': 0, 'model': 1, 'prof': 0, 'surf': 0, 'c': 0.0, 'zeta': 0.0, 's0': 0.010774954703698074, 'lam': 109615384615.38461, 'mu': 73076923076.92308, 'K': 158333333333.33334, 'G': 73076923076.92308, 'rho': 8000.0}
+d 3 case 0 model 1 prof 0 surf 0 m 3 dx 0.25 mm nz 36 jitter -: nodes 11433600, bonds 975039208 (pre-cut 0), offsets 178, per-node Q 2192160, threads 5, setup 25.4 s
+power iteration: omega_max 2.391804e+07, dt 3.428375e-08 (1443.8 s)
+  step 200/2626  t=6.9 us  broken=0  wall=4661s
+  step 400/2626  t=13.7 us  broken=0  wall=9405s
+  step 600/2626  t=20.6 us  broken=400  wall=14311s
+  step 800/2626  t=27.4 us  broken=65812  wall=19205s
+  step 1000/2626  t=34.3 us  broken=291546  wall=24095s
+  step 1200/2626  t=41.1 us  broken=573474  wall=28993s
+  step 1400/2626  t=48.0 us  broken=855686  wall=33890s
+  step 1600/2626  t=54.9 us  broken=1131982  wall=38752s
+  step 1800/2626  t=61.7 us  broken=1331268  wall=43581s
+  step 2000/2626  t=68.6 us  broken=1488716  wall=48371s
+  step 2200/2626  t=75.4 us  broken=1586636  wall=53167s
+  step 2400/2626  t=82.3 us  broken=1658782  wall=57941s
+  step 2600/2626  t=89.1 us  broken=1660446  wall=62709s
+  step 2626/2626  t=90.0 us  broken=1660510  wall=63331s
+wrote results/pdlat/kalthoff_osb_d3_m3_dx0.25_t9_s0.bin, total 64800 s
+wrote results/pdlat/kalthoff_osb_d3_m3_dx0.25_t9_s0.npz
