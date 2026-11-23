@@ -540,16 +540,16 @@ To verify \eqref{eq:ExactEnergy} we impose homogeneous strains on a free $24\tim
 
 \begin{figure}
 \centering
-\includegraphics[width=\textwidth]{Figures/Example1-NodalEnergy.pdf}
-\caption{Example 1: error of the nodal energy, $W_i/W_{\mathrm{exact}}-1$ with $W_{\mathrm{exact}}=\frac12\beps\cdot\bC\beps$, under homogeneous uniaxial strain (top) and shear (bottom) on a free $24\times16$ plate, $m=3$, $\nu=0.3$ (BB at its fixed $\nu=1/3$). Values below each map: corner and mid-edge nodes.}
-\label{fig:NodalEnergy}
+\includegraphics{Figures/Example1-Geometry}
+\caption{Example 1: (a) the free plate, with every node displaced by the homogeneous strain, $\bu_i=\beps\,\bx_i$; dashed: the plate under uniaxial strain, exaggerated. (b) The patch test, with the axial displacement $u_x=\varepsilon_0x$ prescribed on the grip layers of width $\delta$ (hatched). The strain and the contraction are measured in the middle third.}
+\label{fig:Ex1Sketch}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics{Figures/Example1-Geometry}
-\caption{Example 1: (a) the free plate, with every node displaced by the homogeneous strain, $\bu_i=\beps\,\bx_i$; dashed: the plate under uniaxial strain, exaggerated. (b) The patch test, with the axial displacement $u_x=\varepsilon_0x$ prescribed on the grip layers of width $\delta$ (hatched). The strain and the contraction are measured in the middle third.}
-\label{fig:Ex1Sketch}
+\includegraphics[width=\textwidth]{Figures/Example1-NodalEnergy.pdf}
+\caption{Example 1: error of the nodal energy, $W_i/W_{\mathrm{exact}}-1$ with $W_{\mathrm{exact}}=\frac12\beps\cdot\bC\beps$, under homogeneous uniaxial strain (top) and shear (bottom) on a free $24\times16$ plate, $m=3$, $\nu=0.3$ (BB at its fixed $\nu=1/3$). Values below each map: corner and mid-edge nodes.}
+\label{fig:NodalEnergy}
 \end{figure}
 
 The nodal energy is a property of single nodes. A static patch test shows the effect on the structure (Fig.~\ref{fig:Ex1Sketch}b). A $60\times30$ plate with $m=3$ and free lateral edges is stretched by prescribing the axial displacement $u_x=\varepsilon_0x$, with the applied strain $\varepsilon_0$, on grip layers of width $\delta$. We measure the effective Young's modulus from the reaction and the strain fitted in the middle third, and the effective Poisson's ratio from the contraction there. Table~\ref{table:Patch} shows that the correction reproduces both to $0.05\%$, while without it the surface layer shifts the modulus by 2--7\% and the Poisson's ratio by up to 5\%.
