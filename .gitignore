@@ -13,3 +13,21 @@
 *.npz
 __pycache__/
 *.pyc
+*.bcf
+*.run.xml
+# Compiled solvers and benchmarks (build commands in README.md)
+*.exe
+*.o
+*.obj
+*.exp
+*.lib
+# Binary solver output next to each .npz, and run-state files
+*.bin
+results/rerun/running.flag
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+.venv/
