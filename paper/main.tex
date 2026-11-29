@@ -541,7 +541,7 @@ To verify \eqref{eq:ExactEnergy} we impose homogeneous strains on a free $24\tim
 \begin{figure}
 \centering
 \includegraphics{Figures/Example1-Geometry}
-\caption{Example 1: (a) the free plate, with every node displaced by the homogeneous strain, $\bu_i=\beps\,\bx_i$; dashed: the plate under uniaxial strain, exaggerated. (b) The patch test, with the axial displacement $u_x=\varepsilon_0x$ prescribed on the grip layers of width $\delta$ (hatched). The strain and the contraction are measured in the middle third.}
+\caption{Example 1: (a) the free plate, with every node displaced by the homogeneous strain, $\bu_i=\beps\,\bx_i$; dashed: the plate under uniaxial strain, exaggerated. (b) The patch test, with the axial displacement $u_x=\varepsilon_0x$ prescribed on the grip layers (hatched). The strain and the contraction are measured in the middle third.}
 \label{fig:Ex1Sketch}
 \end{figure}
 
@@ -580,7 +580,7 @@ Benchmarks with clamps and applied loads mix the surface effect with other error
 \begin{figure}
 \centering
 \includegraphics{Figures/Example2-Geometry}
-\caption{Example 2: a strip of thickness $H$, periodic in $x$ with period $L$, whose two free surfaces are its only boundaries. The macroscopic field enters through the periodic jump of $\bu_{\mathrm{exact}}$; the fluctuation $\mathbf{w}$ is periodic. Shaded: the layers of width $\delta$ in which the families are truncated.}
+\caption{Example 2: a strip, periodic in $x$, whose two free surfaces are its only boundaries. The macroscopic field enters through the periodic jump of $\bu_{\mathrm{exact}}$; the fluctuation $\mathbf{w}$ is periodic. Shaded: the layers in which the families are truncated.}
 \label{fig:StripSketch}
 \end{figure}
 
@@ -659,7 +659,7 @@ To test the boundary-layer version of Section~\ref{subsec:Hybrid}, we repeat the
 \begin{figure}
 \centering
 \includegraphics{Figures/Example4-Geometry}
-\caption{Example 4: the periodic strip of Fig.~\ref{fig:StripSketch} with the corrected energy only in the layers of width $\delta$ (shaded), whose families are truncated. The bulk keeps the uncorrected model.}
+\caption{Example 4: the periodic strip of Fig.~\ref{fig:StripSketch} with the corrected energy only in the layers (shaded), whose families are truncated. The bulk keeps the uncorrected model.}
 \label{fig:Ex4Sketch}
 \end{figure}
 
@@ -679,7 +679,7 @@ The strip has straight surfaces aligned with the grid. To test a curved surface 
 \begin{figure}
 \centering
 \includegraphics{Figures/Example5-Geometry}
-\caption{Example 5: the plate $[-4a,4a]^2$ with a hole of radius $a$. The Kirsch displacement of remote tension $\sigma_0$ is prescribed on the outer layer of width $2\delta$ (hatched). The hole is the only free surface. The hoop stress is reported at the hole edge (dot) and along the ligament.}
+\caption{Example 5: the square plate with a circular hole. The Kirsch displacement of remote tension $\sigma_0$ is prescribed on the outer layer (hatched). The hole is the only free surface. The hoop stress is reported at the hole edge (dot) and along the ligament.}
 \label{fig:Ex5Sketch}
 \end{figure}
 
@@ -726,7 +726,7 @@ The first test is the Kalthoff--Winkler experiment \cite{kalthoff1988failure}, w
 \begin{figure}
 \centering
 \includegraphics{Figures/Example6-Geometry}
-\caption{Example 6, dimensions in mm: (a) the Kalthoff--Winkler plate, $9$ thick, with two notches of width $1.5$ and the impact at $v_0$ between them; (b) the branching plate in plane stress, with the pre-crack and the edge traction $\sigma$.}
+\caption{Example 6: (a) the Kalthoff--Winkler plate, with two notches of width $1.5\unit{mm}$ and the impact at $v_0$ between them; (b) the branching plate in plane stress, with the pre-crack and the edge traction $\sigma$.}
 \label{fig:Ex6Sketch}
 \end{figure}
 
@@ -811,7 +811,7 @@ During the preparation of this work the author used generative AI and AI-assiste
 
 \section*{Data availability}
 
-\todo{Code and data availability statement.}
+The solvers, input files, logs and post-processing scripts are available at \url{https://github.com/mossaiby/tc-pd}. The repository also holds the data and scripts of all figures and tables, and one script that reruns every example and rebuilds the paper.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{main}

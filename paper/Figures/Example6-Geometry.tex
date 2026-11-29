@@ -33,29 +33,44 @@
 
 \begin{document}
 \begin{tikzpicture}[x=0.03cm,y=0.03cm]
-  % (a) Kalthoff-Winkler, units mm, origin at the middle of the impact edge
-  \fill[gray!12] (0,-100) rectangle (100,100);
-  \draw (0,-100) rectangle (100,100);
-  \draw[crack] (0,25) -- (50,25) (0,-25) -- (50,-25);
-  \foreach \y in {-15,-5,5,15} \draw[load] (-28,\y) -- (-3,\y);
-  \node[anchor=east,align=right] at (-30,0) {$v_0=$\\$16.5\unit{m/s}$};
-  \draw[dim] (0,-112) -- node[below] {$100$} (100,-112);
-  \draw[dim] (112,-100) -- node[right] {$200$} (112,100);
-  \draw[dim] (62,25) -- node[right] {$50$} (62,-25);
-  \draw[dim] (0,40) -- node[above] {$50$} (50,40);
-  \node at (50,-150) {(a)};
+  % (a) Kalthoff-Winkler in 3D, oblique view, units mm; origin at the middle of the impact edge on the front face
+  \begin{scope}[x={(0.03cm,0cm)},y={(0cm,0.03cm)},z={(0.042cm,0.030cm)}]
+    \fill[gray!12] (0,-100,0) -- (100,-100,0) -- (100,100,0) -- (0,100,0) -- cycle;            % front face
+    \fill[gray!28] (0,100,0) -- (100,100,0) -- (100,100,9) -- (0,100,9) -- cycle;              % top face
+    \fill[gray!20] (100,-100,0) -- (100,-100,9) -- (100,100,9) -- (100,100,0) -- cycle;        % right face
+    \draw (0,-100,0) -- (100,-100,0) -- (100,100,0) -- (0,100,0) -- cycle;
+    \draw (0,100,0) -- (0,100,9) -- (100,100,9) -- (100,-100,9) -- (100,-100,0) (100,100,9) -- (100,100,0);
+    \draw[densely dashed, line width=0.3pt, gray] (0,100,9) -- (0,-100,9) -- (100,-100,9) (0,-100,0) -- (0,-100,9);    % hidden edges
+    % notches through the thickness: front edge, tip line, hidden back edge
+    \draw[crack] (0,25,0) -- (50,25,0) (0,-25,0) -- (50,-25,0);
+    \draw[red!80!black, densely dashed, line width=0.5pt] (0,25,0) -- (0,25,9) -- (50,25,9) -- (50,25,0) (0,-25,0) -- (0,-25,9) -- (50,-25,9) -- (50,-25,0);
+    \foreach \y in {-15,-5,5,15} \draw[load] (-25,\y,0) -- (0,\y,0);
+    \node[anchor=east,align=right] at (-27,0,0) {$v_0=$\\$16.5\unit{m/s}$};
+    \draw[dim] (0,-112,0) -- node[below] {$100\unit{mm}$} (100,-112,0);
+    \draw[ext] (104,-100,9) -- (122,-100,9) (104,100,9) -- (122,100,9);
+    \draw[dim] (118,-100,9) -- node[right] {$200\unit{mm}$} (118,100,9);
+    \draw[ext] (0,104,0) -- (0,118,0) (0,104,9) -- (0,118,9);
+    \draw[dim] (0,114,0) -- node[above left=-1pt] {$9\unit{mm}$} (0,114,9);
+    \draw[dim] (62,25,0) -- node[right] {$50\unit{mm}$} (62,-25,0);
+    \draw[dim] (0,40,0) -- node[above] {$50\unit{mm}$} (50,40,0);
+    % axes
+    \draw[->] (-55,-100,0) -- (-30,-100,0) node[right] {$x$};
+    \draw[->] (-55,-100,0) -- (-55,-75,0) node[above] {$y$};
+    \draw[->] (-55,-100,0) -- (-55,-100,-15) node[below left=-2pt] {$z$};   % toward the viewer: right-handed
+    \node at (50,-150,0) {(a)};
+  \end{scope}
   % (b) branching, origin at the middle of the left edge
-  \begin{scope}[xshift=6.8cm,yshift=0.5cm,x=0.05cm,y=0.05cm]
+  \begin{scope}[xshift=7.6cm,yshift=0.5cm,x=0.05cm,y=0.05cm]
     \fill[gray!12] (0,-20) rectangle (100,20);
     \draw (0,-20) rectangle (100,20);
     \draw[crack] (0,0) -- (50,0);
-    \foreach \x in {0,5,...,100} {\draw[load] (\x,21) -- (\x,33); \draw[load] (\x,-21) -- (\x,-33);}
+    \foreach \x in {0,5,...,100} {\draw[load] (\x,20) -- (\x,33); \draw[load] (\x,-20) -- (\x,-33);}
     \draw[loadline] (0,33) -- (100,33) (0,-33) -- (100,-33);
     \node[anchor=west] at (102,33) {$\sigma=12\unit{MPa}$};
     \node[anchor=west] at (102,-33) {$\sigma$};
-    \draw[dim] (0,-40) -- node[below] {$100$} (100,-40);
-    \draw[dim] (-6,-20) -- node[left] {$40$} (-6,20);
-    \draw[dim] (0,5) -- node[above] {$50$} (50,5);
+    \draw[dim] (0,-40) -- node[below] {$100\unit{mm}$} (100,-40);
+    \draw[dim] (-6,-20) -- node[left] {$40\unit{mm}$} (-6,20);
+    \draw[dim] (0,5) -- node[above] {$50\unit{mm}$} (50,5);
     \node at (50,-100) {(b)};
   \end{scope}
 \end{tikzpicture}
