@@ -33,30 +33,32 @@
 
 \begin{document}
 \begin{tikzpicture}[x=0.03cm,y=0.03cm]
-  % (a) Kalthoff-Winkler in 3D, oblique view, units mm; origin at the middle of the impact edge on the front face
-  \begin{scope}[x={(0.03cm,0cm)},y={(0cm,0.03cm)},z={(0.042cm,0.030cm)}]
+  % (a) Kalthoff-Winkler in 3D, oblique view from the front left, so the impact face (x = 0) is visible;
+  % units mm; origin at the middle of the impact edge on the front face; depth z (0..9) recedes to the upper left
+  \begin{scope}[x={(0.03cm,0cm)},y={(0cm,0.03cm)},z={(-0.042cm,0.030cm)}]
     \fill[gray!12] (0,-100,0) -- (100,-100,0) -- (100,100,0) -- (0,100,0) -- cycle;            % front face
     \fill[gray!28] (0,100,0) -- (100,100,0) -- (100,100,9) -- (0,100,9) -- cycle;              % top face
-    \fill[gray!20] (100,-100,0) -- (100,-100,9) -- (100,100,9) -- (100,100,0) -- cycle;        % right face
+    \fill[gray!20] (0,-100,0) -- (0,-100,9) -- (0,100,9) -- (0,100,0) -- cycle;                % left (impact) face
     \draw (0,-100,0) -- (100,-100,0) -- (100,100,0) -- (0,100,0) -- cycle;
-    \draw (0,100,0) -- (0,100,9) -- (100,100,9) -- (100,-100,9) -- (100,-100,0) (100,100,9) -- (100,100,0);
-    \draw[densely dashed, line width=0.3pt, gray] (0,100,9) -- (0,-100,9) -- (100,-100,9) (0,-100,0) -- (0,-100,9);    % hidden edges
-    % notches through the thickness: front edge, tip line, hidden back edge
-    \draw[crack] (0,25,0) -- (50,25,0) (0,-25,0) -- (50,-25,0);
-    \draw[red!80!black, densely dashed, line width=0.5pt] (0,25,0) -- (0,25,9) -- (50,25,9) -- (50,25,0) (0,-25,0) -- (0,-25,9) -- (50,-25,9) -- (50,-25,0);
-    \foreach \y in {-15,-5,5,15} \draw[load] (-25,\y,0) -- (0,\y,0);
-    \node[anchor=east,align=right] at (-27,0,0) {$v_0=$\\$16.5\unit{m/s}$};
+    \draw (0,-100,0) -- (0,-100,9) -- (0,100,9) -- (100,100,9) -- (100,100,0) (0,100,9) -- (0,100,0);
+    \draw[densely dashed, line width=0.3pt, gray] (0,-100,9) -- (100,-100,9) -- (100,100,9) (100,-100,0) -- (100,-100,9);    % hidden edges
+    % notches through the thickness: front edge and mouth on the impact face, hidden back edge and tip line
+    \draw[crack] (0,25,9) -- (0,25,0) -- (50,25,0) (0,-25,9) -- (0,-25,0) -- (50,-25,0);
+    \draw[red!80!black, densely dashed, line width=0.5pt] (0,25,9) -- (50,25,9) -- (50,25,0) (0,-25,9) -- (50,-25,9) -- (50,-25,0);
+    % impact arrows hit the middle of the impact face (z = 4.5)
+    \foreach \y in {-15,-5,5,15} \draw[load, >={Stealth[length=1.3mm]}] (-25,\y,4.5) -- (0,\y,4.5);
+    \node[anchor=east,align=right] at (-27,0,4.5) {$v_0=$\\$16.5\unit{m/s}$};
     \draw[dim] (0,-112,0) -- node[below] {$100\unit{mm}$} (100,-112,0);
-    \draw[ext] (104,-100,9) -- (122,-100,9) (104,100,9) -- (122,100,9);
-    \draw[dim] (118,-100,9) -- node[right] {$200\unit{mm}$} (118,100,9);
-    \draw[ext] (0,104,0) -- (0,118,0) (0,104,9) -- (0,118,9);
-    \draw[dim] (0,114,0) -- node[above left=-1pt] {$9\unit{mm}$} (0,114,9);
-    \draw[dim] (62,25,0) -- node[right] {$50\unit{mm}$} (62,-25,0);
+    \draw[ext] (104,-100,0) -- (122,-100,0) (104,100,0) -- (122,100,0);
+    \draw[dim] (118,-100,0) -- node[right] {$200\unit{mm}$} (118,100,0);
+    \draw[ext] (100,104,0) -- (100,118,0) (100,104,9) -- (100,118,9);
+    \draw[dim] (100,114,0) -- node[above right=-1pt] {$9\unit{mm}$} (100,114,9);
+    \draw[dim] (25,25,0) -- node[right] {$50\unit{mm}$} (25,-25,0);   % notch spacing, midway along the notches
     \draw[dim] (0,40,0) -- node[above] {$50\unit{mm}$} (50,40,0);
-    % axes
+    % axes: x right, y up, z toward the viewer (right-handed)
     \draw[->] (-55,-100,0) -- (-30,-100,0) node[right] {$x$};
     \draw[->] (-55,-100,0) -- (-55,-75,0) node[above] {$y$};
-    \draw[->] (-55,-100,0) -- (-55,-100,-15) node[below left=-2pt] {$z$};   % toward the viewer: right-handed
+    \draw[->] (-55,-100,0) -- (-55,-100,-15) node[below right=-2pt] {$z$};
     \node at (50,-150,0) {(a)};
   \end{scope}
   % (b) branching, origin at the middle of the left edge
