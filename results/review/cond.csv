@@ -1,0 +1,10 @@
+case,class,count,cond_min,cond_max,lmin_ratio_min
+2D box,bulk,180,2.0766e+00,2.0766e+00,1.0000e+00
+2D box,edge,168,2.0412e+00,2.4964e+00,5.0000e-01
+2D box,corner,36,2.0855e+00,8.2341e+00,1.0084e-01
+3D box,bulk,512,2.5290e+00,2.5290e+00,1.0000e+00
+3D box,face,1152,2.6899e+00,3.2109e+00,5.0000e-01
+3D box,edge,864,2.7568e+00,1.0940e+01,9.5714e-02
+3D box,corner,216,2.6629e+00,1.2125e+01,6.4851e-02
+irregular cloud, hole, a/dx=20,interior,19580,2.0014e+00,2.6095e+00,nan
+irregular cloud, hole, a/dx=20,truncated,478,2.0270e+00,3.3445e+00,nan

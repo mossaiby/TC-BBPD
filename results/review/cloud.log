@@ -1,0 +1,55 @@
+Plate with a hole on irregular clouds (one random node per cell, Voronoi volumes), nu = 1/3, m = 4
+  a/dx= 10 seed 1 N=  6086 BB:L         u error   1.098%  max nodal energy error 5.49e+01%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 10 seed 1 N=  6086 BB:L+Ritter  u error   1.031%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 10 seed 1 N=  6086 OSB          u error   1.006%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 10 seed 1 N=  6086 BB+TC:S      u error   0.697%  layer  4.9%  max cond(M_i) 2.7
+  a/dx= 10 seed 1 N=  6086 OSB+TC:S     u error   0.716%  layer  4.9%  max cond(M_i) 2.7
+  a/dx= 10 seed 1 N=  6086 TC:S         u error   0.721%  max nodal energy error 1.33e-13%  layer 100.0%  max cond(M_i) 2.7
+  a/dx= 10 seed 2 N=  6078 BB:L         u error   1.119%  max nodal energy error 5.47e+01%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 10 seed 2 N=  6078 BB:L+Ritter  u error   0.971%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 10 seed 2 N=  6078 OSB          u error   0.961%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 10 seed 2 N=  6078 BB+TC:S      u error   0.702%  layer  4.9%  max cond(M_i) 2.7
+  a/dx= 10 seed 2 N=  6078 OSB+TC:S     u error   0.724%  layer  4.9%  max cond(M_i) 2.7
+  a/dx= 10 seed 2 N=  6078 TC:S         u error   0.719%  max nodal energy error 1.22e-13%  layer 100.0%  max cond(M_i) 2.7
+  a/dx= 10 seed 3 N=  6088 BB:L         u error   1.162%  max nodal energy error 5.41e+01%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 10 seed 3 N=  6088 BB:L+Ritter  u error   2.427%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 10 seed 3 N=  6088 OSB          u error   0.957%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 10 seed 3 N=  6088 BB+TC:S      u error   0.740%  layer  5.1%  max cond(M_i) 2.8
+  a/dx= 10 seed 3 N=  6088 OSB+TC:S     u error   0.748%  layer  5.1%  max cond(M_i) 2.8
+  a/dx= 10 seed 3 N=  6088 TC:S         u error   0.750%  max nodal energy error 1.44e-13%  layer 100.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 1 N= 24342 BB:L         u error   0.582%  max nodal energy error 5.50e+01%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 1 N= 24342 BB:L+Ritter  u error   0.400%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 1 N= 24342 OSB          u error   0.555%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 1 N= 24342 BB+TC:S      u error   0.249%  layer  2.3%  max cond(M_i) 2.8
+  a/dx= 20 seed 1 N= 24342 OSB+TC:S     u error   0.262%  layer  2.3%  max cond(M_i) 2.8
+  a/dx= 20 seed 1 N= 24342 TC:S         u error   0.256%  max nodal energy error 1.78e-13%  layer 100.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 2 N= 24335 BB:L         u error   0.565%  max nodal energy error 5.40e+01%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 2 N= 24335 BB:L+Ritter  u error   0.403%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 2 N= 24335 OSB          u error   0.560%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 2 N= 24335 BB+TC:S      u error   0.248%  layer  2.2%  max cond(M_i) 2.8
+  a/dx= 20 seed 2 N= 24335 OSB+TC:S     u error   0.267%  layer  2.2%  max cond(M_i) 2.8
+  a/dx= 20 seed 2 N= 24335 TC:S         u error   0.259%  max nodal energy error 1.44e-13%  layer 100.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 3 N= 24338 BB:L         u error   0.570%  max nodal energy error 5.62e+01%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 3 N= 24338 BB:L+Ritter  u error   0.424%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 3 N= 24338 OSB          u error   0.553%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 20 seed 3 N= 24338 BB+TC:S      u error   0.253%  layer  2.2%  max cond(M_i) 2.8
+  a/dx= 20 seed 3 N= 24338 OSB+TC:S     u error   0.271%  layer  2.2%  max cond(M_i) 2.8
+  a/dx= 20 seed 3 N= 24338 TC:S         u error   0.265%  max nodal energy error 1.78e-13%  layer 100.0%  max cond(M_i) 2.8
+  a/dx= 30 seed 1 N= 54773 BB:L         u error   0.381%  max nodal energy error 5.61e+01%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 30 seed 1 N= 54773 BB:L+Ritter  u error   0.250%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 30 seed 1 N= 54773 OSB          u error   0.406%  layer  0.0%  max cond(M_i) 2.7
+  a/dx= 30 seed 1 N= 54773 BB+TC:S      u error   0.143%  layer  1.5%  max cond(M_i) 2.7
+  a/dx= 30 seed 1 N= 54773 OSB+TC:S     u error   0.154%  layer  1.5%  max cond(M_i) 2.7
+  a/dx= 30 seed 1 N= 54773 TC:S         u error   0.144%  max nodal energy error 2.33e-13%  layer 100.0%  max cond(M_i) 2.7
+  a/dx= 30 seed 2 N= 54765 BB:L         u error   0.376%  max nodal energy error 5.51e+01%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 30 seed 2 N= 54765 BB:L+Ritter  u error   0.259%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 30 seed 2 N= 54765 OSB          u error   0.420%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 30 seed 2 N= 54765 BB+TC:S      u error   0.142%  layer  1.5%  max cond(M_i) 2.8
+  a/dx= 30 seed 2 N= 54765 OSB+TC:S     u error   0.147%  layer  1.5%  max cond(M_i) 2.8
+  a/dx= 30 seed 2 N= 54765 TC:S         u error   0.141%  max nodal energy error 2.33e-13%  layer 100.0%  max cond(M_i) 2.8
+  a/dx= 30 seed 3 N= 54779 BB:L         u error   0.392%  max nodal energy error 5.47e+01%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 30 seed 3 N= 54779 BB:L+Ritter  u error   0.242%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 30 seed 3 N= 54779 OSB          u error   0.399%  layer  0.0%  max cond(M_i) 2.8
+  a/dx= 30 seed 3 N= 54779 BB+TC:S      u error   0.147%  layer  1.5%  max cond(M_i) 2.8
+  a/dx= 30 seed 3 N= 54779 OSB+TC:S     u error   0.153%  layer  1.5%  max cond(M_i) 2.8
+  a/dx= 30 seed 3 N= 54779 TC:S         u error   0.144%  max nodal energy error 2.66e-13%  layer 100.0%  max cond(M_i) 2.8

@@ -85,6 +85,13 @@ A.~Shojaei, G.~Ongaro, A.~Hermann, S.~A. Silling, P.~Trovalusci, C.~J. Cyron,
 \newblock \href {https://doi.org/10.1002/nme.70385}
   {\path{doi:10.1002/nme.70385}}.
 
+\bibitem{ritter2022energetically}
+J.~Ritter, S.~Shegufta, P.~Steinmann, M.~Zaiser, An energetically consistent
+  surface correction method for bond-based peridynamics, Forces in Mechanics 9
+  (2022) 100132.
+\newblock \href {https://doi.org/10.1016/j.finmec.2022.100132}
+  {\path{doi:10.1016/j.finmec.2022.100132}}.
+
 \bibitem{gerstle2007peridynamic}
 W.~Gerstle, N.~Sau, S.~Silling, Peridynamic modeling of concrete structures,
   Nuclear Engineering and Design 237~(12-13) (2007) 1250--1258.
@@ -111,6 +118,12 @@ W.-J. Li, Q.-Z. Zhu, Y.-L. Du, J.-F. Shao, An extended bond-based peridynamic
   106099.
 \newblock \href {https://doi.org/10.1016/j.ijrmms.2025.106099}
   {\path{doi:10.1016/j.ijrmms.2025.106099}}.
+
+\bibitem{guan2024unified}
+J.~Guan, L.~Guo, A unified bond-based peridynamic model without limitation of
+  {Poisson's} ratio, Applied Mathematical Modelling 128 (2024) 609--629.
+\newblock \href {https://doi.org/10.1016/j.apm.2024.01.015}
+  {\path{doi:10.1016/j.apm.2024.01.015}}.
 
 \bibitem{seleson2014improved}
 P.~Seleson, Improved one-point quadrature algorithms for two-dimensional

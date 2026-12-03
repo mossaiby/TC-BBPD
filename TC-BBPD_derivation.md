@@ -1013,3 +1013,72 @@ Serially and on 1–2 threads the old kernels stay fastest (store-once serially,
   - a dynamic $\kappa$ for the mixed-mode criterion (§9.3);
   - a quantitative anisotropic fracture benchmark (§11.1);
   - adaptive coupling with eigenstrains (§12.3).
+
+## 13. Revision: finite deformation, general energy, damage proof, review comparisons
+
+### 13.1 Finite deformation and a general strain-energy function (`finite_strain.py`)
+
+With the Green bond strain $s^{\rm G}=(|\boldsymbol\xi+\boldsymbol\eta|^2-\xi^2)/(2\xi^2)$, a homogeneous $\mathbf F$ gives $s^{\rm G}=\mathbf n\cdot\mathbf E\,\mathbf n=\boldsymbol\phi\cdot\mathbf E$ exactly, $\mathbf E=\tfrac12(\mathbf F^{\mathsf T}\mathbf F-\mathbf I)$. The whole linear argument (§8.1, §8.3) carries over with $\mathbf E$ for $\boldsymbol\varepsilon$, so the nodal energy is the St Venant–Kirchhoff energy at every node. More generally
+
+$$
+W_i=\tfrac14\sum_j w_{ij}\gamma_{ij}^2+\Psi(\tilde{\mathbf E}_i)
+=\tfrac14\sum_j w_{ij}s_{ij}^2-\tfrac14\mathbf S_i\cdot\mathbf M_i^{-1}\mathbf S_i+\Psi(\mathbf M_i^{-1}\mathbf S_i),
+$$
+
+$$
+\mathbf f_{ij}=c\,g\,\beta\,V_iV_j\,[s^{\rm G}_{ij}+\boldsymbol\phi_{ij}\cdot(\mathbf q_i+\mathbf q_j)]\,(\boldsymbol\xi+\boldsymbol\eta)/\xi,\qquad
+\mathbf q_i=\mathbf M_i^{-1}\boldsymbol\Sigma(\tilde{\mathbf E}_i)-\tfrac12\tilde{\mathbf E}_i ,
+$$
+
+with $\boldsymbol\Sigma=\partial\Psi/\partial\mathbf E$ (2nd Piola–Kirchhoff, Mandel). Quadratic $\Psi$ gives $\mathbf q_i=\mathbf Q_i\mathbf S_i$.
+
+Checks (free boxes 14×10 and 9×8×7, m = 3): nodal energy = Ψ(E) to 1e-13 for SVK and compressible neo-Hooke at |F − I| up to 0.3; with the exact stretch λ − 1 the nodal energy is off by O(strain) (3–5 % at 0.05, 33–50 % at 0.3); objectivity 1e-14; forces vs central differences 1e-9.
+
+Periodic strip under finite uniaxial stretch (SVK target, ν = 0.3, m = 4, H/dx = 100): energy error −0.040 % at λ = 1.001 and −0.037 % at λ = 1.3 with the Green strain; −0.12 → −20 % with λ − 1; −0.14 → −24 % linearised (`results/surface/strip_finite.csv`).
+
+### 13.2 Non-negativity under any damage without invertibility
+
+With fixed $\mathbf Q_i$ and intact set $\mathcal A_i$:
+$W_i=\tfrac14[\sum_{\mathcal A}w s^2-\mathbf S\cdot\mathbf M^{-1}\mathbf S]+\tfrac12\mathbf S\cdot\mathbf M^{-1}\mathbf C\mathbf M^{-1}\mathbf S$.
+Cauchy–Schwarz with $\mathbf y=\mathbf M^{-1}\mathbf S$: $\mathbf S\cdot\mathbf y\le(\sum_{\mathcal A}ws^2)^{1/2}(\mathbf y\cdot\mathbf M^{a}\mathbf y)^{1/2}\le(\sum_{\mathcal A}ws^2)^{1/2}(\mathbf y\cdot\mathbf M\mathbf y)^{1/2}$, so the bracket is ≥ 0. $W_i=0$ iff all intact stretches vanish: the null space is that of BB on the same intact bonds. Checked: 30–90 % random breakage and x-bonds only on half a box (rank $\mathbf M^a$ = 1): min $W_i\ge0$; stiffness null-space dimension equal to BB's (73 in 2D, 454 in 3D damaged; 3 and 6 intact).
+
+Rank condition: $\mathbf M_i$ invertible unless all bond directions lie on one cone $\mathbf n\cdot\mathbf A\mathbf n=0$; 3 directions in 2D, 6 in general position in 3D. cond($\mathbf M_i$), m = 3 lattice: 2.08 bulk / ≤ 2.50 edge / ≤ 8.23 corner (2D); 2.53 / ≤ 3.21 face / ≤ 10.9 edge / ≤ 12.1 corner (3D); λmin ≥ 6.5 % of bulk. Irregular cloud: ≤ 3.34 (`review_runs.py cond`).
+
+### 13.3 General profile
+
+ζ does not depend on g; $\mu^{\rm BB}=\tfrac{\pi}{8}\int c g\xi^2d\xi$ (2D), $\tfrac{2\pi}{15}\int cg\xi^3d\xi$ (3D). Critical state: $\int A\,dz=\pi\int cg\xi^4$ (3D), $2\int cg\xi^3$ (2D). ρ (`rho_general.py`, mpmath): constant 0.304232804 (= 115/378) 3D, 0.304052154 2D; parabolic 0.299689200 (= 3857/12870 to 12 digits) 3D, 0.297772007 2D.
+
+### 13.4 Review comparisons (`review_runs.py`, `ritter_nodal.py`, results in `results/review/`)
+
+- **Ritter et al. (2022)** half-bond factor $(\delta/d)^{3}$ (2D, constant profile), d = ray distance to the surface. Free plate (Example 1): outermost row stays −50 % (uniaxial) / −52 % (shear), worst corner −65 / −76 %; no bonds exist in the lost directions. Strip n = 200: BB −1.83/−2.65 → −1.66/−2.14 (perifit convention); BB:L −0.475/−1.418 → −0.300/−0.905. Hole a/dx = 30: BB:L 0.450 → 0.251 % (TC:S 0.104 %), edge hoop 3.19 (exact 2.886, fit 2.738). Irregular cloud: unstable gains (one a/dx = 10 cloud: 1.16 → 2.43 %).
+- **ν = 0.49 plane strain** (ν' = 0.961). The L calibration ties c to C11 and locks in bending (TC:S +15 % at H/dx = 25). c from μ (`c_from_mu`) fixes it: −1.06 → −0.033 % over H/dx 25–200; tension −0.004 %.
+- **Orthotropic strip** (E2/E1 = 0.1, θ = 0–90°): TC:S stiffness error −0.034 to −0.002 % at H/dx = 200, first order.
+- **Irregular clouds** (one random node per cell, Voronoi volumes): nodal energy of TC:S exact to 1e-13; see `results/review/cloud.csv`.
+
+### 13.5 General bond kernel (`general_kernel.py`)
+
+BB with a general pair potential of the deformed length, written in the Green bond strain (|ξ+η| = ξ√(1+2s), so any length kernel is a function of s): $W_i^{\rm BB}=\tfrac12\sum_j\pi_{ij}(s_{ij})$, linear kernel $\pi=\tfrac12 w s^2$, PMB with exact stretch $\pi=\tfrac12 w(\sqrt{1+2s}-1)^2$.
+
+Fit as before with fixed reference weights: $\tilde{\mathbf E}_i=\mathbf M_i^{-1}\mathbf S_i$, $a_{ij}=\boldsymbol\phi_{ij}\cdot\tilde{\mathbf E}_i$, $\gamma_{ij}=s_{ij}-a_{ij}$ (any positive fixed weights work; exactness needs only that an affine $s$ is fitted exactly). Corrected energy, $\mathcal A$ intact, $\mathcal B$ broken:
+
+$$
+W_i=\tfrac12\sum_{\mathcal A}D_{ij}(s_{ij},a_{ij})+\tfrac12\sum_{\mathcal B}\pi_{ij}(a_{ij})+\Psi(\tilde{\mathbf E}_i),\qquad
+D(s,a)=\pi(s)-\pi(a)-\pi'(a)(s-a).
+$$
+
+- Homogeneous F, intact: $\gamma=0$, $\tilde{\mathbf E}=\mathbf E$, $W_i=\Psi(\mathbf E)$ at every node, whatever the kernel.
+- Linear kernel: identical to the paper's $\tfrac14\sum_{\mathcal A}ws^2+\tfrac12\mathbf S\cdot\mathbf Q\mathbf S$, also under damage, by the identity
+  $W_i=\tfrac14\sum_{\mathcal A}w\gamma^2+\tfrac14\sum_{\mathcal B}w a^2+\tfrac12\tilde{\mathbf E}\cdot\mathbf C\tilde{\mathbf E}$
+  (uses $\sum_{\mathcal A}w\gamma\boldsymbol\phi=(\mathbf M-\mathbf M^a)\tilde{\mathbf E}$). Three non-negative terms: a second, shorter proof of §13.2.
+- Convex π ≥ 0 and Ψ ≥ 0: every term ≥ 0 (Bregman divergence), so $W_i\ge0$ under any deformation and any damage, with no inverse of $\mathbf M^a$.
+- Force: $\partial W_i/\partial s_{ij}=\tfrac12[\pi'_{ij}(s_{ij})-\pi'_{ij}(a_{ij})]+w_{ij}\boldsymbol\phi_{ij}\cdot\mathbf q_i$,
+  $\mathbf q_i=\mathbf M_i^{-1}\big[\boldsymbol\Sigma(\tilde{\mathbf E}_i)-\tfrac12\sum_{\mathcal A}\pi''_{ij}(a_{ij})\gamma_{ij}\boldsymbol\phi_{ij}+\tfrac12\sum_{\mathcal B}\pi'_{ij}(a_{ij})\boldsymbol\phi_{ij}\big]$;
+  bond force $=(\partial W_i/\partial s+\partial W_j/\partial s)(\boldsymbol\xi+\boldsymbol\eta)/\xi^2$, central, equal and opposite. Linear kernel, intact: $\mathbf q_i=\mathbf Q_i\mathbf S_i$.
+- Simpler alternative $W_i=\tfrac12\sum_{\mathcal A}\pi(s)-\tfrac12\sum_{\mathcal H}\pi(a)+\Psi$ (BB minus the reference-family BB energy of the fitted strain, plus Ψ): also exact and also equal to the paper for the linear kernel, but its non-affine part contains $\tfrac12\sum\pi'(a)\gamma$, which vanishes only for a quadratic π, so no positivity proof. No failure seen: random damage gives min $W_i$ = 0, and Hessians at uniaxial pre-stretch 0.1–0.3 match the Bregman form to 3 digits.
+
+Checks (12×9 free plate, m = 3, kernels linear / PMB exact stretch / quartic $s^2/2+2s^4$, SVK and neo-Hooke): nodal energy = Ψ(E) to 4e-15 at |F − I| ≤ 0.3 (BB alone 79–90 % off at the worst node); linear kernel = paper to 1e-17 intact and 50 % broken; forces vs central differences ≤ 1.1e-9; min $W_i$ ≥ 0 over 200 random deformations with 0–90 % damage. Domain: π'(s) → −∞ as s → −1/2 for PMB, so no finite convex extension exists. Regularized: below s_c = −3/8 (half length) π is replaced by its 2nd-order Taylor polynomial at s_c (convex, C², defined for all s). Checked with 90 fitted strains below s_c: W_i ≥ 0, forces vs central differences 5e-10.
+
+### 13.6 Cloud and ν = 0.49 hole results (box, `results/review/cloud.csv`, `nu49.csv`)
+
+Cloud hole, mean of 3 seeds, a/dx = 10/20/30 [%]: BB:L 1.13/0.572/0.383; BB:L+Ritter 1.48 (0.97–2.43)/0.409/0.250; OSB 0.975/0.556/0.408; BB+TC:S 0.713/0.250/0.144; OSB+TC:S 0.729/0.267/0.151; TC:S 0.730/0.260/0.143. Layer 4.9/2.3/1.5 %. BB+TC:S ≈ TC:S on clouds (on grids TC:S is clearly best). Max nodal energy error near the hole: TC:S ≤ 3e-15, BB:L 54–56 %.
+ν = 0.49 hole (plane strain), a/dx = 10/20/30 [%]: OSB 1.49/0.765/0.564; OSB+TC:S 0.723/0.147/0.061; OSB+TC:S_μ 0.519/0.178/0.093; TC:S 2.35/0.771/0.399; TC:S_μ 0.515/0.157/0.065.

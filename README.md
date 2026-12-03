@@ -14,6 +14,9 @@ TC-BBPD is a bond-based-like peridynamic model. The force in a bond also depends
 | `dyn_tcbbpd.py`, `dyn3d.py`, `kw3d.c` | Earlier Python dynamics solvers and the first compiled 3D Kalthoff–Winkler solver |
 | `surface_*.py`, `hybrid.py`, `bar1d.py` | Static examples 1–5: nodal energy, patch test, periodic strip, perifit benchmarks, hybrids, plate with a hole |
 | `bench_cost.c`, `bench_gpu.cu`, `run_omp_scaling.sh` | CPU (serial and OpenMP) and GPU cost benchmarks |
+| `finite_strain.py`, `rho_general.py` | Finite-deformation and general strain-energy form with checks and the finite-stretch strip; fracture factor rho for any profile |
+| `general_kernel.py` | Correction for a general (non-quadratic) bond kernel: exact nodal energy, equality with the linear model under damage, forces, non-negativity |
+| `review_runs.py`, `ritter_nodal.py`, `aniso3d_check.py` | Revision runs: Ritter et al.'s bond factors, nu = 0.49, irregular point clouds, orthotropic strip and 3D orthotropic nodal check, condition numbers (`results/review/`) |
 | `ana_*.py`, `paper_figdata.py` | Post-processing: tables and figure data from the solver output |
 | `run_all_paper.sh` | Reruns everything behind the paper and rebuilds it (see below) |
 | `results/` | Logs, parameter files, tables and CSVs of all runs |

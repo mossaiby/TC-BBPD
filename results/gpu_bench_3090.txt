@@ -1,0 +1,63 @@
+ 16:32:38 up 14 days, 23:44,  3 users,  load average: 6.11, 6.52, 3.69
+utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz]
+0 %, 24 MiB, 210 MHz
+2D L=1000 m=3 nodes=1000000 bonds=27928036 (ELL width 28) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.23  OSB    0.56  TC    0.63 ms | OSB/BB 2.45  TC/BB 2.75  TC/OSB 1.12 | bonds/s (TC) 4.46e+10 | check vs host double 3.1e-07 3.2e-07 2.9e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.33 (0.26)  0.25: 0.43 (0.50)  0.50: 0.52 (0.73)  0.75: 0.61 (0.96)  1.00: 0.69 (1.16)  | check at 1: 2.9e-07
+   GPU double: BB    4.60  OSB    8.64  TC   11.44 ms | OSB/BB 1.88  TC/BB 2.49  TC/OSB 1.32 | bonds/s (TC) 2.45e+09 | check vs host double 3.0e-13 3.5e-13 3.0e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 5.31 (0.10)  0.25: 6.82 (0.33)  0.50: 8.37 (0.55)  0.75: 9.91 (0.78)  1.00: 11.54 (1.01)  | check at 1: 3.0e-13
+2D L=1000 m=4 nodes=1000000 bonds=47840108 (ELL width 48) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.41  OSB    1.02  TC    1.18 ms | OSB/BB 2.51  TC/BB 2.90  TC/OSB 1.15 | bonds/s (TC) 4.08e+10 | check vs host double 3.7e-07 3.5e-07 3.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.56 (0.20)  0.25: 0.74 (0.43)  0.50: 0.91 (0.65)  0.75: 1.07 (0.86)  1.00: 1.21 (1.04)  | check at 1: 3.5e-07
+   GPU double: BB    7.92  OSB   14.80  TC   19.68 ms | OSB/BB 1.87  TC/BB 2.48  TC/OSB 1.33 | bonds/s (TC) 2.44e+09 | check vs host double 3.5e-13 4.0e-13 3.5e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 9.12 (0.10)  0.25: 11.76 (0.33)  0.50: 14.42 (0.55)  0.75: 17.07 (0.78)  1.00: 19.69 (1.00)  | check at 1: 3.5e-13
+3D L=60 m=3 nodes=216000 bonds=24866488 (ELL width 122) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.32  OSB    0.77  TC    1.06 ms | OSB/BB 2.40  TC/BB 3.30  TC/OSB 1.37 | bonds/s (TC) 2.48e+10 | check vs host double 5.5e-07 5.5e-07 5.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.40 (0.10)  0.25: 0.56 (0.33)  0.50: 0.73 (0.55)  0.75: 0.93 (0.82)  1.00: 1.04 (0.97)  | check at 1: 5.5e-07
+   GPU double: BB    4.91  OSB    9.07  TC   12.91 ms | OSB/BB 1.85  TC/BB 2.63  TC/OSB 1.42 | bonds/s (TC) 2.04e+09 | check vs host double 2.7e-13 2.8e-13 2.7e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 5.59 (0.08)  0.25: 7.61 (0.34)  0.50: 9.41 (0.56)  0.75: 11.22 (0.79)  1.00: 12.92 (1.00)  | check at 1: 2.7e-13
+3D L=40 m=4 nodes=64000 bonds=14655904 (ELL width 256) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.20  OSB    0.45  TC    0.56 ms | OSB/BB 2.19  TC/BB 2.72  TC/OSB 1.24 | bonds/s (TC) 2.95e+10 | check vs host double 7.4e-07 7.9e-07 9.9e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.26 (0.16)  0.25: 0.48 (0.79)  0.50: 0.51 (0.87)  0.75: 0.54 (0.95)  1.00: 0.57 (1.05)  | check at 1: 9.9e-07
+   GPU double: BB    3.06  OSB    5.64  TC    8.03 ms | OSB/BB 1.84  TC/BB 2.62  TC/OSB 1.42 | bonds/s (TC) 2.04e+09 | check vs host double 2.9e-13 3.0e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 3.47 (0.08)  0.25: 4.98 (0.39)  0.50: 6.50 (0.69)  0.75: 7.36 (0.86)  1.00: 8.03 (1.00)  | check at 1: 2.9e-13
+2D L=1000 m=3 nodes=1000000 bonds=27928036 (ELL width 28) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.23  OSB    0.56  TC    0.64 ms | OSB/BB 2.45  TC/BB 2.78  TC/OSB 1.13 | bonds/s (TC) 4.40e+10 | check vs host double 3.1e-07 3.2e-07 2.9e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.33 (0.25)  0.25: 0.43 (0.49)  0.50: 0.52 (0.72)  0.75: 0.62 (0.95)  1.00: 0.70 (1.15)  | check at 1: 2.9e-07
+   GPU double: BB    4.64  OSB    8.71  TC   11.53 ms | OSB/BB 1.88  TC/BB 2.49  TC/OSB 1.32 | bonds/s (TC) 2.43e+09 | check vs host double 3.0e-13 3.5e-13 3.0e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 5.35 (0.10)  0.25: 6.88 (0.33)  0.50: 8.43 (0.55)  0.75: 9.99 (0.78)  1.00: 11.59 (1.01)  | check at 1: 3.0e-13
+2D L=1000 m=4 nodes=1000000 bonds=47840108 (ELL width 48) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.41  OSB    1.01  TC    1.19 ms | OSB/BB 2.49  TC/BB 2.92  TC/OSB 1.17 | bonds/s (TC) 4.04e+10 | check vs host double 3.7e-07 3.5e-07 3.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.57 (0.21)  0.25: 0.74 (0.42)  0.50: 0.91 (0.64)  0.75: 1.09 (0.87)  1.00: 1.22 (1.04)  | check at 1: 3.5e-07
+   GPU double: BB    7.97  OSB   14.89  TC   19.80 ms | OSB/BB 1.87  TC/BB 2.48  TC/OSB 1.33 | bonds/s (TC) 2.42e+09 | check vs host double 3.5e-13 4.0e-13 3.5e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 9.17 (0.10)  0.25: 11.82 (0.33)  0.50: 14.49 (0.55)  0.75: 17.15 (0.78)  1.00: 19.81 (1.00)  | check at 1: 3.5e-13
+3D L=60 m=3 nodes=216000 bonds=24866488 (ELL width 122) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.32  OSB    0.78  TC    1.05 ms | OSB/BB 2.44  TC/BB 3.29  TC/OSB 1.35 | bonds/s (TC) 2.52e+10 | check vs host double 5.5e-07 5.5e-07 5.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.40 (0.11)  0.25: 0.57 (0.34)  0.50: 0.73 (0.57)  0.75: 0.93 (0.84)  1.00: 1.05 (1.01)  | check at 1: 5.5e-07
+   GPU double: BB    4.94  OSB    9.14  TC   13.05 ms | OSB/BB 1.85  TC/BB 2.64  TC/OSB 1.43 | bonds/s (TC) 2.02e+09 | check vs host double 2.7e-13 2.8e-13 2.7e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 5.62 (0.08)  0.25: 7.68 (0.34)  0.50: 9.48 (0.56)  0.75: 11.31 (0.79)  1.00: 13.07 (1.00)  | check at 1: 2.7e-13
+3D L=40 m=4 nodes=64000 bonds=14655904 (ELL width 256) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.20  OSB    0.45  TC    0.56 ms | OSB/BB 2.20  TC/BB 2.77  TC/OSB 1.26 | bonds/s (TC) 2.92e+10 | check vs host double 7.4e-07 7.9e-07 9.9e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.27 (0.17)  0.25: 0.49 (0.80)  0.50: 0.53 (0.92)  0.75: 0.55 (0.97)  1.00: 0.58 (1.05)  | check at 1: 9.9e-07
+   GPU double: BB    3.09  OSB    5.68  TC    8.09 ms | OSB/BB 1.84  TC/BB 2.62  TC/OSB 1.42 | bonds/s (TC) 2.02e+09 | check vs host double 2.9e-13 3.0e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 3.49 (0.08)  0.25: 5.02 (0.39)  0.50: 6.55 (0.69)  0.75: 7.42 (0.86)  1.00: 8.10 (1.00)  | check at 1: 2.9e-13
+2D L=1000 m=3 nodes=1000000 bonds=27928036 (ELL width 28) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.23  OSB    0.56  TC    0.63 ms | OSB/BB 2.45  TC/BB 2.74  TC/OSB 1.12 | bonds/s (TC) 4.45e+10 | check vs host double 3.1e-07 3.2e-07 2.9e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.32 (0.22)  0.25: 0.43 (0.50)  0.50: 0.52 (0.74)  0.75: 0.62 (0.97)  1.00: 0.70 (1.19)  | check at 1: 2.9e-07
+   GPU double: BB    4.67  OSB    8.77  TC   11.61 ms | OSB/BB 1.88  TC/BB 2.49  TC/OSB 1.32 | bonds/s (TC) 2.41e+09 | check vs host double 3.0e-13 3.5e-13 3.0e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 5.38 (0.10)  0.25: 6.93 (0.33)  0.50: 8.50 (0.55)  0.75: 10.06 (0.78)  1.00: 11.62 (1.00)  | check at 1: 3.0e-13
+2D L=1000 m=4 nodes=1000000 bonds=47840108 (ELL width 48) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.41  OSB    1.02  TC    1.13 ms | OSB/BB 2.52  TC/BB 2.77  TC/OSB 1.10 | bonds/s (TC) 4.26e+10 | check vs host double 3.7e-07 3.5e-07 3.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.57 (0.22)  0.25: 0.74 (0.47)  0.50: 0.92 (0.71)  0.75: 1.09 (0.94)  1.00: 1.23 (1.14)  | check at 1: 3.5e-07
+   GPU double: BB    8.03  OSB   15.00  TC   19.95 ms | OSB/BB 1.87  TC/BB 2.49  TC/OSB 1.33 | bonds/s (TC) 2.41e+09 | check vs host double 3.5e-13 4.0e-13 3.5e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 9.23 (0.10)  0.25: 11.90 (0.32)  0.50: 14.58 (0.55)  0.75: 17.28 (0.78)  1.00: 19.96 (1.00)  | check at 1: 3.5e-13
+3D L=60 m=3 nodes=216000 bonds=24866488 (ELL width 122) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.32  OSB    0.77  TC    1.04 ms | OSB/BB 2.41  TC/BB 3.24  TC/OSB 1.34 | bonds/s (TC) 2.55e+10 | check vs host double 5.5e-07 5.5e-07 5.5e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.40 (0.11)  0.25: 0.57 (0.35)  0.50: 0.74 (0.58)  0.75: 0.95 (0.87)  1.00: 1.06 (1.04)  | check at 1: 5.5e-07
+   GPU double: BB    4.97  OSB    9.17  TC   13.05 ms | OSB/BB 1.85  TC/BB 2.63  TC/OSB 1.42 | bonds/s (TC) 2.02e+09 | check vs host double 2.7e-13 2.8e-13 2.7e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 5.63 (0.08)  0.25: 7.71 (0.34)  0.50: 9.50 (0.56)  0.75: 11.35 (0.79)  1.00: 13.11 (1.01)  | check at 1: 2.7e-13
+3D L=40 m=4 nodes=64000 bonds=14655904 (ELL width 256) on NVIDIA GeForce RTX 3090
+   GPU float : BB    0.20  OSB    0.45  TC    0.56 ms | OSB/BB 2.18  TC/BB 2.74  TC/OSB 1.25 | bonds/s (TC) 2.93e+10 | check vs host double 7.4e-07 7.9e-07 9.9e-07
+   GPU float  adaptive TC, ms (TC-BB share) by active fraction:  0.00: 0.27 (0.17)  0.25: 0.49 (0.81)  0.50: 0.52 (0.90)  0.75: 0.55 (0.97)  1.00: 0.59 (1.07)  | check at 1: 9.9e-07
+   GPU double: BB    3.09  OSB    5.70  TC    8.11 ms | OSB/BB 1.84  TC/BB 2.62  TC/OSB 1.42 | bonds/s (TC) 2.02e+09 | check vs host double 2.9e-13 3.0e-13 2.9e-13
+   GPU double adaptive TC, ms (TC-BB share) by active fraction:  0.00: 3.50 (0.08)  0.25: 5.03 (0.39)  0.50: 6.57 (0.69)  0.75: 7.43 (0.86)  1.00: 8.03 (0.98)  | check at 1: 2.9e-13

@@ -68,7 +68,7 @@
 \address[ui]{Department of Civil Engineering, University of Isfahan, 81744-73441 Isfahan, Iran}
 
 \begin{abstract}
-Near a free surface, a peridynamic node loses part of its family, and the material there responds too softly. This surface effect does not vanish under grid refinement. The corrections in use rescale bonds or nodes by scalar factors. Such factors cannot make the energy of a truncated family exact for every homogeneous strain at once. In bond-based peridynamics, a second limitation is the fixed Poisson's ratio. In this paper, we add to the bond-based energy of each node a quadratic term in the node's weighted stretch tensor, with a per-node symmetric matrix. An exact identity splits the resulting nodal energy into two parts. The first is the energy of a least-squares strain fitted to the bond stretches; the second is a bond-based penalty on the non-affine rest. We choose the matrix in closed form from the node's own family. At every node, interior, surface or corner, this gives two properties. First, the nodal energy is exact for every homogeneous strain. Second, the elasticity tensor is free, so any Poisson's ratio, and also anisotropic elasticity, can be represented. The matrix of each node follows from its reference family alone, so no global system is solved. The forces stay central and pairwise in direction, the model is variational, and the energy remains positive semi-definite for any family shape and any pattern of broken bonds. In the bulk, the correction reduces to a coupling of each bond to the bonds transverse to it. We test the method on nodal energies, patch tests and a periodic strip whose only boundaries are free surfaces. Further tests are the benchmarks of a recent weight-based correction, a plate with a circular hole, and dynamic fracture in two and three dimensions. On the clean strip test the stiffness error of the correction is about a hundred times smaller than that of bond-based peridynamics, with or without optimized nodal weights. Applying it only to the nodes with truncated families, around a bond-based or ordinary state-based bulk, keeps most of this accuracy. On a GPU, the extra cost of the correction then scales with the fraction of corrected nodes.
+Near a free surface, a peridynamic node loses part of its family, and the material there responds too softly. This surface effect does not vanish under grid refinement. The corrections in use rescale bonds or nodes by scalar factors. Nodal factors cannot make the energy of a truncated family exact for every homogeneous strain at once. Bond factors derived for the continuum are only approximate on a grid. In bond-based peridynamics, a second limitation is the fixed Poisson's ratio. In this paper, we add to the bond-based energy of each node a quadratic term in the node's weighted stretch tensor, with a per-node symmetric matrix. An exact identity splits the resulting nodal energy into two parts. The first is the energy of a least-squares strain fitted to the bond stretches; the second is a bond-based penalty on the non-affine rest. We choose the matrix in closed form from the node's own family. At every node, interior, surface or corner, this gives two properties. First, the nodal energy is exact for every homogeneous small strain. Second, the elasticity tensor is free, so any Poisson's ratio, and also anisotropic elasticity, can be represented. With the Green strain of the bonds, the nodal energy is also exact for finite homogeneous deformations, for any strain-energy function of the fitted strain. The matrix of each node follows from its reference family alone, so no global system is solved and no surface geometry is needed. The forces stay central and pairwise in direction, and the model is variational. With the quadratic energy and a positive definite elasticity tensor, the energy stays non-negative under any pattern of broken bonds, and its zero-energy modes are those of bond-based peridynamics on the same bonds. In the bulk, the correction reduces to a coupling of each bond to the bonds transverse to it. We test the method on nodal energies, patch tests and a periodic strip whose only boundaries are free surfaces. Further tests are the benchmarks of two recent corrections, a plate with a circular hole on regular and irregular grids, and dynamic fracture in two and three dimensions. On the clean strip test the tensile stiffness error of the correction is about a hundred times smaller than that of bond-based peridynamics, and the bending error about forty times smaller. Optimized nodal weights do not reduce the error of bond-based peridynamics there. Applying it only to the nodes with truncated families, around a bond-based or ordinary state-based bulk, keeps most of this accuracy. On a GPU, the extra cost of the correction then scales with the fraction of corrected nodes.
 \end{abstract}
 
 \begin{keyword}
@@ -87,13 +87,13 @@ Peridynamics (PD) is a nonlocal reformulation of continuum mechanics in which ma
 
 The constants of a PD model are calibrated so that the strain energy density of a point with a full family equals that of classical elasticity. A point within a distance $\delta$ of a free surface has a truncated family. It stores less energy for the same strain, so the material near the surface is too soft. This \emph{surface effect} is confined to a layer of width $\delta$. In a grid of spacing $\Delta x$ with a fixed ratio $m=\delta/\Delta x$, however, it changes the effective stiffness of thin parts and the stresses near notches and holes. The error does not vanish under grid refinement \cite{le2018surface,macek2007peridynamics}.
 
-Several corrections are in use. Le and Bobaru \cite{le2018surface} reviewed and compared the main ones. These are the energy method, the force-normalization method, the volume method, and the position-aware linear solid (PALS) of Mitchell et al. \cite{mitchell2015position}. The first two scale the micromodulus of each bond by a factor computed from the energy or the force of a node under a test deformation. PALS fits influence functions so that a state-based node reproduces given moments. Scabbia et al. \cite{scabbia2021novel} extend the body with fictitious nodes whose displacements are extrapolated from the interior. Shojaei et al. \cite{shojaei2026surface} recently computed optimized correction weights from the geometry alone and released them in the \emph{perifit} Python package. Their nodal weights are combined into bond factors $(w_i+w_j)/2$.
+Several corrections are in use. Le and Bobaru \cite{le2018surface} reviewed and compared the main ones. These are the energy method, the force-normalization method, the volume method, and the position-aware linear solid (PALS) of Mitchell et al. \cite{mitchell2015position}. The first two scale the micromodulus of each bond by a factor computed from the energy or the force of a node under a test deformation. PALS fits influence functions so that a state-based node reproduces given moments. Scabbia et al. \cite{scabbia2021novel} extend the body with fictitious nodes whose displacements are extrapolated from the interior. Shojaei et al. \cite{shojaei2026surface} recently computed optimized correction weights from the geometry alone and released them in the \emph{perifit} Python package. Their nodal weights are combined into bond factors $(w_i+w_j)/2$. Ritter et al. \cite{ritter2022energetically} scale each bond in the family of a point by a factor that depends on the bond direction. The factor follows from the distance to the surface along the bond. It makes the energy of the truncated continuum horizon exact for every affine deformation.
 
-These corrections share a structure. They multiply bonds or nodes by scalar factors. A truncated family, however, is softer in some directions than in others: a node on a straight edge loses bonds normal to the edge but few parallel to it. A single factor per node cannot correct several independent moduli at once, so the energy of the node is exact for the test deformation and wrong for others. Factors per bond would have enough freedom to match all moments. Neighbouring nodes share bonds, however, so such factors are coupled and must be fitted globally. A second shared feature is that the corrections are built on BB. Its Poisson's ratio is fixed at $1/4$ in 3D and 2D plane strain and at $1/3$ in 2D plane stress. Several models free the Poisson's ratio while keeping central bonds. Examples use bond rotations \cite{gerstle2007peridynamic,zhu2017peridynamic}, double-bond energies \cite{scabbia2024general}, or a bond transverse deformation computed from a local strain \cite{li2025extended}. None of them treats the surface.
+These corrections share a structure. They multiply bonds or nodes by scalar factors. A truncated family, however, is softer in some directions than in others: a node on a straight edge loses bonds normal to the edge but few parallel to it. A single factor per node cannot correct several independent moduli at once, so the energy of the node is exact for the test deformation and wrong for others. Factors per bond have more freedom. If one factor serves both end nodes of a bond, neighbouring factors are coupled and must be fitted globally. Ritter et al. avoid this coupling by giving each end of a bond its own factor, computed from the surface geometry. Their factors are derived for the continuum horizon, however. On a grid they are approximate. A node on the outermost row has no bonds toward the surface, and its inward bonds get a factor of one. Its energy then stays about half of the exact value (Example~1). Moreover, any sum of scalar bond terms has an elasticity tensor that obeys the Cauchy relations. A second shared feature is therefore that the corrections are built on BB. Its Poisson's ratio is fixed at $1/4$ in 3D and 2D plane strain and at $1/3$ in 2D plane stress. Several models free the Poisson's ratio while keeping central bonds. Examples use bond rotations \cite{gerstle2007peridynamic,zhu2017peridynamic}, double-bond energies \cite{scabbia2024general}, or a bond transverse deformation computed from a local strain \cite{li2025extended}. Guan and Guo \cite{guan2024unified} split the bond force into a dilatational part, computed from a nodal mean strain, and a distortional part. With normal bond forces only, they reach the full range $-1<\nu\le\frac12$. To our knowledge, none of these models corrects the surface effect. The present correction adds an exact energy at truncated families, any positive definite elasticity tensor, and a non-negative energy under any bond breakage.
 
-In this paper we propose a correction that addresses both points. To the BB energy of each node we add a quadratic term in the node's weighted stretch tensor, with a symmetric matrix $\bQ_i$ per node. We show that the nodal energy then splits exactly into the energy of a least-squares strain and a BB penalty on the non-affine part of the stretches. Let $\bM_i$ be the second moment of node $i$'s family. The closed form $\bQ_i=\bM_i^{-1}(\bC-\tfrac12\bM_i)\bM_i^{-1}$ makes the nodal energy exact for every homogeneous strain at every node, for any positive-definite elasticity tensor $\bC$. Exact nodal energy and a free Poisson's ratio are therefore obtained by one local, precomputed tensor per node. The correction is exact by construction: no global system is solved, and no weights are fitted. We prove that the energy stays positive semi-definite for any family shape and under any bond damage. We also show that in the bulk the correction becomes a coupling of each bond to the bonds transverse to it. This coupling is a member of the double-bond class of Scabbia et al. \cite{scabbia2024general} with a rotation-invariant kernel. Because the correction is node-wise, it can also be applied only to the nodes whose families are truncated, around an unchanged BB or ordinary state-based (OSB) bulk.
+In this paper we propose a correction that addresses both points. To the BB energy of each node we add a quadratic term in the node's weighted stretch tensor, with a symmetric matrix $\bQ_i$ per node. We show that the nodal energy then splits exactly into the energy of a least-squares strain and a BB penalty on the non-affine part of the stretches. Let $\bM_i$ be the second moment of node $i$'s family. The closed form $\bQ_i=\bM_i^{-1}(\bC-\tfrac12\bM_i)\bM_i^{-1}$ makes the nodal energy exact for every homogeneous strain at every node, for any positive-definite elasticity tensor $\bC$. Exact nodal energy and a free Poisson's ratio are therefore obtained by one local, precomputed tensor per node. The correction is exact by construction: no global system is solved, no weights are fitted, and no description of the surface is needed. With the Green strain of the bonds in place of their stretch, the same matrix makes the nodal energy exact for finite homogeneous deformations. The quadratic energy of the fitted strain can then be replaced by any strain-energy function. We prove that the energy stays non-negative under any pattern of broken bonds, and that its zero-energy modes are those of BB with the same intact bonds. We also show that in the bulk the correction becomes a coupling of each bond to the bonds transverse to it. This coupling is a member of the double-bond class of Scabbia et al. \cite{scabbia2024general} with a rotation-invariant kernel. Because the correction is node-wise, it can also be applied only to the nodes whose families are truncated, around an unchanged BB or ordinary state-based (OSB) bulk.
 
-We compare the method with perifit's nodal weights \cite{shojaei2026surface} on perifit's own benchmarks and on a periodic strip whose only boundaries are free surfaces. The strip removes the clamps, point loads and boundary volumes that, as we show, decide the ranking on benchmarks with ends. We then test the boundary-layer version on the strip and on a plate with a circular hole. Finally, we apply the corrected model to two dynamic fracture problems: the Kalthoff--Winkler impact in 3D and crack branching in 2D.
+We compare the method with perifit's nodal weights \cite{shojaei2026surface} and with the bond factors of Ritter et al. \cite{ritter2022energetically}. The tests are perifit's own benchmarks and a periodic strip whose only boundaries are free surfaces. The strip removes the clamps, point loads and boundary volumes that, as we show, decide the ranking on benchmarks with ends. On the strip we also test an orthotropic material, a nearly incompressible one and finite stretch. We then test the boundary-layer version on the strip and on a plate with a circular hole, also on irregular point clouds. Finally, we apply the corrected model to two dynamic fracture problems: the Kalthoff--Winkler impact in 3D and crack branching in 2D.
 
 The rest of the paper is organized as follows. Section~\ref{sec:BB} recalls the BB and OSB models and the surface effect. Section~\ref{sec:Method} introduces the correction and proves its properties. Section~\ref{sec:Implementation} describes the discretization, the algorithm and the boundary-layer version. Section~\ref{sec:Examples} presents the numerical examples, Section~\ref{sec:Limitations} discusses limitations, and Section~\ref{sec:Conclusions} concludes the paper.
 
@@ -334,7 +334,7 @@ where $\bphi_{ij}$ is the vector of \eqref{eq:Mandel} for bond $ij$. The matrix 
 
 Equation~\eqref{eq:BBHomogeneous} shows both limitations of BB. In the bulk, $\bM_i$ of a full isotropic family has the structure of an isotropic fourth moment. Its two Lam\'e constants are then equal, whatever $c$ and $g$ are. This gives the fixed Poisson's ratios of Section~\ref{subsec:PD}. At a surface node, terms of $\bM_i$ are missing, and they are missing unevenly. On an edge normal to the $y$ axis, the lost bonds are mostly those nearly normal to the edge. The diagonal term $M_{22}$ of the normal direction then drops much more than the term $M_{11}$ along the edge. The node is too soft, and softer in some directions than in others.
 
-A correction that multiplies all bonds of a node by one factor scales $\bM_i$ as a whole. It can match one component, or the energy of one test strain, but not the full matrix. Separate factors for each bond can match all components of $\bM_i$. The factors of bonds shared by neighbouring nodes are coupled, however, and this leads to a global least-squares problem. Neither approach changes the fixed Poisson's ratio. The correction below acts on the energy of the node instead of on its bonds.
+A correction that multiplies all bonds of a node by one factor scales $\bM_i$ as a whole. It can match one component, or the energy of one test strain, but not the full matrix. Separate factors for each bond have more freedom. If a factor is shared by the two end nodes, the factors of neighbouring nodes are coupled, and this leads to a global least-squares problem. A factor for each end of a bond keeps the problem local \cite{ritter2022energetically}. It still needs a positive solution. At a corner whole directions are lost, and scaling the remaining bonds cannot restore them. In every case $\bM_i$ remains a sum of terms $\bphi_{ij}\otimes\bphi_{ij}$. Its elasticity tensor is then fully symmetric and obeys the Cauchy relations, so the Poisson's ratio stays fixed. The correction below acts on the energy of the node instead of on its bonds.
 
 
 \section{A per-node tensor correction}\label{sec:Method}
@@ -363,7 +363,7 @@ To see what $\bQ_i$ does, we split the stretches of a node into an affine part a
   \tilde\beps_i=\bM_i^{-1}\bS_i,\qquad \gamma_{ij}=s_{ij}-\bphi_{ij}\cdot\tilde\beps_i,\qquad \sum_{j\in\mathscr{H}_i}w_{ij}\,\gamma_{ij}\,\bphi_{ij}=\mathbf{0},
 \end{equation}
 %
-where $\gamma_{ij}$ is the non-affine part of the stretch and the last relation is the orthogonality of the least-squares residual. We assume that $\bM_i$ is invertible, which holds when the family is not degenerate (in 2D, bonds in at least three directions).
+where $\gamma_{ij}$ is the non-affine part of the stretch and the last relation is the orthogonality of the least-squares residual. We assume that $\bM_i$ of the reference family is invertible; Section~\ref{subsec:Stability} gives the condition.
 
 Insert $s_{ij}=\bphi_{ij}\cdot\tilde\beps_i+\gamma_{ij}$ into the first term of \eqref{eq:W}. The cross term $2\,\tilde\beps_i\cdot\sum_jw_{ij}\gamma_{ij}\bphi_{ij}$ vanishes by \eqref{eq:LSStrain}, so $\sum_jw_{ij}s_{ij}^2=\tilde\beps_i\cdot\bM_i\tilde\beps_i+\sum_jw_{ij}\gamma_{ij}^2$. In the second term, $\bS_i=\bM_i\tilde\beps_i$ gives $\bS_i\cdot\bQ_i\bS_i=\tilde\beps_i\cdot\bM_i\bQ_i\bM_i\tilde\beps_i$. Adding the two terms shows that, for any symmetric $\bQ_i$ and any bond stretches, the energy~\eqref{eq:W} is exactly:
 %
@@ -389,7 +389,7 @@ With this $\bQ_i$, every node with an invertible $\bM_i$, whether interior, surf
 %
 Indeed, a homogeneous strain gives $\gamma_{ij}=0$ and $\tilde\beps_i=\beps$ in \eqref{eq:Decomposition}, and $\bC_i=\bC$ by construction. Nothing in this argument restricts $\bC$ beyond symmetry and positive definiteness, so it holds for any Poisson's ratio of an isotropic material, and for anisotropic materials as well.
 
-Exact nodal energy and a free Poisson's ratio are thus the same statement. In both, $\bQ_i$ supplies the difference between the target tensor and the BB tensor $\frac12\bM_i$ of the node's actual family. In the bulk this difference is the change of Poisson's ratio; at a surface it also contains the missing part of the family. The correction is local: $\bQ_i$ depends only on the reference family of node $i$, and computing it needs one inverse of an $N_s\times N_s$ matrix per node. Equation~\eqref{eq:ExactEnergy} concerns homogeneous strain. A non-homogeneous field also activates the penalty term, whose weight is not corrected; we return to this in Section~\ref{sec:Limitations}.
+Exact nodal energy and a free Poisson's ratio are thus the same statement. In both, $\bQ_i$ supplies the difference between the target tensor and the BB tensor $\frac12\bM_i$ of the node's actual family. In the bulk this difference is the change of Poisson's ratio; at a surface it also contains the missing part of the family. The correction is local: $\bQ_i$ depends only on the reference family of node $i$, and computing it needs one inverse of an $N_s\times N_s$ matrix per node. Equation~\eqref{eq:ExactEnergy} concerns homogeneous small strain; Section~\ref{subsec:Finite} extends it to finite deformation. A non-homogeneous field also activates the penalty term, whose weight is not corrected; we return to this in Section~\ref{sec:Limitations}.
 
 \subsection{Forces and balance laws}\label{subsec:Forces}
 
@@ -401,19 +401,79 @@ The forces follow from the total energy $\mathcal{W}=\sum_iV_iW_i$. The stretch 
 %
 for nodes of equal volume, and with the obvious volume weights otherwise. The force acts along the deformed bond and $\bff_{ji}=-\bff_{ij}$, so linear and angular momentum are balanced. Formally the model is an ordinary state-based model \cite{silling2007peridynamic}, since $\bq_i$ depends on the whole family, but each interaction remains a central pair force. The bond force is the BB force with the stretch replaced by $s+\bphi\cdot(\bq_i+\bq_j)$; the correction enters only through one $N_s$-vector per node.
 
-\subsection{Stability, also under damage}\label{subsec:Stability}
+\subsection{Finite deformation and other strain-energy functions}\label{subsec:Finite}
 
-Let $\bC$ be positive definite and $\bQ_i$ be given by \eqref{eq:Q}. Then the nodal energy is non-negative, $W_i\ge0$, for every deformation of the family. It vanishes only for rigid motions of a non-degenerate family. Both terms of \eqref{eq:Decomposition} are non-negative, the first because $w_{ij}>0$ and the second because $\bC_i=\bC$. The energy vanishes only if $\tilde\beps_i=\mathbf{0}$ and all $\gamma_{ij}=0$, that is, if all stretches vanish.
-
-The same holds when some bonds of the family are broken and $\bQ_i$ is kept at its reference value. Let $\bM_i^{a}$ be the second moment of the intact (active) bonds, and assume it is invertible. Applying the decomposition~\eqref{eq:Decomposition} to the intact bonds with the fixed $\bQ_i$, the nodal tensor is $\bC_i^a=\frac12\bM_i^a+\bM_i^a\bQ_i\bM_i^a$. It is congruent to:
+The exact energy~\eqref{eq:ExactEnergy} rests on one property of the linearized stretch: under a homogeneous strain it equals the normal strain $\bphi\cdot\beps$ of the bond. Under a finite homogeneous deformation with gradient $\mathbf{F}$, the exact stretch $\|\mathbf{F}\bn\|-1$ is not linear in any strain tensor. The Green strain of the bond is:
 %
-\begin{equation}\label{eq:DamagedTensor}
-  \frac12(\bM_i^a)^{-1}+\bQ_i=\frac12\left[(\bM_i^a)^{-1}-\bM_i^{-1}\right]+\bM_i^{-1}\bC\bM_i^{-1}.
+\begin{equation}\label{eq:GreenStrain}
+  s_{ij}^{\mathrm{G}}=\frac{\|\bxi_{ij}+\boldeta_{ij}\|^2-\xi_{ij}^2}{2\,\xi_{ij}^2}.
 \end{equation}
 %
-Here $\mathbf{A}\preceq\mathbf{B}$ means that $\mathbf{B}-\mathbf{A}$ is positive semi-definite. Since $\bM_i^a\preceq\bM_i$, we have $(\bM_i^a)^{-1}\succeq\bM_i^{-1}$, so both parts are positive semi-definite and $W_i\ge0$.
+Under a homogeneous deformation it equals $\bn\cdot\mathbf{E}\,\bn=\bphi\cdot\mathbf{E}$ exactly, where $\mathbf{E}=\frac12(\mathbf{F}^{\mathsf T}\mathbf{F}-\bI)$ is the Green--Lagrange strain. It is invariant under rigid rotations and reduces to the linearized stretch for small displacements. With $s^{\mathrm{G}}_{ij}$ in place of $s_{ij}$, every step of Sections~\ref{subsec:CorrectedEnergy}--\ref{subsec:Exact} holds with $\mathbf{E}$ in place of $\beps$. The nodal energy~\eqref{eq:W} is then the St Venant--Kirchhoff energy $\frac12\mathbf{E}\cdot\bC\,\mathbf{E}$ at every node, for every homogeneous deformation.
 
-This result holds for any family shape and any profile, so it covers surfaces, corners, jittered grids and crack faces. For an explicit dynamic analysis it means that the corrected model has no zero-energy modes beyond rigid motions and that breaking bonds cannot make it unstable. A correction that recomputed $\bQ_i$ from the damaged family would not have the second property: the formula~\eqref{eq:Q} with a nearly singular $\bM_i^a$ produces large entries.
+The decomposition also admits other strain-energy functions. We replace the quadratic energy of the fitted strain in \eqref{eq:Decomposition} by a function $\Psi$:
+%
+\begin{equation}\label{eq:WGeneral}
+  W_i=\frac14\sum_{j\in\mathscr{H}_i}w_{ij}\,\gamma_{ij}^2+\Psi\big(\tilde{\mathbf{E}}_i\big),\qquad
+  \tilde{\mathbf{E}}_i=\bM_i^{-1}\bS_i,
+\end{equation}
+%
+with $\bS_i$ and $\gamma_{ij}$ formed from the Green strains. With $\Psi=\frac12\tilde{\mathbf{E}}\cdot\bC\,\tilde{\mathbf{E}}$ this is \eqref{eq:W} with \eqref{eq:Q}. For any $\Psi$, a homogeneous deformation gives $\gamma_{ij}=0$ and $\tilde{\mathbf{E}}_i=\mathbf{E}$, so every node stores exactly $\Psi(\mathbf{E})$. Differentiating the total energy gives the bond force:
+%
+\begin{equation}\label{eq:ForceGeneral}
+  \bff_{ij}=c\,g(r_{ij})\,\beta_{ij}\,V_iV_j\left[s^{\mathrm{G}}_{ij}+\bphi_{ij}\cdot\left(\bq_i+\bq_j\right)\right]\frac{\bxi_{ij}+\boldeta_{ij}}{\xi_{ij}},\qquad
+  \bq_i=\bM_i^{-1}\boldsymbol{\Sigma}\big(\tilde{\mathbf{E}}_i\big)-\frac12\tilde{\mathbf{E}}_i,
+\end{equation}
+%
+where $\boldsymbol{\Sigma}=\partial\Psi/\partial\mathbf{E}$ is the second Piola--Kirchhoff stress in Mandel form. For the quadratic $\Psi$, $\bq_i=\bQ_i\bS_i$, and \eqref{eq:ForceGeneral} reduces to \eqref{eq:Force} for small displacements. The force acts along the deformed bond and is equal and opposite on the two nodes, so both momentum balances hold.
+
+The bond kernel need not be quadratic either. A pair potential of the deformed bond length is a function of the Green strain, since $\|\bxi+\boldeta\|=\xi\sqrt{1+2s^{\mathrm{G}}}$. A general bond-based model then stores $W_i^{\mathrm{BB}}=\frac12\sum_j\pi_{ij}(s_{ij})$. The linear kernel is $\pi_{ij}=\frac12w_{ij}s^2$. The PMB model with the exact stretch has $\pi_{ij}=\frac12w_{ij}\big(\sqrt{1+2s}-1\big)^2$. We keep the fit $\tilde{\mathbf{E}}_i=\bM_i^{-1}\bS_i$ with the fixed weights $w_{ij}$, and write $a_{ij}=\bphi_{ij}\cdot\tilde{\mathbf{E}}_i$ for the affine part of the bond strain. With $\mathscr{A}_i$ and $\mathscr{B}_i$ the intact and broken bonds of node $i$, the corrected energy is:
+%
+\begin{equation}\label{eq:WKernel}
+  W_i=\frac12\sum_{j\in\mathscr{A}_i}D_{ij}\left(s_{ij},a_{ij}\right)+\frac12\sum_{j\in\mathscr{B}_i}\pi_{ij}\left(a_{ij}\right)+\Psi\big(\tilde{\mathbf{E}}_i\big),\qquad
+  D_{ij}(s,a)=\pi_{ij}(s)-\pi_{ij}(a)-\pi_{ij}'(a)\,(s-a).
+\end{equation}
+%
+Here $D_{ij}$ is the Bregman divergence of the kernel, the height of $\pi_{ij}$ above its tangent at $a$. A homogeneous deformation of an intact family gives $s_{ij}=a_{ij}$, so every node stores exactly $\Psi(\mathbf{E})$, whatever the kernel. For the linear kernel, $D_{ij}=\frac12w_{ij}\gamma_{ij}^2$. Using $\sum_{\mathscr{A}_i}w_{ij}\gamma_{ij}\bphi_{ij}=\sum_{\mathscr{B}_i}w_{ij}a_{ij}\bphi_{ij}$, one finds that \eqref{eq:WKernel} is then identical to \eqref{eq:W} with \eqref{eq:Q}, also under damage:
+%
+\begin{equation}\label{eq:WLinearDamaged}
+  W_i=\frac14\sum_{j\in\mathscr{A}_i}w_{ij}\,\gamma_{ij}^2+\frac14\sum_{j\in\mathscr{B}_i}w_{ij}\,a_{ij}^2+\frac12\,\tilde{\mathbf{E}}_i\cdot\bC\,\tilde{\mathbf{E}}_i .
+\end{equation}
+%
+For a convex kernel with $\pi_{ij}\ge0$ and $\Psi\ge0$, every term of \eqref{eq:WKernel} is non-negative, under any deformation and any set of broken bonds. The bond force follows as before, with:
+%
+\begin{equation}\label{eq:ForceKernel}
+\begin{gathered}
+  \frac{\partial W_i}{\partial s_{ij}}=\frac12\left[\pi_{ij}'(s_{ij})-\pi_{ij}'(a_{ij})\right]+w_{ij}\,\bphi_{ij}\cdot\bq_i,\\
+  \bq_i=\bM_i^{-1}\Big[\boldsymbol{\Sigma}\big(\tilde{\mathbf{E}}_i\big)-\frac12\sum_{j\in\mathscr{A}_i}\pi_{ij}''(a_{ij})\,\gamma_{ij}\,\bphi_{ij}+\frac12\sum_{j\in\mathscr{B}_i}\pi_{ij}'(a_{ij})\,\bphi_{ij}\Big],
+\end{gathered}
+\end{equation}
+%
+and $\partial s^{\mathrm{G}}_{ij}/\partial\bu_j=(\bxi_{ij}+\boldeta_{ij})/\xi_{ij}^2$. For the linear kernel and an intact family, $\bq_i=\bQ_i\bS_i$ again. A simpler choice subtracts from $W_i^{\mathrm{BB}}$ the bond-based energy of the fitted strain and adds $\Psi$. It is also exact, but its non-affine part contains $\frac12\sum_j\pi_{ij}'(a_{ij})\gamma_{ij}$. This term vanishes only for a quadratic kernel, so its sign is not controlled. A length kernel is defined only for $s>-1/2$, and the fitted strain $a_{ij}$ can leave this range under extreme non-affine compression. A finite convex extension does not always exist: for PMB, $\pi_{ij}'(s)\to-\infty$ as $s\to-1/2$. We therefore regularize the kernel below $s_c=-3/8$, where the bond has half its length. There $\pi_{ij}$ is replaced by its second-order Taylor polynomial at $s_c$. The result is convex, twice differentiable and defined for every $s$. It differs from PMB only for bonds compressed below half their length.
+
+We checked these statements on free boxes with $m=3$, of $14\times10$ nodes in 2D and $9\times8\times7$ nodes in 3D. Random homogeneous deformations with $\|\mathbf{F}-\bI\|$ up to $0.3$ were imposed. Every node, corners included, then stores the St Venant--Kirchhoff or the compressible neo-Hookean energy to $10^{-13}$. With the exact stretch $\|\mathbf{F}\bn\|-1$ instead of the Green strain, the nodal energy differs from both by an amount of the order of the strain. The exact stretch is harmless inside a kernel, however. On a free 2D box of $12\times9$ nodes, the energy~\eqref{eq:WKernel} with the linear, regularized PMB and quartic kernels is exact to $10^{-14}$. It matches \eqref{eq:W} for the linear kernel, with or without broken bonds. It also stayed non-negative over 200 random deformations with up to 90\% of the bonds broken. The forces agree with central differences of the energy to $10^{-9}$, and the energy is invariant under a finite rotation to $10^{-14}$. Example~2 applies the Green strain to a strip under finite stretch. The other examples use the linearized stretch, and Example~6 the exact stretch.
+
+\subsection{Stability, also under damage}\label{subsec:Stability}
+
+Let $\bC$ be positive definite and $\bQ_i$ be given by \eqref{eq:Q}. We show that the nodal energy is non-negative for every deformation and every pattern of broken bonds, and we identify its zero-energy modes. A broken bond leaves the sums in \eqref{eq:S} and \eqref{eq:W}, while $\bQ_i$ keeps its reference value. Let $\mathscr{A}_i$ be the set of intact bonds of node $i$, and let $\bS_i$ be the sum~\eqref{eq:S} over $\mathscr{A}_i$. Since $\bM_i^{-1}\bC\bM_i^{-1}=\bQ_i+\frac12\bM_i^{-1}$, the energy~\eqref{eq:W} reads:
+%
+\begin{equation}\label{eq:WDamaged}
+  W_i=\frac14\Big[\sum_{j\in\mathscr{A}_i}w_{ij}\,s_{ij}^2-\bS_i\cdot\bM_i^{-1}\bS_i\Big]+\frac12\,\bS_i\cdot\bM_i^{-1}\bC\,\bM_i^{-1}\bS_i .
+\end{equation}
+%
+The second term is non-negative because $\bC$ is positive definite. For the first, let $\mathbf{y}=\bM_i^{-1}\bS_i$. The Cauchy--Schwarz inequality gives:
+%
+\begin{equation}\label{eq:CauchySchwarz}
+  \bS_i\cdot\mathbf{y}=\sum_{j\in\mathscr{A}_i}w_{ij}\,s_{ij}\,\bphi_{ij}\cdot\mathbf{y}
+  \le\Big(\sum_{j\in\mathscr{A}_i}w_{ij}\,s_{ij}^2\Big)^{1/2}\Big(\sum_{j\in\mathscr{A}_i}w_{ij}\left(\bphi_{ij}\cdot\mathbf{y}\right)^2\Big)^{1/2}
+  \le\Big(\sum_{j\in\mathscr{A}_i}w_{ij}\,s_{ij}^2\Big)^{1/2}\left(\mathbf{y}\cdot\bM_i\,\mathbf{y}\right)^{1/2}.
+\end{equation}
+%
+The last step adds the broken bonds back to the second sum. Since $\bS_i\cdot\mathbf{y}=\mathbf{y}\cdot\bM_i\mathbf{y}$, the bracket in \eqref{eq:WDamaged} is non-negative. Hence $W_i\ge0$ for any deformation and any set of broken bonds. The argument needs no inverse of the moment matrix of the intact bonds, which may be singular.
+
+The energy $W_i$ vanishes only if both terms of \eqref{eq:WDamaged} vanish. The second vanishes only if $\bS_i=\mathbf{0}$, and the first then reduces to $\frac14\sum_{\mathscr{A}_i}w_{ij}s_{ij}^2$. Thus $W_i=0$ exactly when every intact bond of node $i$ is unstretched. The zero-energy modes of the corrected model are therefore those of BB with the same intact bonds. In an intact body these are the rigid motions. A node left with bonds in too few directions has non-rigid zero-energy modes, as in BB; the correction neither removes nor adds any. We confirmed this on the boxes of Section~\ref{subsec:Finite}. After random breakage of 30--90\% of the bonds, and with only the bonds along $x$ kept on half of a box, the energy stayed non-negative. The null space of the stiffness matrix had the same dimension as that of BB with the same bonds. Breaking bonds therefore cannot make the model unstable. A correction that recomputed $\bQ_i$ from the damaged family would lose this property, because \eqref{eq:Q} with a nearly singular moment matrix produces large entries. For the general energy~\eqref{eq:WGeneral} the same argument shows that the penalty term is non-negative under any damage. The rest of the stability then depends on $\Psi$, as in classical hyperelasticity.
+
+The construction needs an invertible $\bM_i$ in the reference configuration. This holds unless all bond directions of the family lie on one cone $\bn\cdot\mathbf{A}\,\bn=0$ with a symmetric $\mathbf{A}\ne\mathbf{0}$. In 2D it suffices to have bonds in three different directions. In 3D five directions always lie on such a cone, and six directions in general position suffice. Regular grids with $m\ge1$ meet the condition at every node. With $m=3$, the condition number of $\bM_i$ is $2.1$ in the bulk of a 2D lattice and $2.5$ in 3D. It is at most $8.2$ at 2D corners and $12.1$ at 3D corners, where the smallest eigenvalue of $\bM_i$ is at least $6.5\%$ of its bulk value. On the irregular point clouds of Example~5 it stays below $3.4$.
 
 \subsection{The bulk: transverse coupling}\label{subsec:Bulk}
 
@@ -442,15 +502,20 @@ With $\psi_{jk}$ the angle between bonds $ij$ and $ik$, the correction energy in
   \frac12\bS_i\cdot\bQ_i\bS_i=\frac{\zeta}{4N_i}\sum_{j,k\in\mathscr{H}_i}w_{ij}w_{ik}\,\sin^2\psi_{jk}\,s_{ij}s_{ik}.
 \end{equation}
 %
-Each bond is coupled to the bonds of its family in proportion to how transverse they are to it, and not to itself. We call the bulk form \emph{transverse coupling} (TC). In the continuum with a constant micromodulus, the in-plane Lam\'e constants in 2D are:
+Each bond is coupled to the bonds of its family in proportion to how transverse they are to it, and not to itself. We call the bulk form \emph{transverse coupling} (TC). In the continuum, for any profile $g$, the Lam\'e constants are:
 %
 \begin{equation}\label{eq:LameTC}
-  \lambda=\mu^{\mathrm{BB}}\left(1+\frac52\zeta\right),\qquad
-  \mu=\mu^{\mathrm{BB}}\left(1-\frac12\zeta\right),\qquad
-  \mu^{\mathrm{BB}}=\frac{\pi c\,\delta^3}{24},
+\begin{aligned}
+  \lambda&=\mu^{\mathrm{BB}}\left(1+\frac52\zeta\right),&
+  \mu&=\mu^{\mathrm{BB}}\left(1-\frac12\zeta\right),&
+  \mu^{\mathrm{BB}}&=\frac{\pi}{8}\int_0^\delta c\,g\!\left(\frac\xi\delta\right)\xi^2\,\mathrm{d}\xi&&\text{(2D, in-plane)},\\
+  \lambda&=\mu^{\mathrm{BB}}\left(1+\frac95\zeta\right),&
+  \mu&=\mu^{\mathrm{BB}}\left(1-\frac15\zeta\right),&
+  \mu^{\mathrm{BB}}&=\frac{2\pi}{15}\int_0^\delta c\,g\!\left(\frac\xi\delta\right)\xi^3\,\mathrm{d}\xi&&\text{(3D)},
+\end{aligned}
 \end{equation}
 %
-where $\mu^{\mathrm{BB}}$ is the shear modulus of BB, recovered with $\zeta=0$, for which $\lambda=\mu$. Matching them, and the corresponding 3D constants, to the target material gives:
+where $\mu^{\mathrm{BB}}$ is the shear modulus of BB, recovered with $\zeta=0$, for which $\lambda=\mu$. For the constant profile, $\mu^{\mathrm{BB}}=\pi c\,\delta^3/24$ in 2D. The profile enters only through $\mu^{\mathrm{BB}}$. The second moment of a full isotropic family is the same isotropic tensor up to a scalar for every $g$, and $N_i$ scales with it. Matching the constants to the target material therefore gives a $\zeta$ that is independent of the profile:
 %
 \begin{equation}\label{eq:Zeta}
   \zeta=
@@ -482,7 +547,32 @@ All examples use regular grids of spacing $\Delta x$ with nodes at cell centres 
     0 & \text{otherwise}.
   \end{cases}
 \end{equation}
-% With $\bQ_i$ from \eqref{eq:Q}, the constant $c$ no longer affects the homogeneous-strain moduli; it only sets the weight of the non-affine penalty. We choose $c$ and $\zeta$ so that a node with a full lattice family has the exact $C_{11}$ and $C_{12}$ with the bulk form $\bQ=\zeta/(2N)\mathbf{A}$. These lattice-calibrated constants, denoted L, keep the penalty at the weight the bulk model would have. The profile $g$ is constant or parabolic, as in \eqref{eq:Profile}; the parabolic one is denoted P. We name the variants by these letters and S for the surface correction: TC:LS, for example, is the corrected model with lattice constants and constant profile. On a lattice, the bulk value of \eqref{eq:Q} differs slightly from the continuum $\zeta/(2N)\mathbf{A}$, because the lattice family is not exactly isotropic. With S, every node uses \eqref{eq:Q}, so this lattice anisotropy is removed as well.
+%
+With $\bQ_i$ from \eqref{eq:Q}, the constant $c$ no longer affects the homogeneous-strain moduli; it only sets the weight of the non-affine penalty. We choose $c$ and $\zeta$ so that a node with a full lattice family has the exact $C_{11}$ and $C_{12}$ with the bulk form $\bQ=\zeta/(2N)\mathbf{A}$. These lattice-calibrated constants, denoted L, keep the penalty at the weight the bulk model would have. The profile $g$ is constant or parabolic, as in \eqref{eq:Profile}; the parabolic one is denoted P. We name the variants by these letters and S for the surface correction (Table~\ref{table:Labels}). TC:LS, for example, is the corrected model with lattice constants and constant profile. On a lattice, the bulk value of \eqref{eq:Q} differs slightly from the continuum $\zeta/(2N)\mathbf{A}$, because the lattice family is not exactly isotropic. With S, every node uses \eqref{eq:Q}, so this lattice anisotropy is removed as well.
+
+The L calibration ties $c$ to $C_{11}$. As the Poisson's ratio approaches $\frac12$, $C_{11}$ grows without bound while the shear modulus stays finite. The penalty then stiffens non-affine fields such as bending (Example~2). For nearly incompressible materials we therefore take $c$ from the shear modulus instead: $c$ is the lattice BB micromodulus whose shear modulus is $\mu$. We denote this choice by a subscript $\mu$, as in TC:S$_\mu$.
+
+\begin{table}
+\centering
+\caption{Model labels.}
+\label{table:Labels}
+\begin{tabular}{@{}ll@{}}
+\toprule
+label & model\\
+\midrule
+BB & bond-based PD, continuum micromodulus \eqref{eq:Micromodulus}\\
+OSB & linear ordinary state-based PD with the node's own weighted volume \eqref{eq:OSBDiscrete}\\
+TC & corrected energy \eqref{eq:W} with the bulk form \eqref{eq:QBulk} at every node, continuum $c$ and $\zeta$\\
+$\cdot$:L & lattice-calibrated $c$ and $\zeta$: exact $C_{11}$ and $C_{12}$ at a node with a full family\\
+$\cdot$:P & parabolic profile $g=1-r^2$ (for OSB, the same influence function)\\
+$\cdot$:S & surface correction: $\bQ_i$ from \eqref{eq:Q} at every node\\
+$\cdot_\mu$ & penalty weight $c$ from the shear modulus instead of $C_{11}$\\
+BB+TC:S, OSB+TC:S & TC:S on the nodes with a truncated reference family, BB or OSB elsewhere\\
+BB, Ritter et al. & BB with the bond factors of \cite{ritter2022energetically}\\
+BB, perifit nodal & BB with the nodal weights of perifit \cite{shojaei2026surface}\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Algorithm}\label{subsec:Algorithm}
 
@@ -527,16 +617,56 @@ where $W_i^{\mathrm{TC}}$ is the corrected energy of \eqref{eq:W} and $W_i^{\mat
 
 \subsection{Damage}\label{subsec:Damage}
 
-For fracture we use the standard rule that a bond breaks irreversibly when its stretch exceeds a critical value $s_0$. The matrices $\bQ_i$ stay at their reference values, so the energy stays non-negative (Section~\ref{subsec:Stability}). The critical stretch is calibrated, as usual, so that the energy needed to break all bonds crossing a plane equals the fracture energy $G_0$ \cite{silling2005meshfree}. For the corrected model this energy includes the coupling term; we evaluate it with the actual lattice bonds of the profile in use. In the hybrids, one critical stretch is used for all bonds, that of the bulk model, through which the cracks run.
+For fracture we use the standard rule that a bond breaks irreversibly when its stretch exceeds a critical value $s_0$. The matrices $\bQ_i$ stay at their reference values, so the energy stays non-negative (Section~\ref{subsec:Stability}). The critical stretch is calibrated, as usual, from a critical state \cite{silling2005meshfree}. Every bond that crosses a plane is at $s_0$, every other bond is unstretched, and the energy stored per unit area of the plane equals the fracture energy $G_0$. Consider a node at distance $z$ from the plane, with the bulk form \eqref{eq:QBulk}. Let $A(z)$ and $\mathbf{M}^{\times}(z)$ be the $w$-weighted sums of $1$ and of $\bn\otimes\bn$ over its crossing bonds. By \eqref{eq:AForm} and \eqref{eq:Transverse}, its energy is:
+%
+\begin{equation}\label{eq:WCritical}
+  W(z)=\frac{s_0^2}{4}\left[A+\frac{\zeta}{N}\left(A^2-\mathbf{M}^{\times}:\mathbf{M}^{\times}\right)\right],
+\end{equation}
+%
+with $N$ the value of $N_i$ for a full family. Integrating over $z$ gives:
+%
+\begin{equation}\label{eq:G0}
+  G_0=G_0^{\mathrm{BB}}\left(1+\rho\,\zeta\right),\qquad
+  G_0^{\mathrm{BB}}=\frac{s_0^2}{2}\int_0^\delta A\,\mathrm{d}z,\qquad
+  \rho=\frac{\int_0^\delta\left(A^2-\mathbf{M}^{\times}:\mathbf{M}^{\times}\right)\mathrm{d}z}{N\int_0^\delta A\,\mathrm{d}z}.
+\end{equation}
+%
+For any profile, $\int_0^\delta A\,\mathrm{d}z=\pi\int_0^\delta c\,g\,\xi^4\,\mathrm{d}\xi$ in 3D and $2\int_0^\delta c\,g\,\xi^3\,\mathrm{d}\xi$ in 2D. With $\zeta=0$ this gives the BB values~\eqref{eq:CriticalStretch}. For the constant profile, $\rho=115/378\approx0.3042$ in 3D and $\rho=1-(1919-90\mathrm{G})/(840\pi)\approx0.3041$ in 2D, with $\mathrm{G}$ Catalan's constant. For the parabolic profile, quadrature gives $\rho=0.29969$ in 3D, which agrees with $3857/12870$ to twelve digits, and $\rho=0.29777$ in 2D. The coupling thus raises the fracture energy by about $0.3\zeta$ for both profiles. For the same bulk modulus, \eqref{eq:LameTC} gives a constant $c$ smaller than that of BB by the factor $1+\zeta$. The critical stretch therefore scales with $\sqrt{(1+\zeta)/(1+\rho\zeta)}$ relative to the BB formula. At $\nu=0.3$ in 3D, $\zeta=5/21$, and reusing the BB formula with the true bulk modulus would underestimate $s_0$ by about $7\%$.
+
+On a grid we evaluate the same critical state with the actual bonds, partial volumes and $\bQ_i$, and solve for $s_0$. Table~\ref{table:Gtheta} compares a crack between two node rows with a crack at $45^\circ$ to them. With the continuum constants, the lattice stores 1--5\% more energy than \eqref{eq:G0} predicts, and more for the inclined crack. With the lattice constants and the parabolic profile, the two directions differ by at most $1.0\%$ at $m=3$ and $0.2\%$ at $m\ge4$.
+
+\begin{table}
+\centering
+\caption{Critical-state fracture energy on a 2D lattice: lattice value over the continuum value~\eqref{eq:G0} for cracks at $0^\circ$ and $45^\circ$ to the node rows, with continuum constants (TC), and the ratio of the two directions with lattice constants and the parabolic profile (TC:LPS).}
+\label{table:Gtheta}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{TC, $G/G_0$} & TC:LPS & \\
+\cmidrule(lr){3-4}
+$\nu_{\mathrm{2D}}$ & $m$ & $0^\circ$ & $45^\circ$ & $G_{45^\circ}/G_{0^\circ}$ & $s_0$(TC:LPS)$/s_0$(TC)\\
+\midrule
+0.22 & 3 & 1.036 & 1.050 & 1.010 & 1.127\\
+0.22 & 4 & 1.022 & 1.028 & 1.002 & 1.107\\
+0.30 & 4 & 1.021 & 1.028 & 1.001 & 1.107\\
+0.43 & 3 & 1.033 & 1.050 & 1.007 & 1.125\\
+0.43 & 4 & 1.020 & 1.028 & 1.000 & 1.107\\
+0.43 & 6 & 1.009 & 1.013 & 1.002 & 1.102\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The energy released by a single broken bond is not defined separately in this model. It includes the coupling of the bond with the other bonds of both end nodes, and this share is negative for $\zeta<0$. We therefore use the stretch criterion and calibrate it through the critical state as a whole, not bond by bond. In the hybrids, one critical stretch is used for all bonds, that of the bulk model, through which the cracks run.
 
 
 \section{Numerical examples}\label{sec:Examples}
 
-The examples address four questions. Example~1 verifies the exact nodal energy~\eqref{eq:ExactEnergy} on a free plate. Examples~2 and~3 compare the correction with perifit's nodal weights \cite{shojaei2026surface}, first on a test whose only boundaries are free surfaces and then on perifit's own benchmarks. Examples~4 and~5 apply the correction only in a boundary layer, around BB and OSB bulk models, on the strip and on a plate with a circular hole. Example~6 applies the corrected model and the hybrids to dynamic fracture. Examples~1 to~5 are linear and static, with $E=1$ and plane stress; they are verifications against exact elasticity solutions. Example~6 is compared with experiments.
+The examples address four questions. Example~1 verifies the exact nodal energy~\eqref{eq:ExactEnergy} on a free plate. Examples~2 and~3 compare the correction with perifit's nodal weights \cite{shojaei2026surface}, first on a test whose only boundaries are free surfaces and then on perifit's own benchmarks. Examples~4 and~5 apply the correction only in a boundary layer, around BB and OSB bulk models, on the strip and on a plate with a circular hole. Example~6 applies the corrected model and the hybrids to dynamic fracture. Examples~1 to~5 are static, with $E=1$, and are verifications against exact elasticity solutions. They are linear and in plane stress, except for the plane-strain and finite-stretch tests of Example~2. Example~6 is compared with experiments and with other simulations.
 
 \subsection{Example 1: Nodal energy and patch test on a free plate}\label{subsec:Ex1}
 
-To verify \eqref{eq:ExactEnergy} we impose homogeneous strains on a free $24\times16$ plate with $m=3$ and evaluate the energy of every node (Fig.~\ref{fig:Ex1Sketch}a). Figure~\ref{fig:NodalEnergy} shows the error of the nodal energy under uniaxial strain and shear for BB, uncorrected TC, OSB and TC:S. Without the correction, the error of BB and TC at edges and corners reaches $-64\%$ in uniaxial strain and $-76\%$ in shear. OSB normalizes its dilatation by the node's own weighted volume, but not its deviatoric part. Its error therefore ranges from $-28\%$ to $+29\%$. With the correction every node stores the exact energy; the remaining error, at most $0.05\%$, is the geometric nonlinearity of the $10^{-3}$ test strain.
+To verify \eqref{eq:ExactEnergy} we impose homogeneous strains on a free $24\times16$ plate with $m=3$ and evaluate the energy of every node (Fig.~\ref{fig:Ex1Sketch}a). Figure~\ref{fig:NodalEnergy} shows the error of the nodal energy under uniaxial strain and shear for BB, uncorrected TC, OSB and TC:S. Without the correction, the error of BB and TC at edges and corners reaches $-64\%$ in uniaxial strain and $-76\%$ in shear. OSB normalizes its dilatation by the node's own weighted volume, but not its deviatoric part. Its error therefore ranges from $-28\%$ to $+29\%$. With the correction every node stores the exact energy; the remaining error, at most $0.05\%$, is the geometric nonlinearity of the $10^{-3}$ test strain. The same holds in 3D and for anisotropic targets. On a free box of $12^3$ nodes with $m=3$, we used an orthotropic $\bC$ with $E_1:E_2:E_3=1:0.3:0.1$, rotated to a random orientation. With the linearized stretch, every node, corners included, stores the exact energy to $2\times10^{-13}$. The stiffness of a $7\times6\times6$ box with this $\bC$ has only the six rigid-body modes in its null space.
+
+The bond factors of Ritter et al. \cite{ritter2022energetically} act on BB with $\nu=1/3$. We applied them to BB with the lattice micromodulus that gives an interior node the exact $C_{11}$. The surface was placed at the cell faces, and the energy evaluated with the linearized stretch. The factors raise the energy of the inner rows of the layer. The best corner node improves from $-15\%$ to $-1\%$ in uniaxial strain. On the outermost row, however, the error stays at $-50\%$ in uniaxial strain and $-52\%$ in shear, and at the worst corner node it stays at $-65\%$ and $-76\%$. The factors enlarge only bonds that point toward the surface, and these nodes have none. A different choice, such as doubling the inward bonds of an edge node, could raise their energy, but it is not part of the method. The interior shear error of $-4.9\%$ is the lattice anisotropy of BB, which no surface factor addresses.
 
 \begin{figure}
 \centering
@@ -588,18 +718,20 @@ Benchmarks with clamps and applied loads mix the surface effect with other error
 \centering
 \caption{Example 2: errors of the periodic strip, $H=1$, $\nu=1/3$, $m=4$, $\Delta x=1/200$ [\%].}
 \label{table:Strip}
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
- & BB & perifit nodal & TC:S & TC:PS\\
+ & BB & perifit nodal & Ritter et al. & TC:S & TC:PS\\
 \midrule
-tension stiffness & $-1.83$ & $+3.52$ & $-0.017$ & $-0.011$\\
-bending stiffness & $-2.65$ & $+2.79$ & $-0.070$ & $-0.050$\\
-Poisson contraction & $-4.15$ & $-4.15$ & $+0.28$ & $+0.14$\\
+tension stiffness & $-1.83$ & $+3.52$ & $-1.66$ & $-0.017$ & $-0.011$\\
+bending stiffness & $-2.65$ & $+2.79$ & $-2.14$ & $-0.070$ & $-0.050$\\
+Poisson contraction & $-4.15$ & $-4.15$ & $-4.95$ & $+0.28$ & $+0.14$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{table:Strip} and Fig.~\ref{fig:StripConvergence} show the results. The tensor correction is the most accurate in every quantity. In tension its stiffness error is about a hundred times smaller than that of BB, and smaller still than that of the nodal weights. TC:S and TC:PS converge at first order. The interior weight of the nodal weights over-corrects the bulk modulus by about $3\%$, so that their error grows towards that value. The tensor correction stores the exact energy of the imposed field. Its stiffness error is therefore entirely the relaxation of the strip under the spurious forces it leaves near the surfaces. There are no such forces farther than $2\delta$ from a surface. The accuracy of the correction does not depend on the Poisson's ratio: for $\nu$ from $0$ to $0.45$ the stiffness errors change by less than 15\% (Table~\ref{table:StripNu}). The relative error of the contraction falls as $\nu$ grows, while its absolute value stays nearly constant. perifit's corrections are defined for BB only and cannot be applied there.
+Table~\ref{table:Strip} and Fig.~\ref{fig:StripConvergence} show the results. The tensor correction is the most accurate in every quantity. In tension its stiffness error is about a hundred times smaller than that of BB, and smaller still than that of the nodal weights. TC:S and TC:PS converge at first order. The interior weight of the nodal weights over-corrects the bulk modulus by about $3\%$, so that their error grows towards that value. The bond factors of Ritter et al. reduce the error of BB by 9--19\% with the continuum micromodulus of perifit's convention. Most of the remaining error is then the bulk lattice error of BB. With partial volumes and the lattice micromodulus, as in Example~4, they reduce it by about $37\%$, to $-0.30\%$ in tension and $-0.90\%$ in bending. On the same grid, the boundary-layer hybrid BB+TC:S of Example~4 has $-0.018\%$ and $-0.081\%$, about 16 and 11 times less.
+
+The tensor correction stores the exact energy of the imposed field. Exact nodal energy does not, however, make that field an equilibrium of the discrete problem. A node near the surface interacts with neighbours whose families are truncated differently, and the bond forces on it do not cancel. The strip relaxes under these spurious forces, which lowers its energy. The stiffness error of TC:S is entirely this relaxation. There are no such forces farther than $2\delta$ from a surface. The accuracy of the correction does not depend on the Poisson's ratio: for $\nu$ from $0$ to $0.45$ the stiffness errors change by less than 15\% (Table~\ref{table:StripNu}). The relative error of the contraction falls as $\nu$ grows, while its absolute value stays nearly constant. perifit's corrections are defined for BB only and cannot be applied there.
 
 \begin{table}
 \centering
@@ -629,6 +761,50 @@ $0.45$ & $-0.016$ & $-0.068$ & $-0.011$ & $-0.049$ & $+0.19$\\
 \end{figure}
 
 The middle column of Fig.~\ref{fig:StripConvergence} uses perifit's own vertex grid, whose surface nodes carry a full volume $\Delta x^2$ although half of their cell lies outside the body. There the target energy itself is too high, and the corrected model is too stiff, by about $0.5\%$ in tension at $H/\Delta x=200$. With consistent boundary volumes (right column) the accuracy of the cell-centred grid is restored.
+
+The remaining strip tests use partial volumes and the lattice micromodulus of Example~4. They go beyond isotropic small-strain elasticity, where no other model of this paper applies in full.
+
+\paragraph{Anisotropy}
+The target tensor in \eqref{eq:Q} may be anisotropic. We take an orthotropic material with $E_2/E_1=0.1$, $\nu_{12}=0.3$ and $G_{12}$ from the Saint-Venant estimate, $1/G_{12}=(1+\nu_{12})/E_1+(1+\nu_{21})/E_2$. Its fibre direction is at $0^\circ$, $30^\circ$, $60^\circ$ or $90^\circ$ to the strip axis. A uniaxial stress along the axis gives a homogeneous strain with a shear component, which leaves the free surfaces traction-free. At $\Delta x=1/200$ the stiffness error of TC:S is $-0.034\%$, $-0.010\%$, $-0.0034\%$ and $-0.0021\%$ for the four angles. It converges at first order, as in the isotropic case.
+
+\paragraph{Nearly incompressible material}
+In plane strain with $\nu=0.49$, the equivalent plane-stress Poisson's ratio is $\nu/(1-\nu)=0.961$. BB cannot represent it, so we compare OSB, OSB+TC:S and TC:S (Table~\ref{table:StripInc}). OSB is $2.4\%$ too stiff in tension and $5.8\%$ in bending at $\Delta x=1/200$. TC:S is accurate in tension. In bending its L calibration makes it too stiff on coarse grids, by $15\%$ at $\Delta x=1/25$. Taking $c$ from the shear modulus removes this: TC:S$_\mu$ then converges in tension and bending as at $\nu=0.3$. The OSB hybrid converges to the bulk lattice error of OSB, about $0.5\%$ here, as in Example~4.
+
+\begin{table}
+\centering
+\caption{Example 2: stiffness errors of the periodic strip in plane strain with $\nu=0.49$, $H=1$, $m=4$, partial volumes [\%].}
+\label{table:StripInc}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{OSB} & \multicolumn{2}{c}{OSB+TC:S$_\mu$} & \multicolumn{2}{c}{TC:S} & \multicolumn{2}{c}{TC:S$_\mu$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+$H/\Delta x$ & tension & bending & tension & bending & tension & bending & tension & bending\\
+\midrule
+25 & $+15.0$ & $+33.9$ & $+0.36$ & $-0.62$ & $-0.018$ & $+15.3$ & $-0.036$ & $-1.06$\\
+50 & $+7.80$ & $+19.6$ & $+0.47$ & $+0.09$ & $-0.009$ & $+4.04$ & $-0.018$ & $-0.33$\\
+100 & $+4.19$ & $+10.7$ & $+0.53$ & $+0.38$ & $-0.004$ & $+1.03$ & $-0.009$ & $-0.10$\\
+200 & $+2.39$ & $+5.83$ & $+0.56$ & $+0.49$ & $-0.002$ & $+0.26$ & $-0.005$ & $-0.033$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Finite stretch}
+We stretch the strip along its axis by $\lambda_1$ up to $1.3$, with $\nu=0.3$ and the St Venant--Kirchhoff target of Section~\ref{subsec:Finite}. The exact solution is homogeneous and traction-free on the surfaces: $E_{22}=-\nu E_{11}$, with the energy $\frac12E_{11}^2$ per unit area. The periodic fluctuation is found by Newton's method. Table~\ref{table:StripFinite} compares three bond strain measures in the corrected energy. With the Green strain~\eqref{eq:GreenStrain}, the error stays at its small-strain value, $-0.04\%$, up to $30\%$ stretch. With the exact stretch or the linearized stretch, the response is a different, non-quadratic law, and the energy departs from the target in proportion to the strain.
+
+\begin{table}
+\centering
+\caption{Example 2: energy error of the periodic strip under finite uniaxial stretch $\lambda_1$, relative to the exact St Venant--Kirchhoff solution, TC:S, $\nu=0.3$, $H/\Delta x=100$, $m=4$ [\%].}
+\label{table:StripFinite}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+bond strain & $\lambda_1=1.001$ & $1.05$ & $1.1$ & $1.2$ & $1.3$\\
+\midrule
+Green strain \eqref{eq:GreenStrain} & $-0.040$ & $-0.039$ & $-0.039$ & $-0.038$ & $-0.037$\\
+exact stretch $\|\bxi+\boldeta\|/\xi-1$ & $-0.12$ & $-3.89$ & $-7.53$ & $-14.2$ & $-20.2$\\
+linearized stretch & $-0.14$ & $-4.86$ & $-9.33$ & $-17.4$ & $-24.4$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Example 3: perifit's benchmarks}\label{subsec:Ex3}
 
@@ -697,7 +873,9 @@ model & 10 & 20 & 30 & $\sigma_\theta/\sigma_0$ at edge\\
 \midrule
 BB & $1.47$ & $0.945$ & $0.714$ & $2.716$\\
 BB, perifit nodal & $2.03$ & $1.17$ & $0.844$ & $2.607$\\
+BB, Ritter et al. & $1.16$ & $0.733$ & $0.537$ & $2.989$\\
 BB, lattice constants & $1.25$ & $0.694$ & $0.450$ & $2.711$\\
+BB:L, Ritter et al. & $1.03$ & $0.485$ & $0.251$ & $3.193$\\
 OSB & $0.801$ & $0.445$ & $0.359$ & $2.494$\\
 BB+TC:S & $0.745$ & $0.318$ & $0.177$ & $2.673$\\
 OSB+TC:S & $0.734$ & $0.300$ & $0.155$ & $2.676$\\
@@ -713,9 +891,35 @@ TC:S & $0.696$ & $0.253$ & $0.104$ & $2.669$\\
 \label{fig:Ex5Hole}
 \end{figure}
 
-Table~\ref{table:Hole} and Fig.~\ref{fig:Ex5Hole} show the results. The tensor correction has the smallest displacement error on every grid, $0.10\%$ at $a/\Delta x=30$, against $0.36\%$ for OSB and $0.71\%$ for BB. Both hybrids are close to it, while correcting only $1.5\%$ of the nodes. They reduce the error of the model they surround by a factor of $2.3$ to $2.5$, and that of BB by a factor of $4$. As in Example~4, they inherit the bulk lattice error, so their error converges more slowly than that of the full correction. The nodal weights again over-correct the bulk.
+Table~\ref{table:Hole} and Fig.~\ref{fig:Ex5Hole} show the results. The tensor correction has the smallest displacement error on every grid, $0.10\%$ at $a/\Delta x=30$, against $0.36\%$ for OSB and $0.71\%$ for BB. Both hybrids are close to it, while correcting only $1.5\%$ of the nodes. They reduce the error of the model they surround by a factor of $2.3$ to $2.5$, and that of BB by a factor of $4$. As in Example~4, they inherit the bulk lattice error, so their error converges more slowly than that of the full correction. The nodal weights again over-correct the bulk. The bond factors of Ritter et al., computed with the exact circle, reduce the error of BB by 17--44\%. With lattice constants they reach $0.25\%$ at $a/\Delta x=30$, still 2.4 times the error of TC:S. They also raise the hoop stress at the edge node to $3.19$, above both exact values. Near the stair-stepped surface, a bond toward the circle gets a large factor $(\delta/d)^3$ when the remaining distance $d$ is small.
 
 The hoop stress at the edge node is below its exact value for every model, because the one-sided fit and the stair-stepped surface dominate there. Away from the edge the differences show more clearly. For $1.1<y/a\le1.6$, the hoop stress of the corrected model and of both hybrids differs from the exact value with the same fit by $0.6\%$ on average. For BB, BB with lattice constants and OSB it differs by $1.8$--$2.1\%$. OSB gives the lowest stress at the edge, $9\%$ below the exact value, consistent with the soft shear of its surface nodes noted in Remark~\ref{rem:OSB}. With $\nu=0.3$, where BB does not apply, the results of OSB and the hybrids are the same to within $0.1$ percentage points of displacement error.
+
+\paragraph{Nearly incompressible material}
+With $\nu=0.49$ in plane strain, the L calibration again stiffens TC:S. Its error at $a/\Delta x=30$ is $0.40\%$, close to the $0.56\%$ of OSB. Taking $c$ from the shear modulus brings TC:S$_\mu$ to $0.065\%$. The OSB hybrid reaches $0.061\%$ with the L calibration and $0.093\%$ with $c$ from the shear modulus. Its bulk is OSB, so the calibration of the layer matters little.
+
+\paragraph{Irregular point clouds}
+Each cell of the grid now holds one node at a uniformly random position. Its volume is the area of its Voronoi cell within the body, and the horizon is $4\Delta x$. We use three random clouds for each $a/\Delta x$. Under a homogeneous strain, every node of TC:S stores the exact energy to $10^{-14}$. Near the hole, BB:L misses it by up to $56\%$. Table~\ref{table:HoleCloud} gives the displacement errors. All three corrected models reduce the error of BB:L by a factor of 1.5 to 2.7, and that of OSB by a factor of 1.3 to 2.8. The layer holds 4.9\%, 2.3\% and 1.5\% of the nodes, as on the grid. Unlike on the grid, BB+TC:S is as accurate as TC:S, so the bulk error of BB:L is small here. The bond factors of Ritter et al.\ reduce the error of BB:L on two clouds out of three at $a/\Delta x=10$. On the third they double it, to $2.43\%$.
+
+\begin{table}
+\centering
+\caption{Example 5 on irregular point clouds, $\nu=1/3$, $m=4$: relative $L^2$ error of the displacement [\%], mean over three clouds, with the range in brackets.}
+\label{table:HoleCloud}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$a/\Delta x$}\\
+\cmidrule(l){2-4}
+model & 10 & 20 & 30\\
+\midrule
+BB:L & $1.13$ $(1.10$--$1.16)$ & $0.572$ $(0.565$--$0.582)$ & $0.383$ $(0.376$--$0.392)$\\
+BB:L, Ritter et al. & $1.48$ $(0.97$--$2.43)$ & $0.409$ $(0.400$--$0.424)$ & $0.250$ $(0.242$--$0.259)$\\
+OSB & $0.975$ $(0.957$--$1.01)$ & $0.556$ $(0.553$--$0.560)$ & $0.408$ $(0.399$--$0.420)$\\
+BB+TC:S & $0.713$ $(0.697$--$0.740)$ & $0.250$ $(0.248$--$0.253)$ & $0.144$ $(0.142$--$0.147)$\\
+OSB+TC:S & $0.729$ $(0.716$--$0.748)$ & $0.267$ $(0.262$--$0.271)$ & $0.151$ $(0.147$--$0.154)$\\
+TC:S & $0.730$ $(0.719$--$0.750)$ & $0.260$ $(0.256$--$0.265)$ & $0.143$ $(0.141$--$0.144)$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Example 6: Dynamic fracture}\label{subsec:Ex6}
 
@@ -752,7 +956,7 @@ TC:L, $\nu=1/4$ ($=$ BB:L) & $65.6$ & $1.0$ & 1973 & 315 & 599\,000\\
 \end{tabular}
 \end{table}
 
-In the Kalthoff--Winkler test all models give a crack angle of $65.2$--$66.4^\circ$ (Table~\ref{table:Kalthoff}). The spread over grids and cracks is at most $1.1^\circ$. The hybrids follow the full models closely. OSB+TC:S differs from OSB by $0.2^\circ$ in angle and by $3\%$ in damaged volume. BB+TC:S differs from TC:LS at $\nu=1/4$ by $0.1^\circ$ and $2\%$. The parabolic profile has the largest effect. It reduces the damaged volume by $24\%$ for TC and by $31\%$ for OSB, and it halves the damage near the far edge. Figure~\ref{fig:Kalthoff} shows the final damage on a finer lattice, $\Delta x=0.25\unit{mm}$ with 11.4 million nodes. The main cracks are nearly the same for all models. On this grid no model has any damage near the far edge. The far-edge damage of Table~\ref{table:Kalthoff} thus disappears under refinement.
+In the Kalthoff--Winkler test all models give a crack angle of $65.2$--$66.4^\circ$ (Table~\ref{table:Kalthoff}), against about $70^\circ$ in the experiment. The spread over grids and cracks is at most $1.1^\circ$. The hybrids follow the full models closely. OSB+TC:S differs from OSB by $0.2^\circ$ in angle and by $3\%$ in damaged volume. BB+TC:S differs from TC:LS at $\nu=1/4$ by $0.1^\circ$ and $2\%$. The parabolic profile has the largest effect. It reduces the damaged volume by $24\%$ for TC and by $31\%$ for OSB, and it halves the damage near the far edge. Figure~\ref{fig:Kalthoff} shows the final damage on a finer lattice, $\Delta x=0.25\unit{mm}$ with 11.4 million nodes. The main cracks are nearly the same for all models. On this grid no model has any damage near the far edge. The far-edge damage of Table~\ref{table:Kalthoff} thus disappears under refinement.
 
 \begin{figure}
 \centering
@@ -782,21 +986,29 @@ TC:L, $\nu=1/3$ ($=$ BB:L) & $78.5$ & $89.4$ & $79.3$ [$68.9$--$84.6$] & 16\,500
 
 In the branching test the boundary layer covers 6.9\% of the nodes. Table~\ref{table:Branching} shows that the hybrids reproduce the crack-tip history of the model they surround and of the full correction to within $1\unit{mm}$ at $28\unit{\mu s}$ and $3\unit{mm}$ at $36\unit{\mu s}$. The branch point depends more on the grid than on the model. On the three grids of one model it varies by up to $16\unit{mm}$, more than any difference between the mean values. The crack runs through the bulk, so the bulk model sets the crack, and the layer changes the response of the surfaces only.
 
-The surface correction changes the crack paths little. In both tests the crack runs through the bulk, where the corrected and the uncorrected models differ only by the lattice anisotropy. In the 2D Kalthoff--Winkler runs, S changes the crack angle by less than $0.5^\circ$. The profile has a larger effect on the damage: the parabolic profile narrows the damage band and reduces the damaged volume by about 20\%. Under refinement to $\delta=0.75\unit{mm}$ the 3D crack angle converges to $67.0$--$67.3^\circ$ for the corrected model and for OSB.
+The surface correction changes the crack paths little. In both tests the crack runs through the bulk, where the corrected and the uncorrected models differ only by the lattice anisotropy. In the 2D Kalthoff--Winkler runs, S changes the crack angle by less than $0.5^\circ$. The profile has a larger effect on the damage: the parabolic profile narrows the damage band and reduces the damaged volume by about 20\%. Under refinement to $\delta=0.75\unit{mm}$ the 3D crack angle converges to $67.0$--$67.3^\circ$ for the corrected model and for OSB. This is about $3^\circ$ below the experiment, and the same for all models. The branching test has no comparable measured quantity in our set-up; there we compare the models with each other.
+
+The fracture results therefore support a limited claim. The initial free surfaces are corrected, and the bulk fracture response of the model is preserved. The model remains stable while bonds break. Crack faces created during the analysis are not corrected (Section~\ref{sec:Limitations}).
 
 
 \section{Limitations}\label{sec:Limitations}
 
-The correction makes the nodal energy exact for homogeneous strain. Strain gradients across the horizon activate the non-affine penalty, whose weight near a surface is that of the truncated family. In bending of members thinner than about $3\delta$, this part of the error remains, and the correction does not remove it. Second, $\bQ_i$ is computed from the reference family and kept fixed. This is what makes the damaged energy positive semi-definite. It also means that crack faces created during an analysis are not corrected, the same convention as the fixed weighted volume of OSB. Third, the correction costs two passes over the bonds per step, like OSB, but more arithmetic per bond. The setup is cheap: each $\bQ_i$ needs one inverse of an $N_s\times N_s$ matrix, computed once, with no global solve. In our implementation the corrected model costs $1.10$--$1.29$ times OSB on a GPU and $1.3$--$2.3$ times on CPUs, depending on dimension and thread count. A boundary-layer version computes $\bq_i$ only on the layer nodes. On the GPU, its force evaluation in 3D with $m=3$ then grows linearly with the layer fraction, from $2.4\unit{ms}$ to $6.2\unit{ms}$; BB alone takes $1.6\unit{ms}$. Our CPU solver for Example 6 has no such specialized kernel. There the layer holds $37\%$ of the Kalthoff--Winkler nodes, because the plate is only six horizons thick. Averaged over the three grids, BB+TC:S took $942\unit{s}$ against $1138\unit{s}$ for TC:LS at $\nu=1/4$. OSB+TC:S took as long as TC:LS, $1208\unit{s}$ against $1204\unit{s}$, and OSB alone $831\unit{s}$. Finally, the examples cover elasticity with $\nu$ up to $0.45$ and brittle fracture by a tension criterion; nearly incompressible materials and shear failure were not studied.
+The correction makes the nodal energy exact for homogeneous deformation. Strain gradients across the horizon activate the non-affine penalty, whose weight near a surface is that of the truncated family. In bending of members thinner than about $3\delta$, this part of the error remains, and the correction does not remove it. The weight of the penalty is a modelling choice; for nearly incompressible materials it should follow the shear modulus (Example~2).
+
+Second, $\bQ_i$ is computed from the reference family and kept fixed. This is what keeps the damaged energy non-negative with the zero-energy modes of BB. It also means that crack faces created during an analysis are not corrected, the same convention as the fixed weighted volume of OSB. Our fracture examples therefore test the corrected initial surfaces and the bulk response, not the surfaces of the cracks.
+
+Third, the correction costs two passes over the bonds per step, like OSB, but more arithmetic per bond. The setup is cheap: each $\bQ_i$ needs one inverse of an $N_s\times N_s$ matrix, computed once, with no global solve. We timed the force evaluation on an otherwise idle laptop, an AMD Ryzen 7 5800U (8 cores, 16 threads, 16 GB) with an NVIDIA GeForce RTX 3050 Ti Laptop GPU (4 GB). The CPU code was compiled with gcc 13.2 (\texttt{-O3 -march=native}, OpenMP) and runs in double precision. The GPU code uses CUDA 13.3 and single precision, with one thread per node and no atomic operations. It computes the stretch in a cancellation-free form; its forces differ from a double-precision reference by at most $10^{-6}$ relative. Each GPU time is the best of 50 calls and each CPU time the best of several calls; every benchmark was run three times. On regular grids of $1000^2$ nodes in 2D with $m=3$ and $4$ (28 and 48 million bonds), and of $60^3$ nodes with $m=3$ and $40^3$ nodes with $m=4$ in 3D (up to 25 million bonds), the corrected model costs $1.10$--$1.30$ times OSB on the GPU. On the CPU it costs $1.3$--$2.3$ times OSB, depending on dimension and thread count. A boundary-layer version computes $\bq_i$ only on the layer nodes. On the GPU, with $60^3$ nodes and $m=3$, its force evaluation then grows linearly with the layer fraction, from $2.4\unit{ms}$ to $6.2\unit{ms}$; BB alone takes $1.6\unit{ms}$. Our CPU solver for Example 6 has no such specialized kernel. There the layer holds $37\%$ of the Kalthoff--Winkler nodes, because the plate is only six horizons thick. Averaged over the three grids, BB+TC:S took $942\unit{s}$ on 16 threads, against $1138\unit{s}$ for TC:LS at $\nu=1/4$. OSB+TC:S took as long as TC:LS, $1208\unit{s}$ against $1204\unit{s}$, and OSB alone $831\unit{s}$.
+
+Finally, the tests have limited scope in some directions. Anisotropy was tested in 2D statics and, in 3D, at the level of nodal energies only. Near incompressibility was tested in 2D statics, and finite deformation on a strip. Irregular point clouds were tested in 2D, with the circular hole of Example~5. Fracture was brittle, by a tension criterion; shear failure was not studied.
 
 
 \section{Conclusions}\label{sec:Conclusions}
 
-We proposed a surface correction for bond-based peridynamics that acts on the energy of each node through a quadratic term in the node's weighted stretch tensor. An exact identity splits the corrected nodal energy into the energy of a least-squares strain and a bond-based penalty on the non-affine part of the stretches. A closed-form, per-node matrix then makes the nodal energy exact for every homogeneous strain, at interior, surface and corner nodes alike. This holds for any positive-definite elasticity tensor, which frees the Poisson's ratio. The forces stay central, the model is variational, and its energy stays positive semi-definite for any family shape and any pattern of broken bonds. In the bulk the correction becomes a coupling of each bond to the bonds transverse to it.
+We proposed a surface correction for bond-based peridynamics that acts on the energy of each node through a quadratic term in the node's weighted stretch tensor. An exact identity splits the corrected nodal energy into the energy of a least-squares strain and a bond-based penalty on the non-affine part of the stretches. A closed-form, per-node matrix then makes the nodal energy exact for every homogeneous small strain, at interior, surface and corner nodes alike. It needs the reference family of the node only, and no description of the surface. This holds for any positive-definite elasticity tensor, which frees the Poisson's ratio. With the Green strain of the bonds, the same construction is exact for finite homogeneous deformations and accepts any strain-energy function of the fitted strain. The forces stay central and the model is variational. Its energy stays non-negative under any pattern of broken bonds, and its zero-energy modes are those of bond-based peridynamics with the same intact bonds. In the bulk the correction becomes a coupling of each bond to the bonds transverse to it.
 
-The examples confirmed the exact nodal energy on a free plate and the correct effective modulus and Poisson's ratio in a patch test. The strip test has free surfaces as its only boundaries. There the stiffness error of the correction was about a hundred times smaller than that of bond-based peridynamics, with or without nodal weights. Its accuracy did not depend on the Poisson's ratio. The cantilever and bar of perifit showed that benchmarks with point loads and single-node clamps mix the surface effect with other errors and do not rank corrections reliably. Applied only to the nodes with truncated families, the correction removed the surface error of a bond-based or ordinary state-based bulk model. What remained was that model's own bulk accuracy. Around a circular hole the corrected model gave the smallest displacement error of all models. The layer versions reduced the error of their bulk models by a factor of $2.3$--$2.5$ while correcting $1.5\%$ of the nodes. In dynamic fracture the corrected model gave the experimental behaviour in 2D and 3D.
+The examples confirmed the exact nodal energy on a free plate and the correct effective modulus and Poisson's ratio in a patch test. Direction-dependent bond factors derived for the continuum horizon could not restore the outermost row of nodes. The strip test has free surfaces as its only boundaries. There the stiffness error of the correction was about a hundred times smaller than that of bond-based peridynamics in tension and forty times smaller in bending, with or without nodal weights. It was more than ten times smaller than with direction-dependent bond factors. Its accuracy did not depend on the Poisson's ratio, and it held for an orthotropic material and up to $30\%$ stretch. For a nearly incompressible material, the penalty weight must follow the shear modulus. The cantilever and bar of perifit showed that benchmarks with point loads and single-node clamps mix the surface effect with other errors and do not rank corrections reliably. Applied only to the nodes with truncated families, the correction removed the surface error of a bond-based or ordinary state-based bulk model. What remained was that model's own bulk accuracy. Around a circular hole, the corrected model gave the smallest displacement error of all models on regular grids. On irregular point clouds, it and the bond-based hybrid were the most accurate, with nearly equal errors. The layer versions reduced the error of their bulk models by a factor of $2.3$--$2.5$ while correcting $1.5\%$ of the nodes. In dynamic fracture, the corrected model and the hybrids gave the same crack paths as ordinary state-based peridynamics. The Kalthoff--Winkler crack angle converged to $67^\circ$, about $3^\circ$ below the experiment, as for the other models.
 
-The correction does not treat strain gradients across the horizon or crack faces created during an analysis. Correcting the penalty weight near surfaces, and updating the correction on new crack faces without losing stability, are the next steps.
+The correction does not treat strain gradients across the horizon or crack faces created during an analysis. Correcting the penalty weight near surfaces, and updating the correction on new crack faces without losing stability, are the next steps. Tests of anisotropy, near incompressibility and finite deformation in 3D and in fracture are also open.
 
 
 \section*{Declaration of competing interest}

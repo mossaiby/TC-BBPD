@@ -1,0 +1,57 @@
+Periodic strip, nu = 1/3, m = 4: stiffness error [%] (tension, bending), Poisson contraction [%]
+  n=  25 BB           tension  -4.8279  bending -10.8719  contraction  +1.287
+  n=  25 BB+Ritter    tension  -3.4375  bending  -7.4226  contraction  -5.339
+  n=  25 BB:L         tension  -3.8120  bending -10.7907  contraction  +5.221
+  n=  25 BB:L+Ritter  tension  -2.4119  bending  -7.3167  contraction  -1.775
+  n=  25 TC:S         tension  -0.1351  bending  -1.5714  contraction  +2.315
+  n=  25 BB:L+TC:S    tension  -0.1590  bending  -1.8163  contraction  +1.881
+  n=  50 BB           tension  -3.1173  bending  -6.2805  contraction  -1.867
+  n=  50 BB+Ritter    tension  -2.4224  bending  -4.3808  contraction  -5.111
+  n=  50 BB:L         tension  -1.9051  bending  -5.5543  contraction  +1.949
+  n=  50 BB:L+Ritter  tension  -1.2051  bending  -3.6406  contraction  -1.477
+  n=  50 TC:S         tension  -0.0675  bending  -0.5068  contraction  +1.133
+  n=  50 BB:L+TC:S    tension  -0.0786  bending  -0.5874  contraction  +0.313
+  n= 100 BB           tension  -2.2613  bending  -3.8790  contraction  -3.396
+  n= 100 BB+Ritter    tension  -1.9139  bending  -2.8836  contraction  -5.001
+  n= 100 BB:L         tension  -0.9517  bending  -2.8171  contraction  +0.363
+  n= 100 BB:L+Ritter  tension  -0.6016  bending  -1.8143  contraction  -1.333
+  n= 100 TC:S         tension  -0.0338  bending  -0.1789  contraction  +0.561
+  n= 100 BB:L+TC:S    tension  -0.0384  bending  -0.2076  contraction  -0.446
+  n= 200 BB           tension  -1.8331  bending  -2.6511  contraction  -4.149
+  n= 200 BB+Ritter    tension  -1.6594  bending  -2.1418  contraction  -4.947
+  n= 200 BB:L         tension  -0.4750  bending  -1.4180  contraction  -0.418
+  n= 200 BB:L+Ritter  tension  -0.2999  bending  -0.9048  contraction  -1.262
+  n= 200 TC:S         tension  -0.0169  bending  -0.0702  contraction  +0.279
+  n= 200 BB:L+TC:S    tension  -0.0183  bending  -0.0809  contraction  -0.821
+Plate with a hole, nu = 1/3, m = 4: relative L2 displacement error [%], hoop stress at the edge node
+  a/dx= 10 BB           u error   1.475%  hoop at edge 2.4351
+  a/dx= 10 BB+Ritter    u error   1.162%  hoop at edge 2.5896
+  a/dx= 10 BB:L         u error   1.249%  hoop at edge 2.4691
+  a/dx= 10 BB:L+Ritter  u error   1.032%  hoop at edge 2.6639
+  a/dx= 10 TC:S         u error   0.696%  hoop at edge 2.4639
+  a/dx= 20 BB           u error   0.945%  hoop at edge 2.5921
+  a/dx= 20 BB+Ritter    u error   0.733%  hoop at edge 2.8285
+  a/dx= 20 BB:L         u error   0.694%  hoop at edge 2.6218
+  a/dx= 20 BB:L+Ritter  u error   0.485%  hoop at edge 2.8389
+  a/dx= 20 TC:S         u error   0.253%  hoop at edge 2.6004
+  a/dx= 30 BB           u error   0.714%  hoop at edge 2.7162
+  a/dx= 30 BB+Ritter    u error   0.537%  hoop at edge 2.9889
+  a/dx= 30 BB:L         u error   0.450%  hoop at edge 2.7111
+  a/dx= 30 BB:L+Ritter  u error   0.251%  hoop at edge 3.1931
+Traceback (most recent call last):
+  File "C:\Users\Farshid Mossaiby\source\repos\SPD\review_runs.py", line 273, in <module>
+    if sel.any():
+^^^^^^^^^
+  File "C:\Users\Farshid Mossaiby\source\repos\SPD\review_runs.py", line 93, in ritter
+    err, st, _, _, _ = HY.solve_hole(g, base, 1 / 3, c, fac)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Farshid Mossaiby\source\repos\SPD\hybrid.py", line 352, in solve_hole
+    B, Ks, lab = assemble(g, model, nu, c, factor)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Farshid Mossaiby\source\repos\SPD\hybrid.py", line 185, in assemble
+    return B, Ks.tocsr(), lab
+              ^^^^^^^^^^
+  File "C:\Users\Farshid Mossaiby\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\scipy\sparse\_csc.py", line 54, in tocsr
+    self.indices.astype(idx_dtype),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 925. MiB for an array with shape (242584272,) and data type int32

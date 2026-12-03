@@ -120,8 +120,9 @@ def hole_grid(a, W, dx, m, pv=False):
 
 
 # ------------------------------------------------------------------------------------------------ assembly
-def assemble(g, model, nu, c, factor=None, ell=None):
-    """B (s = B u) and Ks (E = 1/2 s^T Ks s) for a model name (see module docstring)."""
+def assemble(g, model, nu, c, factor=None, ell=None, Ct=None):
+    """B (s = B u) and Ks (E = 1/2 s^T Ks s) for a model name (see module docstring).  Ct: target C of the TC:S
+    nodes (Mandel, default the isotropic plane-stress C of nu)."""
     X, V, (I, J), xi = g.X, g.V, g.bonds.T, g.xi
     n, nb = len(X), len(I)
     r = np.linalg.norm(xi, axis=1); e = xi / r[:, None]; ph = phi_of(e)
@@ -162,7 +163,7 @@ def assemble(g, model, nu, c, factor=None, ell=None):
                 for b_ in range(3):
                     M[:, a_, b_] += np.bincount(p, k * Vo * ph[:, a_] * ph[:, b_], n)
         Mt = M[tc]; Mi = np.linalg.inv(Mt)
-        Q = Mi @ (C_ps(nu)[None] - 0.5 * Mt) @ Mi
+        Q = Mi @ ((C_ps(nu) if Ct is None else Ct)[None] - 0.5 * Mt) @ Mi
         for p, Vo in ends:
             sel = lab[p] == 1
             for a_ in range(3):

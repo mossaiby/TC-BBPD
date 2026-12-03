@@ -76,9 +76,9 @@
 
 \begin{itemize}
   \item A per-node tensor correction gives exact nodal energy for every homogeneous strain
-  \item Closed-form and local; any Poisson's ratio and any elasticity tensor
-  \item Energy stays positive semi-definite for any family shape and any bond damage
-  \item About 100 times more accurate than nodal weights on a free-surface strip
+  \item Closed-form and local; any elasticity tensor; finite strain via Green bond strain
+  \item Energy stays non-negative under any bond damage, with no new zero-energy modes
+  \item Strip stiffness 40 to 200 times more accurate than with nodal weights
   \item Applied only near surfaces, around a bond-based or state-based bulk model
 \end{itemize}
 
