@@ -1107,7 +1107,27 @@ The correction makes the nodal energy exact for homogeneous deformation. Strain 
 
 Second, $\bQ_i$ is computed from the reference family and kept fixed. This is what keeps the damaged energy non-negative with the zero-energy modes of BB. It also means that crack faces created during an analysis are not corrected, the same convention as the fixed weighted volume of OSB. Our fracture examples therefore test the corrected initial surfaces and the bulk response, not the surfaces of the cracks.
 
-Third, the correction costs two passes over the bonds per step, like OSB, but more arithmetic per bond. The setup is cheap: each $\bQ_i$ needs one inverse of an $N_s\times N_s$ matrix, computed once, with no global solve. We timed the force evaluation on an otherwise idle laptop, an AMD Ryzen 7 5800U (8 cores, 16 threads, 16 GB) with an NVIDIA GeForce RTX 3050 Ti Laptop GPU (4 GB). The CPU code was compiled with gcc 13.2 (\texttt{-O3 -march=native}, OpenMP) and runs in double precision. The GPU code uses CUDA 13.3 and single precision, with one thread per node and no atomic operations. It computes the stretch in a cancellation-free form, and its forces match a double-precision reference up to single-precision round-off. Each GPU time is the best of 50 calls and each CPU time the best of several calls; every benchmark was run three times. We used regular grids of $1000^2$ nodes in 2D with $m=3$ and $4$ (28 and 48 million bonds). In 3D we used $60^3$ nodes with $m=3$ and $40^3$ nodes with $m=4$ (up to 25 million bonds). There the corrected model costs $1.10$--$1.30$ times OSB on the GPU. On the CPU it costs $1.3$--$2.3$ times OSB, depending on dimension and thread count. A boundary-layer version computes $\bq_i$ only on the layer nodes. On the GPU, with $60^3$ nodes and $m=3$, its force evaluation then grows linearly with the layer fraction, from $2.4\unit{ms}$ to $6.2\unit{ms}$; BB alone takes $1.6\unit{ms}$. Our CPU solver for Example 6 has no such specialized kernel. There the layer holds $37\%$ of the Kalthoff--Winkler nodes, because the plate is only six horizons thick. Averaged over the three grids, BB+TC:S took $942\unit{s}$ on 16 threads, against $1138\unit{s}$ for TC:LS at $\nu=1/4$. OSB+TC:S took as long as TC:LS, $1208\unit{s}$ against $1204\unit{s}$, and OSB alone $831\unit{s}$.
+Third, the correction costs two passes over the bonds per step, like OSB, but more arithmetic per bond. The setup is cheap: each $\bQ_i$ needs one inverse of an $N_s\times N_s$ matrix, computed once, with no global solve. We timed the force evaluation on an otherwise idle virtual machine with 30 cores of two Intel Xeon E5-2678 v3 processors, 105 GB of memory and an NVIDIA GeForce RTX 3090 GPU (24 GB). The CPU code was compiled with gcc 11.4 (\texttt{-O3 -march=native}, OpenMP) and runs in double precision. The GPU code uses CUDA 11.5 and single precision, with one thread per node and no atomic operations. It computes the stretch in a cancellation-free form, and its forces match a double-precision reference up to single-precision round-off. Each GPU time is the best of 50 calls and each CPU time the best of several calls; every benchmark was run three times. Table~\ref{table:Timings} lists the times on regular grids in 2D and 3D. On the GPU the corrected model costs $1.13$--$1.38$ times OSB. On the CPU, from one to 30 threads, it costs $0.9$--$1.25$ times OSB in 2D and $1.4$--$1.8$ times in 3D.
+%
+\begin{table}
+\centering
+\caption{Force evaluation time per call on regular grids. The CPU times are for 30 threads, each with the fastest of our CPU kernels for that model.}
+\label{table:Timings}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{GPU [ms]} & \multicolumn{3}{c}{CPU [ms]}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+grid & bonds [millions] & BB & OSB & TC:S & BB & OSB & TC:S\\
+\midrule
+2D, $1000^2$ nodes, $m=3$ & $27.9$ & $0.23$ & $0.56$ & $0.63$ & $31.2$ & $47.6$ & $50.7$\\
+2D, $1000^2$ nodes, $m=4$ & $47.8$ & $0.41$ & $1.02$ & $1.18$ & $42.2$ & $66.6$ & $83.3$\\
+3D, $60^3$ nodes, $m=3$ & $24.9$ & $0.32$ & $0.77$ & $1.06$ & $22.9$ & $36.8$ & $61.0$\\
+3D, $40^3$ nodes, $m=4$ & $14.7$ & $0.20$ & $0.45$ & $0.56$ & $14.4$ & $22.5$ & $33.1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+%
+A boundary-layer version computes $\bq_i$ only on the layer nodes. On the GPU, with $60^3$ nodes and $m=3$, its force evaluation then grows linearly with the layer fraction, from $0.40\unit{ms}$ to $1.05\unit{ms}$; BB alone takes $0.32\unit{ms}$. Our CPU solver for Example 6 has no such specialized kernel. There the layer holds $37\%$ of the Kalthoff--Winkler nodes, because the plate is only six horizons thick. We averaged the wall times of the 3D runs over the three grids, on 30 threads. BB+TC:S took $871\unit{s}$, against $1032\unit{s}$ for TC:LS at $\nu=1/4$. OSB+TC:S took $1188\unit{s}$, about $8\%$ more than TC:LS at $1101\unit{s}$, and OSB alone took $945\unit{s}$.
 
 Finally, the tests have limited scope in some directions. Anisotropy was tested in 2D statics and, in 3D, at the level of nodal energies only. Near incompressibility was tested in 2D statics, and finite deformation on a strip. Irregular point clouds were tested in 2D, with the circular hole of Example~5. Fracture was brittle, by a tension criterion; shear failure was not studied.
 

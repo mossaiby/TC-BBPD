@@ -67,7 +67,7 @@ effect). Bond-based PD (BB) has, in addition, a fixed Poisson's ratio (1/4 in 3D
 - Linearized kinematics for the correction; Q_i from the reference family; crack faces created during a run are
   not corrected (same convention as fixed shape quantities).
 - Corrects homogeneous strain only: bending of members thinner than about 3δ is not improved.
-- Cost: TC/OSB 1.13–1.30 (GPU), 1.3–2.4 (CPU).
+- Cost (RTX 3090 + 2x Xeon E5-2678 v3 box): TC/OSB 1.13–1.38 (GPU); CPU 0.9–1.25 in 2D, 1.4–1.8 in 3D (1–30 threads).
 - Bonds fail in tension only (if fracture is included).
 - Not covered: near-incompressible materials (not studied in this paper).
 
