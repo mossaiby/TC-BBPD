@@ -1,4 +1,4 @@
-# TC-PD: transverse-coupled bond-based peridynamics with a tensor surface correction
+# TC-BBPD: transverse-coupled bond-based peridynamics with a tensor surface correction
 
 This repository holds the code, results and manuscript of the TC-BBPD paper (Farshid Mossaiby, prepared for CMAME).
 
